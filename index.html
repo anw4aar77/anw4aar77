@@ -1,327 +1,1850 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nocturne — music, after dark</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#07060d;--s1:#100e1a;--s2:#191527;--tx:#f3f0ff;--mu:#9a93b8;--v:#8b5cf6;--c:#22d3ee;--g:linear-gradient(120deg,#8b5cf6,#22d3ee);--r:18px}
-*{box-sizing:border-box;margin:0;scrollbar-width:thin;scrollbar-color:#2a2540 transparent}
-html,body{height:100%}body{font:400 14px/1.4 Sora,system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow:hidden}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input{font:inherit;color:inherit}
-button:focus-visible,input:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-.glow{position:fixed;inset:0;z-index:0;background:radial-gradient(600px 400px at 85% -5%,#8b5cf633,transparent),radial-gradient(500px 400px at 0 100%,#22d3ee1f,transparent);pointer-events:none}
-#app{position:relative;z-index:1;display:grid;grid-template-columns:230px 1fr;grid-template-rows:1fr 88px;height:100%}
-nav#side{grid-row:1/3;padding:24px 14px;background:#0a0814cc;backdrop-filter:blur(20px);border-right:1px solid #ffffff10;display:flex;flex-direction:column;gap:4px}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.03em;padding:0 12px 22px;display:flex;gap:10px;align-items:center}
-.logo i{width:26px;height:26px;border-radius:9px;background:var(--g);box-shadow:0 0 24px #8b5cf6aa}
-nav button.n{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;color:var(--mu);text-align:left;transition:.2s}
-nav button.n:hover{color:var(--tx);background:#ffffff0a}nav button.n.on{color:#fff;background:linear-gradient(90deg,#8b5cf633,transparent);box-shadow:inset 2px 0 var(--v)}
-main{overflow-y:auto;padding:28px 34px 40px;scroll-behavior:smooth}
-h1{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
-h2{font-size:19px;font-weight:600;margin:30px 0 14px;display:flex;justify-content:space-between;align-items:center}
-.sub{color:var(--mu)}.hero{padding:34px;border-radius:28px;background:linear-gradient(135deg,#8b5cf655,#22d3ee22 60%,transparent),var(--s1);border:1px solid #ffffff14;position:relative;overflow:hidden}
-.hero .viz{position:absolute;right:34px;bottom:0;display:flex;gap:6px;align-items:flex-end;height:110px}
-.viz b{width:7px;border-radius:4px 4px 0 0;background:var(--g);height:12px}.playing .viz b{animation:bar 1s ease-in-out infinite alternate}
-@keyframes bar{to{height:100%}}
-.row{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
-.card{flex:0 0 172px;scroll-snap-align:start;padding:12px;border-radius:var(--r);background:#ffffff06;border:1px solid #ffffff0d;cursor:pointer;text-align:left;position:relative;transition:transform .25s,background .25s,box-shadow .25s}
-.card:hover{transform:translateY(-6px);background:#ffffff0f;box-shadow:0 18px 40px #8b5cf633}
-.card img,.sk{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;background:var(--s2)}
-.card .pl{position:absolute;right:20px;top:calc(12px + 100% - 70px);width:44px;height:44px;border-radius:50%;background:var(--g);opacity:0;transform:translateY(8px);transition:.25s;display:grid;place-items:center;box-shadow:0 8px 20px #8b5cf688}
-.card:hover .pl{opacity:1;transform:none}.card b{display:block;margin-top:10px;font-weight:600;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.card span{color:var(--mu);font-size:12px}
-.sk{animation:sh 1.2s infinite alternate;height:172px}@keyframes sh{to{opacity:.4}}
-.chips{display:flex;gap:10px;flex-wrap:wrap}.chip{padding:10px 18px;border-radius:99px;background:#ffffff0d;border:1px solid #ffffff14;transition:.2s}.chip:hover,.chip.on{background:var(--v);box-shadow:0 0 22px #8b5cf688}
-.mood{flex:0 0 150px;height:96px;border-radius:var(--r);padding:14px;text-align:left;font-weight:600;color:#fff;transition:.25s}.mood:hover{transform:scale(1.05) rotate(-1deg)}
-.t{display:grid;grid-template-columns:44px 1fr auto auto;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;cursor:pointer}
-.t:hover,.t.cur{background:#ffffff0d}.t.cur .tt{color:var(--c)}.t img{width:44px;height:44px;border-radius:8px;object-fit:cover}.tt{font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ib{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;transition:.2s;color:var(--mu)}.ib:hover{color:#fff;background:#ffffff14;transform:scale(1.1)}.ib.on{color:var(--c)}.ib.liked{color:#f472b6}
-.srch{display:flex;gap:10px;align-items:center;padding:14px 20px;border-radius:99px;background:#ffffff0d;border:1px solid #ffffff1a;backdrop-filter:blur(12px);max-width:640px}
-.srch input{flex:1;background:none;border:0;outline:0;font-size:16px}
-.btn{padding:12px 24px;border-radius:99px;background:var(--g);font-weight:600;color:#06050c;transition:.2s}.btn:hover{transform:scale(1.04);box-shadow:0 0 28px #8b5cf6aa}.btn.g{background:#ffffff14;color:#fff}
-.inp{padding:11px 16px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1a;width:100%;max-width:480px}
-.empty{padding:50px;text-align:center;color:var(--mu);border:1px dashed #ffffff22;border-radius:var(--r)}
-#bar{grid-column:2;display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;gap:16px;padding:0 22px;background:#0c0a17dd;backdrop-filter:blur(28px);border-top:1px solid #ffffff12}
-.np{display:flex;gap:12px;align-items:center;min-width:0;cursor:pointer}.np img{width:56px;height:56px;border-radius:10px;object-fit:cover}.np div{min-width:0}
-.ctl{display:flex;flex-direction:column;align-items:center;gap:6px}.ctl .b{display:flex;gap:6px;align-items:center}
-.pp{width:46px;height:46px;border-radius:50%;background:var(--g);display:grid;place-items:center;color:#06050c;box-shadow:0 0 24px #8b5cf688;transition:.2s}.pp:hover{transform:scale(1.08)}
-.pr{display:flex;gap:10px;align-items:center;width:100%;font-size:11px;color:var(--mu)}
-input[type=range]{-webkit-appearance:none;appearance:none;height:5px;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--p,0%),#ffffff22 var(--p,0%));flex:1;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--c)}
-.rt{display:flex;justify-content:flex-end;gap:4px;align-items:center}.rt input{max-width:100px;flex:none}
-#yt{position:fixed;right:18px;bottom:104px;width:256px;height:144px;border-radius:14px;overflow:hidden;z-index:5;box-shadow:0 14px 50px #000a;border:1px solid #ffffff22;transition:.45s cubic-bezier(.2,.8,.2,1);background:#000}
-#yt iframe{width:100%;height:100%}
-#fs{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;overflow:auto}
-#fs.open{display:flex;animation:up .4s}@keyframes up{from{opacity:0;transform:translateY(30px)}}
-#fsbg{position:fixed;inset:-60px;z-index:-1;background-size:cover;background-position:center;filter:blur(70px) saturate(1.8) brightness(.45);transform:scale(1.2)}
-body.fs #yt{right:50%;bottom:auto;top:90px;transform:translateX(50%);width:min(640px,86vw);height:min(360px,48vw);z-index:25;border-radius:24px;box-shadow:0 0 90px #8b5cf666}
-body.fs #fs{padding-top:calc(min(360px,48vw) + 100px)}
-#fs .x{position:fixed;top:18px;right:18px;z-index:30}
-#fs h1{font-size:clamp(22px,3vw,34px)}#fs .pr{max-width:560px}
-#q{position:fixed;right:0;top:0;bottom:88px;width:340px;max-width:100%;z-index:30;background:#0c0a17f0;backdrop-filter:blur(30px);border-left:1px solid #ffffff14;padding:20px;overflow:auto;transform:translateX(105%);transition:.35s}#q.open{transform:none}
-#ctx{position:fixed;z-index:40;background:#1a1530;border:1px solid #ffffff1f;border-radius:14px;padding:6px;min-width:190px;box-shadow:0 20px 50px #000a;display:none}
-#ctx button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:9px}#ctx button:hover{background:#8b5cf633}
-#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:50;display:flex;flex-direction:column;gap:8px;align-items:center}
-#toast div{background:#1a1530;border:1px solid #8b5cf666;padding:10px 18px;border-radius:99px;box-shadow:0 8px 30px #8b5cf644;animation:up .3s}
-.view{animation:up .35s}
-#sr .rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
-.rc{padding:12px;border-radius:var(--r);background:#ffffff06;border:1px solid #ffffff0d;cursor:pointer;position:relative;transition:transform .25s,background .25s,box-shadow .25s;min-width:0}
-.rc:hover{transform:translateY(-5px);background:#ffffff0f;box-shadow:0 18px 40px #8b5cf633}.rc.cur{border-color:var(--c);box-shadow:0 0 24px #22d3ee44}
-.rc .th{position:relative}.rc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}.rc .sk{height:auto;aspect-ratio:16/9}
-.rc .pl{position:absolute;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:var(--g);opacity:0;transform:translateY(8px);transition:.25s;display:grid;place-items:center;color:#06050c;box-shadow:0 8px 20px #8b5cf688}.rc:hover .pl{opacity:1;transform:none}
-.rc b{display:block;margin-top:10px;font-weight:600;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.rc span{color:var(--mu);font-size:12px;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ra{display:flex;justify-content:space-between;margin-top:6px}@media(hover:none){.rc .pl{opacity:1;transform:none}}
-#q h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);font-weight:600;margin:18px 0 8px}
-.auto{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:14px;background:linear-gradient(120deg,#8b5cf622,#22d3ee11);border:1px solid #ffffff14}
-.sw{width:46px;height:26px;border-radius:99px;background:#ffffff22;position:relative;transition:.25s;flex:none}.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s}.sw.on{background:var(--g);box-shadow:0 0 16px #8b5cf688}.sw.on:after{transform:translateX(20px)}
-.npc{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:#ffffff0d;border:1px solid var(--c);box-shadow:0 0 24px #22d3ee33}.npc img{width:56px;height:56px;border-radius:10px;object-fit:cover}
-.qh{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.qh h3{margin-bottom:0}.chip.s{padding:5px 11px;font-size:12px}
-#q .t{animation:up .35s both}#q .t.nx{background:#8b5cf622;box-shadow:inset 2px 0 var(--v)}.why{font-size:10px;padding:3px 8px;border-radius:99px;background:#22d3ee1f;color:var(--c);white-space:nowrap}
-.nxt{padding:8px 16px;border-radius:99px;background:#ffffff12;backdrop-filter:blur(12px);border:1px solid #ffffff1a;font-size:13px;max-width:90vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.nxt span{color:var(--c);font-weight:600;margin-right:6px}.nxt i{font-style:normal;color:var(--mu);margin-left:6px}
-@keyframes spin{to{transform:rotate(360deg)}}.pp.ld{animation:spin 1s linear infinite}
-@media(max-width:800px){#app{grid-template-columns:1fr;grid-template-rows:1fr 76px 62px}
-nav#side{grid-row:3;grid-column:1;flex-direction:row;padding:4px;border:0;border-top:1px solid #ffffff10;justify-content:space-around}.logo,nav button.n span{display:none}nav button.n{padding:12px 18px}
-#bar{grid-column:1;grid-row:2;grid-template-columns:1fr auto;padding:0 12px}.rt,.ctl .pr,.ctl .b .h{display:none}.ctl{order:2}.np img{width:48px;height:48px}
-main{padding:20px 16px;grid-column:1}#yt{width:160px;height:90px;bottom:150px;right:10px}.hero .viz{display:none}.card{flex-basis:140px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<div class="glow"></div><div id="toast"></div>
-<div id="app">
-<nav id="side"><div class="logo"><i></i>Nocturne</div>
-<button class="n" data-go="home">⌂ <span>Home</span></button><button class="n" data-go="search">⌕ <span>Search</span></button><button class="n" data-go="library">▤ <span>Library</span></button><button class="n" data-go="favs">♥ <span>Favorites</span></button><button class="n" data-go="settings">⚙ <span>Settings</span></button></nav>
-<main id="main"></main>
-<div id="bar">
- <div class="np" data-act="fs"><img id="bimg" alt=""><div><div class="tt" id="bt">Nothing playing</div><div class="sub" id="ba">Pick a song to begin</div></div></div>
- <div class="ctl"><div class="b"><button class="ib h" data-act="shuf" title="Shuffle (S)">⤮</button><button class="ib" data-act="prev" title="Previous (P)">⏮</button><button class="pp" data-act="pp" id="pp" title="Play/Pause (Space)">▶</button><button class="ib" data-act="next" title="Next (N)">⏭</button><button class="ib h" data-act="rep" id="rep" title="Repeat (R)">⟳</button></div>
- <div class="pr"><span id="el">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="du">0:00</span></div></div>
- <div class="rt"><button class="ib on" id="abtn" data-act="auto" title="Autoplay">∞</button><button class="ib" data-act="queue" title="Queue">☰</button><button class="ib" data-act="vol">🔊</button><input type="range" id="vol" min="0" max="100" value="80"></div>
-</div></div>
-<div id="yt"><div id="ytp"></div></div>
-<div id="fs"><div id="fsbg"></div><button class="ib x" data-act="fs">✕</button>
- <div><h1 id="ft">—</h1><div class="sub" id="fa"></div></div><div class="nxt" id="nxt"></div>
- <div class="viz" id="fviz" style="display:flex;gap:6px;height:50px;align-items:flex-end"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
- <div class="pr"><span id="el2">0:00</span><input type="range" id="seek2" min="0" max="1000" value="0"><span id="du2">0:00</span></div>
- <div class="ctl"><div class="b"><button class="ib" data-act="shuf">⤮</button><button class="ib" data-act="prev">⏮</button><button class="pp" data-act="pp" id="pp2">▶</button><button class="ib" data-act="next">⏭</button><button class="ib" data-act="rep" id="rep2">⟳</button><button class="ib" data-act="sleep" title="Sleep timer">☾</button><button class="ib" data-act="queue">☰</button></div></div></div>
-<aside id="q"></aside><div id="ctx"></div>
-<script>
-/* ===== Config: the API key is never hardcoded. Enter it in Settings (stored only in this browser),
-   or define window.NOCTURNE_KEY in an untracked config.js loaded before this script. ===== */
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const dec=s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value};
-const D={liked:[],pls:[],recent:[],hist:[],name:'Listener',key:'',vol:80,rep:0,shuf:false,...JSON.parse(localStorage.nocturne||'{}')};
-const save=()=>localStorage.nocturne=JSON.stringify(D);
-const DEFAULT_KEY='AIzaSyB-Lr2vKBImIwBeizE0b2T63DHXAqp2ZwE'; // restrict this key by HTTP referrer in Google Cloud Console
-const key=()=>window.NOCTURNE_KEY||D.key||DEFAULT_KEY;
-const T={};let FB=null,fails=0,wd,tok=0,filling=null,SESS={root:null,n:0},PLAYED=new Set(),Q=[],qi=-1,yt,ready=false,pending=null,view='home',sleepT;
-const toast=m=>{const d=document.createElement('div');d.textContent=m;$('#toast').append(d);setTimeout(()=>d.remove(),2400)};
-const fmt=s=>{s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const thumb=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-/* ---- API (cached 6h to save quota) ---- */
-/* ===== Playback reliability: verify with videos.list, rank, and fall back to alternate versions ===== */
-async function yget(path){
- const k=key();if(!k)throw new Error('badkey');const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);let r;
- try{r=await fetch(`https://www.googleapis.com/youtube/v3/${path}&key=${k}`,{signal:ac.signal})}catch(e){throw new Error(e.name==='AbortError'?'timeout':'network')}finally{clearTimeout(to)}
- const j=await r.json().catch(()=>({}));
- if(j.error){const re=(j.error.errors?.[0]?.reason||'')+' '+(j.error.message||'');throw new Error(/quota|rateLimit/i.test(re)?'quota':/keyInvalid|API key not valid|keyExpired/i.test(re)?'badkey':'api:'+(j.error.message||r.status))}
- return j}
-const VER=new Set(),REGION=(()=>{try{return new Intl.Locale(navigator.language).region||''}catch{return''}})();
-const iso=d=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d||'')||[];return(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)};
-/* Keep only videos that are public, embeddable, not age-gated, not region-blocked for this user, and not live */
-async function vinfo(ids){const out=new Map();
- for(let i=0;i<ids.length;i+=50){const j=await yget(`videos?part=snippet,status,contentDetails,statistics&id=${ids.slice(i,i+50).join()}`);
-  for(const v of j.items||[]){const s=v.status||{},c=v.contentDetails||{},rr=c.regionRestriction;
-   const blocked=rr&&REGION&&((rr.blocked||[]).includes(REGION)||(rr.allowed&&!rr.allowed.includes(REGION)));
-   const ok=s.embeddable&&s.privacyStatus==='public'&&s.uploadStatus==='processed'&&!blocked&&c.contentRating?.ytRating!=='ytAgeRestricted'&&iso(c.duration)>0;
-   if(ok){VER.add(v.id);const ch=dec(v.snippet.channelTitle);out.set(v.id,{id:v.id,title:dec(v.snippet.title),artist:ch.replace(/ - Topic$/,''),topic:/ - Topic$/.test(ch),dur:iso(c.duration),tags:(v.snippet.tags||[]).slice(0,15).join(' '),views:+v.statistics?.viewCount||0})}}}
- return out}
-const BAD_W=['reaction','reacts','interview','review','podcast','tutorial','how to','news','explained','behind the scenes','trailer','unboxing'];
-const score=(t,q)=>{const x=t.title.toLowerCase(),ql=q.toLowerCase();let s=0;
- if(/official (audio|song)|[\(\[](official )?audio[\)\]]/.test(x))s=50;else if(/official (music )?video|official mv|\(official\)/.test(x))s=40;else if(t.topic)s=30;else if(/lyric/.test(x))s=20;
- for(const w of BAD_W)if(x.includes(w)&&!ql.includes(w))s-=60;if(t.dur<30)s-=20;return s};
-async function search(q,n=25,pt=''){
- const ck='c3:'+q+'|'+n+'|'+pt,c=JSON.parse(localStorage[ck]||'null'),bad=new Set(D.bad||[]);
- if(c&&Date.now()-c.t<216e5){const v=c.v.filter(t=>!bad.has(t.id));v.next=c.n;return v}
- const j=await yget(`search?part=snippet&type=video&maxResults=${n}&videoEmbeddable=true&q=${encodeURIComponent(q)}${pt?'&pageToken='+pt:''}`);
- const ids=(j.items||[]).map(i=>i.id?.videoId).filter(Boolean),info=ids.length?await vinfo(ids):new Map();
- const v=ids.filter(id=>info.has(id)&&!bad.has(id)).map((id,i)=>({...info.get(id),_i:i}));
- v.sort((a,b)=>score(b,q)-score(a,q)||a._i-b._i);v.next=j.nextPageToken||'';
- try{localStorage[ck]=JSON.stringify({t:Date.now(),v,n:v.next})}catch{};return v}
-/* ---- Fallback: when a video fails, silently try other versions of the same song ---- */
-const clean=s=>s.replace(/[\(\[][^\)\]]*[\)\]]/g,' ').replace(/\b(official|video|audio|lyrics?|hd|4k|mv)\b/gi,' ').replace(/\s+/g,' ').trim();
-const toks=s=>new Set(clean(s).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>1));
-const related=(o,c)=>{const a=toks(o.title),b=toks(c.title);if(!a.size)return true;let m=0;a.forEach(w=>b.has(w)&&m++);return m/a.size>=.5};
-async function findAlts(o){const base=clean(o.title)+(toks(o.title).size<3&&o.artist?' '+o.artist:''),out=[],seen=new Set([o.id,...(D.bad||[])]);
- for(const suf of[' official audio',' lyrics',' official video','']){if(out.length>=3)break;
-  try{const r=await search(base+suf,10);reg(r);for(const c of r)if(!seen.has(c.id)&&related(o,c)&&score(c,base)>=0){seen.add(c.id);out.push(c)}}catch(e){break}}
- return out}
-function setPP(m){for(const i of['#pp','#pp2']){const b=$(i);b.textContent=m===1?'◌':m===2?'⏸':'▶';b.classList.toggle('ld',m===1)}}
-function giveUp(){FB=null;fails++;const can=qi<Q.length-1||(D.shuf&&Q.length>1)||D.rep===1||D.auto!==false;
- if(fails>=3||!can){fails=0;setPP(0);toast('Couldn’t find a playable version. Try another search.');return}next(true)}
-async function handleFail(id,soft){clearTimeout(wd);const my=tok;
- if(!soft){D.bad=[...new Set([...(D.bad||[]),id])].slice(-300);save()}
- const step=()=>{const c=FB.list.shift();if(c){Q[qi]=c.id;renderQ();load(true)}else giveUp()};
- if(FB&&FB.pos===qi&&FB.list){step();return}
- FB={orig:T[id]||{id,title:''},pos:qi,list:null};setPP(1);
- const l=await findAlts(FB.orig);if(my!==tok||!FB)return;FB.list=l;step()}
-function onErr(e){clearTimeout(wd);console.warn('YT error',e.data,Q[qi]);
- if(e.data===153){setPP(0);toast('Player needs a valid origin: open the site from http://localhost, not a file');return}
- handleFail(Q[qi])}
-async function startPlay(id,my){
- if(!VER.has(id)){try{const m=await vinfo([id]);if(my!==tok)return;if(!m.has(id))return handleFail(id)}catch(e){if(my!==tok)return}}
- if(my!==tok)return;ready?yt.loadVideoById(id):pending=id;clearTimeout(wd);
- wd=setTimeout(()=>{if(my!==tok)return;if(!ready){setPP(0);toast('The YouTube player didn’t load. Check your connection or ad blocker.');return}const s=yt.getPlayerState();if(s===3||s===-1)handleFail(id,true)},10000)}
-/* ===== Smart autoplay: a radio built dynamically from the track that is playing ===== */
-const GENRES=['moroccan','arabic','algerian','egyptian','khaleeji','french','spanish','russian','japanese','korean','turkish','indian','african','english','rap','hip hop','hip-hop','trap','drill','phonk','lofi','lo-fi','rock','metal','pop','jazz','classical','piano','instrumental','ost','anime','nightcore','remix','edm','house','techno','rnb','r&b','reggaeton','rai','chaabi','gnawa','soundtrack','acoustic','country','blues','reggae','afrobeat'].map(g=>[g,new RegExp('\\b'+g+'\\b')]);
-const MIXRX=/\b(mix|hours?|playlist|compilation|full album|jukebox|best of|top \d+|nonstop|non-stop)\b/i,tkey=t=>[...toks(t.title)].sort().join(' ');
-function ctx(t){const ti=t.title||'',ch=t.artist||'';let artist=ch,name=clean(ti);const m=ti.split(/\s[-–—|]\s/);
- if(m.length>1&&!t.topic){artist=m[0].replace(/\b(feat|ft)\b.*$/i,'').trim()||ch;name=clean(m.slice(1).join(' '))}
- const tx=(ti+' '+(t.tags||'')+' '+ch).toLowerCase();return{artist,name,hints:GENRES.filter(([g,r])=>r.test(tx)).map(x=>x[0]).slice(0,3)}}
-let lastWarn=0;const WHY={'Same artist':3,'Same genre':4,'Similar artists':5,'Similar vibe':3};
-function fill(){if(filling)return filling;
- filling=(async()=>{let err=null,added=0;try{const cur=T[Q[qi]];if(!cur)return;
-  const tail=T[Q[Q.length-1]]||cur,root=SESS.root||cur,seed=(SESS.n++%2&&SESS.root)?root:tail;
-  const cs=ctx(seed),cr=ctx(root),hints=[...new Set([...cr.hints,...cs.hints])].slice(0,3),h0=hints[0]?hints[0]+' ':'';
-  const qs=[['Same artist',cs.artist+' songs'],hints.length&&['Same genre',hints.slice(0,2).join(' ')+' songs'],['Similar artists',h0+'similar to '+cs.artist],['Similar vibe','songs like '+cs.name+' '+cs.artist],hints.length&&['Similar vibe',hints.join(' ')+' new songs']].filter(Boolean);
-  const ex=new Set([...Q,...PLAYED,...D.recent.slice(0,40)]),keys=new Set([...Q,...PLAYED].map(i=>T[i]&&tkey(T[i])).filter(Boolean)),pool=[],wantMix=MIXRX.test(cur.title);
-  SESS.pg=SESS.pg||{};const scan=async(why,q)=>{if(SESS.pg[q]===null)return;const r=await search(q,15,SESS.pg[q]||'');SESS.pg[q]=r.next||null;reg(r);for(const c of r){if(ex.has(c.id)||c.dur>720||c.dur<45||(!wantMix&&MIXRX.test(c.title)))continue;const k=tkey(c);if(keys.has(k))continue;keys.add(k);ex.add(c.id);
-   const tx=(c.title+' '+(c.tags||'')).toLowerCase(),ov=hints.filter(h=>tx.includes(h)).length,sameA=cs.artist&&(c.title+' '+c.artist).toLowerCase().includes(cs.artist.toLowerCase()),cg=GENRES.filter(([g,r])=>r.test(tx)).map(x=>x[0]);
-   if(hints.length&&cg.length&&!sameA&&!cg.some(g=>hints.includes(g)))continue;
-   const pop=seed.views&&c.views?-Math.abs(Math.log10(c.views/seed.views))*.5:0;
-   pool.push({c,why:sameA?'Same artist':why==='Same artist'?'Similar artists':why,score:WHY[why]+ov*3+(sameA?2:0)+pop-(hints.length&&!ov&&!sameA?3:0)})}};
-  try{for(let n=0;n<qs.length&&(n<3||pool.length<5);n++)await scan(...qs[n]);if(!pool.length)await scan('Similar vibe',clean(cur.title))}catch(e){err=e}
-  pool.sort((a,b)=>b.score-a.score);const per={};
-  for(const p of pool){const a=ctx(p.c).artist.toLowerCase();if((per[a]=(per[a]||0)+1)>2)continue;T[p.c.id].why=p.why;T[p.c.id].auto=true;Q.push(p.c.id);if(++added>=6)break}
-  if(!added&&Date.now()-lastWarn>6e4){lastWarn=Date.now();toast(err?(MSG[err.message]?.[0]||'Autoplay paused'):'Autoplay couldn’t find more similar songs')}
- }finally{filling=null;renderQ()}})();renderQ();return filling}
-const ensureQ=()=>{if(D.auto!==false&&Q.length-qi-1<3&&!filling)fill()};
-const reg=a=>a.forEach(t=>T[t.id]=t);
-/* ---- Player (official YouTube IFrame API) ---- */
-const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s);
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{width:'100%',height:'100%',playerVars:{origin:location.origin.startsWith('http')?location.origin:undefined,playsinline:1,rel:0,modestbranding:1,controls:0},events:{onReady:()=>{ready=true;yt.setVolume(D.vol);if(pending){yt.loadVideoById(pending);pending=null}},onStateChange:st,onError:onErr}})};
-function st(e){const p=e.data===1;if(p){clearTimeout(wd);fails=0;if(FB){D.alt=D.alt||{};D.alt[FB.orig.id]=Q[qi];save();FB=null}}if(e.data!==-1)setPP(e.data===3?1:p?2:0);document.body.classList.toggle('playing',p);
- document.querySelectorAll('.viz b,#fviz b').forEach((b,i)=>b.style.animation=p?`bar ${.6+i%4*.15}s ease-in-out ${i*.07}s infinite alternate`:'none');
- if(e.data===0){D.rep===2?(yt.seekTo(0),yt.playVideo()):next(true)}}
-function play(ids,i=0){Q=ids.slice();qi=i;SESS={root:T[ids[i]],n:0};PLAYED.clear();load()}
-async function load(keep){const a=D.alt?.[Q[qi]];if(a&&T[a]&&!keep&&!(D.bad||[]).includes(a))Q[qi]=a;const t=T[Q[qi]];if(!t)return;if(!keep)FB=null;const my=++tok;setPP(1);
- $('#bimg').src=thumb(t.id);$('#bt').textContent=t.title;$('#ba').textContent=t.artist;$('#ft').textContent=t.title;$('#fa').textContent=t.artist;$('#fsbg').style.backgroundImage=`url(${thumb(t.id)})`;
- D.recent=[t.id,...D.recent.filter(x=>x!==t.id)].slice(0,30);D.T=D.T||{};[...D.recent,...D.liked].forEach(i=>T[i]&&(D.T[i]=T[i]));save();
- document.title=t.title+' — Nocturne';if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,artwork:[{src:thumb(t.id)}]});
- PLAYED.add(t.id);renderQ();hl();ensureQ();await startPlay(t.id,my)}
-function next(auto){if(!Q.length)return;
- if(D.shuf&&Q.length>1){const c=Q.map((_,i)=>i).filter(i=>i!==qi&&!PLAYED.has(Q[i]));
-  if(!c.length&&D.auto!==false&&D.rep!==1)return atEnd();qi=c.length?c[Math.floor(Math.random()*c.length)]:(qi+1)%Q.length}
- else if(qi<Q.length-1)qi++;else if(D.auto!==false&&D.rep!==1)return atEnd();else if(D.rep===1||!auto)qi=0;else return;load()}
-function atEnd(){setPP(1);fill().then(()=>{let k=Q.findIndex((id,i)=>i>qi&&!PLAYED.has(id));if(k<0)k=Q.findIndex(id=>!PLAYED.has(id));
- if(k>=0){qi=k;load()}else{setPP(0);toast('Autoplay couldn’t find more songs. Try a new search.')}})}
-function prev(){if(!Q.length)return;if(ready&&yt.getCurrentTime()>3)return yt.seekTo(0);qi=Math.max(0,qi-1);load()}
-const toggle=()=>{if(!ready||!Q.length)return;yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()};
-setInterval(()=>{if(!ready||!yt.getDuration)return;const d=yt.getDuration(),c=yt.getCurrentTime();if(!d)return;
- const v=Math.floor(c/d*1000);for(const k of['','2']){const e=$('#seek'+k);if(!e.dragging){e.value=v;e.style.setProperty('--p',v/10+'%')}$('#el'+(k||'')).textContent=fmt(c);$('#du'+(k||'')).textContent=fmt(d)}},400);
-for(const k of['','2']){const e=$('#seek'+k);e.oninput=()=>{e.dragging=1;e.style.setProperty('--p',e.value/10+'%')};e.onchange=()=>{e.dragging=0;ready&&yt.seekTo(yt.getDuration()*e.value/1000,true)}}
-$('#vol').oninput=e=>{D.vol=+e.target.value;e.target.style.setProperty('--p',D.vol+'%');ready&&yt.setVolume(D.vol);save()};$('#vol').style.setProperty('--p',D.vol+'%');$('#vol').value=D.vol;
-/* ---- Data helpers ---- */
-const like=id=>{D.liked=D.liked.includes(id)?D.liked.filter(x=>x!==id):[id,...D.liked];toast(D.liked.includes(id)?'Added to Liked Songs':'Removed from Liked Songs');save();if(view==='search')document.querySelectorAll(`[data-act=like][data-id="${id}"]`).forEach(b=>b.classList.toggle('liked',D.liked.includes(id)));else render()};
-const addQ=(id,next)=>{if(!Q.length){play([id]);return}next?Q.splice(qi+1,0,id):Q.push(id);toast(next?'Playing next':'Added to queue');renderQ()};
-/* ---- Views ---- */
-const cardH=t=>`<div class="card" data-act="play" data-id="${t.id}" tabindex="0"><img loading="lazy" src="${thumb(t.id)}" alt=""><div class="pl">▶</div><b>${esc(t.title)}</b><span>${esc(t.artist)}</span></div>`;
-const rowH=(t,list,i,extra='')=>`<div class="t" data-act="play" data-id="${t.id}" data-list="${list}" data-i="${i}"><img loading="lazy" src="${thumb(t.id)}" alt=""><div style="min-width:0"><div class="tt">${esc(t.title)}</div><div class="sub">${esc(t.artist)}</div></div>${extra}<span><button class="ib ${D.liked.includes(t.id)?'liked':''}" data-act="like" data-id="${t.id}">♥</button><button class="ib" data-act="menu" data-id="${t.id}">⋯</button></span></div>`;
-const sk=n=>`<div class="row">${'<div class="card"><div class="sk"></div></div>'.repeat(n)}</div>`;
-const MSG={nokey:['No API key','Add a YouTube Data API key in Settings.'],badkey:['Invalid API key','YouTube rejected the key. Check it in Settings, and make sure YouTube Data API v3 is enabled and the key allows this site.'],quota:['Daily quota reached','The YouTube API quota is used up. Results you searched before still load; new searches work again after the quota resets (midnight Pacific).'],network:['You’re offline','Couldn’t reach YouTube. Check your connection and retry.'],timeout:['That took too long','YouTube didn’t answer in 12 seconds. Retry.']};
-const note=e=>{const m=MSG[e.message]||['Search failed',esc(e.message.replace(/^api:/,''))];return`<div class="empty"><b style="display:block;color:#fff;font-size:17px;margin-bottom:6px">${m[0]}</b>${m[1]}<br><br><button class="btn" data-act="retry">Retry</button>${e.message==='nokey'||e.message==='badkey'?' <button class="btn g" data-go="settings">Open Settings</button>':''}</div>`};
-async function rail(el,q,title){el.innerHTML=sk(6);try{const r=await search(q,12);reg(r);el.innerHTML=`<div class="row">${r.map(cardH).join('')}</div>`;el.r=r}catch(e){el.innerHTML=note(e)}}
-const moods={Chill:['lofi chill beats','#6366f1,#22d3ee'],Energy:['high energy pop hits','#f43f5e,#f59e0b'],Sad:['sad songs emotional','#334155,#6d28d9'],Focus:['deep focus instrumental','#0ea5e9,#4f46e5'],Workout:['workout gym music','#ef4444,#7c3aed'],'Night Drive':['night drive synthwave','#7c3aed,#06b6d4']};
-const sections={home(){const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
- const rec=D.recent.map(i=>T[i]||D.T?.[i]).filter(Boolean);rec.forEach(t=>T[t.id]=t);
- return`<div class="hero ${document.body.classList.contains('playing')?'playing':''}"><h1>${g}, ${esc(D.name)}.<br><span class="sub">What does tonight sound like?</span></h1><p class="sub" style="margin:14px 0 22px">Pick a mood, or let us surprise you.</p><button class="btn" data-act="discover">Surprise me</button> <button class="btn g" data-go="search">Search</button><div class="viz">${'<b></b>'.repeat(14)}</div></div>
- <h2>Moods</h2><div class="row">${Object.entries(moods).map(([k,[q,c]])=>`<button class="mood" data-act="mood" data-q="${q}" style="background:linear-gradient(135deg,${c})">${k}</button>`).join('')}</div>
- ${rec.length?`<h2>Recently played</h2><div class="row">${rec.map(cardH).join('')}</div>`:''}
- <h2>Trending now</h2><div id="r1"></div><h2>New releases</h2><div id="r2"></div><h2>Discover Weekly-style picks</h2><div id="r3"></div><h2>Popular artists</h2><div id="r4"></div>`},
- search(){return`<h1>Search</h1><div class="srch" style="margin:20px 0">⌕<input id="si" placeholder="Search anything: songs, artists, OSTs, remixes, any language" autocomplete="off" enterkeyhint="search" value="${esc(window.lastQ||'')}"><button class="ib" id="sx" data-act="sclear" title="Clear" style="display:none">✕</button></div><div id="sr"></div>`},
- library(){return`<h1>Your library</h1><h2>Playlists <button class="btn" data-act="newpl">New playlist</button></h2><div class="row">${D.pls.map(p=>`<div class="card" data-act="openpl" data-id="${p.id}"><div class="sk" style="animation:none;background:linear-gradient(135deg,#8b5cf6,#22d3ee);display:grid;place-items:center;font-size:40px">♪</div><b>${esc(p.name)}</b><span>${p.songs.length} songs</span></div>`).join('')||'<div class="empty" style="width:100%">No playlists yet. Create your first one.</div>'}</div>
- <h2>Liked songs</h2>${list(D.liked,'liked')}<h2>Listening history</h2>${list(D.recent,'recent')}`},
- favs(){return`<h1>Favorites</h1><p class="sub" style="margin:8px 0 20px">${D.liked.length} liked songs</p>${D.liked.length?`<button class="btn" data-act="playlist" data-list="liked">Play all</button> <button class="btn g" data-act="shufall" data-list="liked">Shuffle</button>`:''}<div style="margin-top:16px">${list(D.liked,'liked')}</div>`},
- playlist(){const p=D.pls.find(x=>x.id===view.id);if(!p){go('library');return''}return`<div class="hero"><h1>${esc(p.name)}</h1><p class="sub" style="margin:10px 0 20px">${p.songs.length} songs · about ${Math.round(p.songs.length*3.6)} min</p><button class="btn" data-act="playlist" data-list="pl:${p.id}">Play</button> <button class="btn g" data-act="shufall" data-list="pl:${p.id}">Shuffle</button> <button class="btn g" data-act="renpl" data-id="${p.id}">Rename</button> <button class="btn g" data-act="delpl" data-id="${p.id}">Delete</button></div><div style="margin-top:20px">${list(p.songs,'pl:'+p.id,1)}</div>`},
- settings(){return`<h1>Settings</h1><h2>Profile</h2><input class="inp" id="nm" value="${esc(D.name)}" placeholder="Your name"><h2>YouTube Data API key</h2><p class="sub" style="margin-bottom:10px;max-width:480px">Stored only in this browser. Restrict the key to your site’s domain in Google Cloud Console.</p><input class="inp" id="ak" type="password" value="${esc(D.key)}" placeholder="Paste API key"><div style="margin-top:14px"><button class="btn" data-act="savecfg">Save</button> <button class="btn g" data-act="clear">Clear all data</button></div><p class="sub" style="margin-top:20px">Shortcuts: Space play/pause · N next · P previous · S shuffle · R repeat · L like · F full screen · Q queue</p>`}};
-function list(ids,name,reorder){const a=ids.map(i=>T[i]||D.T?.[i]).filter(Boolean);a.forEach(t=>T[t.id]=t);
- return a.length?a.map((t,i)=>rowH(t,name,i,reorder?`<span><button class="ib" data-act="up" data-i="${i}">↑</button><button class="ib" data-act="dn" data-i="${i}">↓</button></span>`:'<span></span>')).join(''):'<div class="empty">Nothing here yet.</div>'}
-function go(v){view=typeof v==='string'?v:v;render()}
-function render(){const v=view.id?'playlist':view;$('#main').innerHTML=`<div class="view">${sections[v]()}</div>`;
- document.querySelectorAll('nav .n').forEach(b=>b.classList.toggle('on',b.dataset.go===v||(v==='playlist'&&b.dataset.go==='library')));
- if(v==='home'){rail($('#r1'),'top music hits this week');rail($('#r2'),'new music releases official audio');rail($('#r3'),'indie alternative new songs');rail($('#r4'),'popular artists official music video')}
- if(v==='search')initSearch();hl()}
-function hl(){document.querySelectorAll('.t,.rc').forEach(r=>r.classList.toggle('cur',r.dataset.id===Q[qi]))}
-let tm,seq=0,SR=[],nextTok='';
-const resCard=t=>`<div class="rc" data-act="play" data-id="${t.id}" data-list="srch" tabindex="0"><div class="th"><img loading="lazy" src="${thumb(t.id)}" alt=""><div class="pl">▶</div></div><b>${esc(t.title)}</b><span>${esc(t.artist)}</span><div class="ra"><button class="ib" data-act="aq" data-id="${t.id}" title="Add to queue">＋</button><button class="ib ${D.liked.includes(t.id)?'liked':''}" data-act="like" data-id="${t.id}" title="Like">♥</button><button class="ib" data-act="menu" data-id="${t.id}" title="More">⋯</button></div></div>`;
-const skGrid=()=>`<div class="rg">${'<div class="rc"><div class="sk"></div></div>'.repeat(10)}</div>`;
-function initSearch(){const i=$('#si'),out=$('#sr');
- const empty=()=>{out.innerHTML=`<h2>${D.hist.length?'Recent searches':'Try searching for'}</h2><div class="chips">${(D.hist.length?D.hist:['Naruto OST','phonk','nightcore','lofi hip hop','Arabic music','Moroccan music','Rauf Faik','Beethoven']).map(h=>`<button class="chip" data-act="q" data-q="${esc(h)}">${esc(h)}</button>`).join('')}</div>${D.hist.length?'<br><button class="chip" data-act="clh">Clear history</button>':''}`};
- const paint=()=>{out.innerHTML=SR.length?`<p class="sub" style="margin-bottom:14px">${SR.length} results for “${esc(window.lastQ)}”</p><div class="rg">${SR.map(resCard).join('')}</div>${nextTok?'<div style="text-align:center;margin-top:22px"><button class="btn g" data-act="more">Load more</button></div>':''}`:`<div class="empty"><b style="display:block;color:#fff;font-size:17px;margin-bottom:6px">No playable results for “${esc(window.lastQ)}”</b>Try different words, another spelling, or fewer terms.</div>`;hl()};
- const run=async(more)=>{const q=i.value.trim();$('#sx').style.display=q?'':'none';
-  if(!q){window.lastQ='';SR=[];nextTok='';return empty()}
-  const my=++seq;if(!more){window.lastQ=q;SR=[];nextTok='';out.innerHTML=skGrid()}else{const b=out.querySelector('[data-act=more]');if(b)b.textContent='Loading…'}
-  try{const r=await search(q,25,more?nextTok:'');if(my!==seq)return;reg(r);nextTok=r.next||'';
-   SR=more?SR.concat(r.filter(t=>!SR.some(x=>x.id===t.id))):r.slice();
-   if(!more){D.hist=[q,...D.hist.filter(x=>x!==q)].slice(0,10);save()}paint()}
-  catch(e){if(my!==seq)return;if(more){toast(MSG[e.message]?MSG[e.message][0]:'Couldn’t load more');paint()}else out.innerHTML=note(e)}};
- window.runS=run;
- i.oninput=()=>{clearTimeout(tm);$('#sx').style.display=i.value?'':'none';if(i.value.trim())out.innerHTML=skGrid();tm=setTimeout(()=>run(),450)};
- i.onkeydown=e=>{if(e.key==='Enter'){clearTimeout(tm);run()}};
- window.lastQ?run():empty();if(!window.lastQ)i.focus()}
-function listIds(n){if(n==='liked')return D.liked;if(n==='recent')return D.recent;if(n.startsWith('pl:'))return D.pls.find(p=>p.id===n.slice(3))?.songs||[];
- if(n==='srch')return SR.map(t=>t.id);return[]}
-function renderQ(){const cur=T[Q[qi]],up=Q.slice(qi+1),on=D.auto!==false;
- const row=(id,k)=>{const t=T[id]||{};return`<div class="t ${k===0?'nx':''}" data-act="qplay" data-i="${qi+1+k}"><img src="${thumb(id)}" alt=""><div style="min-width:0"><div class="tt">${esc(t.title)}</div><div class="sub">${esc(t.artist)}</div></div><span class="why">${esc(t.why||(t.auto?'Autoplay':'Queued'))}</span><button class="ib" data-act="qrm" data-i="${qi+1+k}" title="Remove">✕</button></div>`};
- $('#q').innerHTML=`<h2 style="margin-top:0">Queue <button class="ib" data-act="queue">✕</button></h2>
- <div class="auto"><div><b>Autoplay</b><div class="sub">Keeps similar songs coming</div></div><button class="sw ${on?'on':''}" data-act="auto" aria-label="Toggle autoplay"></button></div>
- ${cur?`<h3>Now playing</h3><div class="npc"><img src="${thumb(Q[qi])}" alt=""><div style="min-width:0"><div class="tt">${esc(cur.title)}</div><div class="sub">${esc(cur.artist)}</div></div></div>`:''}
- <div class="qh"><h3>Up next</h3><span><button class="chip s" data-act="similar">Similar songs</button><button class="chip s ${D.shuf?'on':''}" data-act="shuf">Shuffle</button><button class="chip s" data-act="clearq">Clear</button></span></div>
- ${up.map(row).join('')}${filling?'<div class="sk" style="height:48px;border-radius:12px;margin-top:8px"></div><p class="sub" style="margin-top:6px">Finding similar songs…</p>':''}${!up.length&&!filling?`<div class="empty">${on?'Autoplay will add similar songs.':'Nothing queued.'}</div>`:''}`;
- const n=T[Q[qi+1]];$('#nxt').innerHTML=n?`<span>Up next</span> ${esc(n.title)} <i>${esc(n.why||'Queued')}</i>`:'';$('#nxt').style.display=n?'':'none'}
-function menu(id,x,y){const c=$('#ctx');c.innerHTML=`<button data-act="pn" data-id="${id}">Play next</button><button data-act="aq" data-id="${id}">Add to queue</button><button data-act="radio" data-id="${id}">Start radio (similar songs)</button><button data-act="like" data-id="${id}">${D.liked.includes(id)?'Unlike':'Like'}</button>${D.pls.map(p=>`<button data-act="addpl" data-id="${id}" data-p="${p.id}">Add to “${esc(p.name)}”</button>`).join('')}<button data-act="newpl" data-id="${id}">New playlist with this song</button>`;
- c.style.display='block';c.style.left=Math.min(x,innerWidth-210)+'px';c.style.top=Math.min(y,innerHeight-c.offsetHeight-10)+'px'}
-function newpl(id){const n=prompt('Playlist name');if(!n)return;D.pls.push({id:'p'+Date.now(),name:n.trim(),songs:id?[id]:[]});save();toast('Playlist created');render()}
-/* ---- Events ---- */
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
- const a=e.target.closest('[data-act]');if(!e.target.closest('#ctx'))$('#ctx').style.display='none';if(!a)return;
- const id=a.dataset.id,act=a.dataset.act,i=+a.dataset.i;
- if(act==='play'){if(e.target.closest('[data-act=like],[data-act=menu],[data-act=up],[data-act=dn]'))return;
-  let ids=a.dataset.list?listIds(a.dataset.list):[...a.parentElement.querySelectorAll('.card')].map(c=>c.dataset.id);
-  if(a.dataset.list==='srch'&&D.auto!==false)return play([id],0);const k=ids.indexOf(id);play(ids,Math.max(0,k))}
- else if(act==='like')like(id);else if(act==='menu'){e.stopPropagation();const r=a.getBoundingClientRect();menu(id,r.left-150,r.bottom);$('#ctx').dataset.t=1;setTimeout(()=>{},0)}
- else if(act==='pp')toggle();else if(act==='next')next();else if(act==='prev')prev();
- else if(act==='shuf'){D.shuf=!D.shuf;save();toast('Shuffle '+(D.shuf?'on':'off'));ui()}
- else if(act==='rep'){D.rep=(D.rep+1)%3;save();toast(['Repeat off','Repeat all','Repeat one'][D.rep]);ui()}
- else if(act==='fs'){document.body.classList.toggle('fs');$('#fs').classList.toggle('open')}
- else if(act==='queue'){renderQ();$('#q').classList.toggle('open')}
- else if(act==='qplay'){qi=i;load()}else if(act==='qrm'){Q.splice(i,1);if(i<qi)qi--;else if(i===qi){qi=Math.min(qi,Q.length-1);Q.length?load():yt.stopVideo()}renderQ()}
- else if(act==='pn')addQ(id,1);else if(act==='aq')addQ(id);
- else if(act==='addpl'){const p=D.pls.find(x=>x.id===a.dataset.p);if(!p.songs.includes(id))p.songs.push(id);D.T=D.T||{};D.T[id]=T[id];save();toast('Added to '+p.name)}
- else if(act==='newpl'){D.T=D.T||{};if(id)D.T[id]=T[id];newpl(id)}
- else if(act==='openpl')go({id});else if(act==='delpl'){if(confirm('Delete this playlist?')){D.pls=D.pls.filter(p=>p.id!==id);save();toast('Playlist deleted');go('library')}}
- else if(act==='renpl'){const p=D.pls.find(x=>x.id===id),n=prompt('Rename playlist',p.name);if(n){p.name=n;save();render()}}
- else if(act==='up'||act==='dn'){const p=D.pls.find(x=>x.id===view.id),j=act==='up'?i-1:i+1;if(j<0||j>=p.songs.length)return;[p.songs[i],p.songs[j]]=[p.songs[j],p.songs[i]];save();render()}
- else if(act==='playlist'){const ids=listIds(a.dataset.list);ids.length&&play(ids,0)}
- else if(act==='shufall'){const ids=listIds(a.dataset.list).sort(()=>Math.random()-.5);ids.length&&play(ids,0)}
- else if(act==='mood'||act==='q'){if(act==='q'){window.lastQ=a.dataset.q;go('search')}else moodPlay(a.dataset.q)}
- else if(act==='auto'){D.auto=D.auto===false;save();toast('Autoplay '+(D.auto?'on':'off'));ui();renderQ();if(D.auto)ensureQ()}
- else if(act==='similar'){Q=Q.filter((x,k)=>k<=qi||!T[x].auto);SESS={root:T[Q[qi]],n:0};fill()}
- else if(act==='radio'){play([id],0);fill()}
- else if(act==='clearq'){Q.length=Math.min(Q.length,qi+1);renderQ();toast('Queue cleared')}
- else if(act==='retry'){view==='search'?window.runS():render()}
- else if(act==='more')window.runS(true)
- else if(act==='sclear'){const i=$('#si');i.value='';i.focus();clearTimeout(tm);window.runS()}
- else if(act==='clh'){D.hist=[];save();go('search')}
- else if(act==='discover'){const w=['hidden gem songs','underrated music','new wave synth','jazz night','global indie'];moodPlay(w[Math.floor(Math.random()*w.length)])}
- else if(act==='sleep'){const m=prompt('Pause music after how many minutes? (0 to cancel)','30');if(m===null)return;clearTimeout(sleepT);if(+m>0){sleepT=setTimeout(()=>yt.pauseVideo(),m*6e4);toast('Sleep timer: '+m+' min')}else toast('Sleep timer off')}
- else if(act==='savecfg'){D.name=$('#nm').value||'Listener';D.key=$('#ak').value.trim();save();toast('Settings saved')}
- else if(act==='clear'){if(confirm('Erase all local data?')){localStorage.clear();location.reload()}}
- else if(act==='vol'){const v=$('#vol');v.value=v.value>0?0:80;v.oninput({target:v})}});
-async function moodPlay(q){toast('Finding tracks…');try{const r=await search(q,15);reg(r);play(r.map(t=>t.id),0)}catch(e){toast(e.message==='nokey'?'Add an API key in Settings':e.message)}}
-document.addEventListener('contextmenu',e=>{const r=e.target.closest('.t,.card');if(r?.dataset.id){e.preventDefault();menu(r.dataset.id,e.clientX,e.clientY)}});
-function ui(){$('#abtn').classList.toggle('on',D.auto!==false);$('#rep').classList.toggle('on',D.rep>0);$('#rep').textContent=D.rep===2?'①':'⟳';$('#rep2').textContent=$('#rep').textContent;$('#rep2').classList.toggle('on',D.rep>0);document.querySelectorAll('[data-act=shuf]').forEach(b=>b.classList.toggle('on',D.shuf))}
-document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range')return;const k=e.key.toLowerCase();
- if(e.key===' '){e.preventDefault();toggle()}else if(k==='n')next();else if(k==='p')prev();else if(k==='s'){D.shuf=!D.shuf;save();ui()}else if(k==='r'){D.rep=(D.rep+1)%3;save();ui()}
- else if(k==='l'&&Q[qi])like(Q[qi]);else if(k==='f'){document.body.classList.toggle('fs');$('#fs').classList.toggle('open')}else if(k==='q'){renderQ();$('#q').classList.toggle('open')}
- else if(e.key==='Escape'){document.body.classList.remove('fs');$('#fs').classList.remove('open');$('#q').classList.remove('open')}
- else if(e.key==='ArrowRight'&&ready)yt.seekTo(yt.getCurrentTime()+5,true);else if(e.key==='ArrowLeft'&&ready)yt.seekTo(yt.getCurrentTime()-5,true)});
-if(D.T)reg(Object.values(D.T));ui();render();
-</script></body></html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAYF | زيف — Luxury Headscarves & Hijabs</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Inter, Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            sand: '#EFE9DF',
+            taupe: '#C7B8A5',
+            charcoal: '#24211E',
+            gold: '#B08D57',
+            'gold-dark': '#967442',
+            muted: '#6E655B',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF7F2;
+      color: #24211E;
+      font-family: 'Inter', sans-serif;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+    html[dir="rtl"] .font-display {
+      font-family: 'Cairo', sans-serif;
+      letter-spacing: 0 !important;
+    }
+    html[dir="ltr"] .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.55s ease-out forwards;
+    }
+
+    /* Drawer transitions */
+    .cart-drawer {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[dir="ltr"] .cart-drawer-closed {
+      transform: translateX(100%);
+    }
+    html[dir="rtl"] .cart-drawer-closed {
+      transform: translateX(-100%);
+    }
+    .cart-drawer-open {
+      transform: translateX(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7B8A5;
+      border-radius: 9999px;
+    }
+
+    .product-card:hover .product-img-zoom {
+      transform: scale(1.04);
+    }
+    .product-img-zoom {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/20 selection:text-charcoal overflow-x-hidden">
+
+  <!-- Announcement Bar -->
+  <div class="bg-charcoal text-cream text-xs py-2 px-4 text-center tracking-wide">
+    <span data-i18n="announcement">Complimentary shipping in Morocco on orders over 500 MAD • Cash on Delivery Available</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-cream/92 backdrop-blur-md border-b border-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full hover:bg-sand transition-colors" aria-label="Menu">
+        <svg class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+
+      <!-- Brand Logo (Dynamically Editable from Owner Panel) -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-full border border-gold flex items-center justify-center bg-white/70 group-hover:bg-gold/10 transition-colors shrink-0">
+          <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 3C7 3 4 7 4 12c0 3.5 2 6.5 5 8 1.5-4 4.5-7 11-8-2.5-5-5-9-8-9z" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 20c2-2 5-3 9-3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-display text-xl sm:text-2xl font-semibold tracking-wider text-charcoal brand-name-display">ZAYF <span class="text-gold font-normal">|</span> <span class="font-arabic">زيف</span></span>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-muted mt-0.5 hidden sm:block brand-tagline-display">ATELIER OF MODESTY</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80">
+        <a href="#home" class="hover:text-gold transition-colors" data-i18n="navHome">Home</a>
+        <a href="#collections" class="hover:text-gold transition-colors" data-i18n="navCollections">Collections</a>
+        <a href="#about" class="hover:text-gold transition-colors" data-i18n="navAbout">About</a>
+        <a href="#contact" class="hover:text-gold transition-colors" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <!-- Actions: Language Toggle, Owner Lock Icon, Cart -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Language Toggle -->
+        <button id="lang-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-taupe/70 bg-white/80 hover:border-gold hover:text-gold text-xs font-semibold transition-all shadow-sm" aria-label="Toggle Language">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5-2.5 4-5.5 4-9s-1.5-6.5-4-9m0 18c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9M3.5 9h17M3.5 15h17" />
+          </svg>
+          <span id="lang-label">العربية</span>
+        </button>
+
+        <!-- Discreet Owner Panel Lock Button -->
+        <button id="owner-open-btn" class="p-2 rounded-full border border-taupe/50 bg-white/60 text-muted hover:text-gold hover:border-gold transition-all" title="Owner Panel" aria-label="Owner Panel">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+        </button>
+
+        <!-- Shopping Cart Button -->
+        <button id="cart-open-btn" class="relative p-2.5 rounded-full bg-charcoal text-cream hover:bg-gold transition-colors shadow-sm" aria-label="Shopping Cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+          </svg>
+          <span id="cart-badge" class="absolute -top-1 -right-1 bg-gold text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-sand bg-cream px-4 py-4 space-y-2 text-sm font-medium">
+      <a href="#home" class="block py-2 hover:text-gold" data-i18n="navHome">Home</a>
+      <a href="#collections" class="block py-2 hover:text-gold" data-i18n="navCollections">Collections</a>
+      <a href="#about" class="block py-2 hover:text-gold" data-i18n="navAbout">About</a>
+      <a href="#contact" class="block py-2 hover:text-gold" data-i18n="navContact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-cream via-sand/60 to-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-6 space-y-6 animate-fade-up">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-taupe/50 text-xs font-medium text-gold tracking-wider uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            <span data-i18n="heroBadge">New Autumn / Winter Collection</span>
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-charcoal leading-[1.15]" data-i18n="heroTitle">
+            Timeless Elegance, Draped in Silk & Grace.
+          </h1>
+          <p class="text-base sm:text-lg text-muted max-w-xl leading-relaxed" data-i18n="heroSubtitle">
+            Discover handcrafted headscarves thoughtfully woven for effortless comfort, radiant drape, and understated luxury. Designed for the modern woman.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#collections" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-charcoal text-cream text-sm font-medium hover:bg-gold transition-all shadow-lg shadow-charcoal/10">
+              <span data-i18n="heroCta">Shop Now</span>
+              <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+            <a href="#about" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-charcoal/20 text-charcoal text-sm font-medium hover:border-gold hover:text-gold transition-all" data-i18n="heroSecondary">
+              Our Craft
+            </a>
+          </div>
+
+          <!-- Trust Highlights -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-taupe/40 max-w-lg">
+            <div>
+              <p class="font-display text-xl sm:text-2xl font-semibold text-charcoal">100%</p>
+              <p class="text-xs text-muted mt-0.5" data-i18n="stat1">Premium Fabrics</p>
+            </div>
+            <div>
+              <p class="font-display text-xl sm:text-2xl font-semibold text-charcoal">24-48h</p>
+              <p class="text-xs text-muted mt-0.5" data-i18n="stat2">Morocco Delivery</p>
+            </div>
+            <div>
+              <p class="font-display text-xl sm:text-2xl font-semibold text-charcoal">4.9/5</p>
+              <p class="text-xs text-muted mt-0.5" data-i18n="stat3">Customer Rating</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Showcase Frame -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-lg aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-charcoal/10 border border-white/80 bg-sand flex items-center justify-center">
+            <div id="hero-featured-visual" class="w-full h-full">
+              <!-- Populated from first product photo or refined placeholder -->
+            </div>
+            <!-- Floating Editorial Card -->
+            <div class="absolute bottom-6 left-6 right-6 bg-cream/92 backdrop-blur-md p-4 rounded-2xl border border-white flex items-center justify-between shadow-lg">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-gold font-semibold" data-i18n="heroCardLabel">Signature Piece</p>
+                <p class="font-display text-base font-semibold text-charcoal" id="hero-featured-name">Medina Silk Hijab</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-charcoal text-cream text-xs font-semibold" id="hero-featured-price">190 MAD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections / Product Catalog -->
+  <section id="collections" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-2" data-i18n="colEyebrow">Curated Wardrobe</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-charcoal" data-i18n="colTitle">Our Collections</h2>
+      </div>
+
+      <!-- Category Filters -->
+      <div id="category-filters" class="flex flex-wrap gap-2">
+        <button data-category="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-charcoal text-cream transition-all" data-i18n="catAll">All</button>
+        <button data-category="silk" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-taupe/50 text-charcoal hover:border-gold transition-all" data-i18n="catSilk">Medina Silk</button>
+        <button data-category="chiffon" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-taupe/50 text-charcoal hover:border-gold transition-all" data-i18n="catChiffon">Chiffon</button>
+        <button data-category="cotton" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-taupe/50 text-charcoal hover:border-gold transition-all" data-i18n="catCotton">Cotton</button>
+        <button data-category="jersey" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-taupe/50 text-charcoal hover:border-gold transition-all" data-i18n="catJersey">Jersey</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+      <!-- Dynamically populated by JS -->
+    </div>
+  </section>
+
+  <!-- About / Brand Story Section -->
+  <section id="about" class="bg-sand/50 border-y border-sand py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-5">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold" data-i18n="aboutEyebrow">The Brand Story</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-charcoal leading-tight" data-i18n="aboutTitle">
+          Crafted with Intention, Inspired by Moroccan Heritage
+        </h2>
+        <p class="text-muted leading-relaxed" data-i18n="aboutText1">
+          Born from a passion for modest luxury, our brand blends timeless elegance with breathable, everyday comfort. Every scarf is hand-finished with delicate rolled hems and carefully curated earthy tones that effortlessly complement your wardrobe.
+        </p>
+        <p class="text-muted leading-relaxed" data-i18n="aboutText2">
+          Whether it is a celebratory silk drape or your go-to cotton weave for sunny mornings, our mission is to make every woman feel poised, confident, and uniquely herself.
+        </p>
+        <div class="grid grid-cols-2 gap-4 pt-4">
+          <div class="p-4 rounded-2xl bg-white/80 border border-taupe/30">
+            <p class="font-display font-semibold text-charcoal" data-i18n="feat1Title">Hand-Rolled Edges</p>
+            <p class="text-xs text-muted mt-1" data-i18n="feat1Desc">Refined couture finishing for lasting wear.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/80 border border-taupe/30">
+            <p class="font-display font-semibold text-charcoal" data-i18n="feat2Title">Breathable Weaves</p>
+            <p class="text-xs text-muted mt-1" data-i18n="feat2Desc">Lightweight fabrics made for all seasons.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Swatch Palette Card -->
+      <div class="bg-cream p-8 sm:p-10 rounded-[2rem] border border-taupe/40 shadow-xl shadow-charcoal/5">
+        <p class="font-display text-lg font-semibold text-charcoal mb-6" data-i18n="paletteTitle">Signature Color Palette</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div class="space-y-2">
+            <div class="h-24 rounded-2xl bg-[#EFE9DF] border border-taupe/30"></div>
+            <p class="text-xs font-medium text-charcoal" data-i18n="swCream">Alabaster Cream</p>
+          </div>
+          <div class="space-y-2">
+            <div class="h-24 rounded-2xl bg-[#C7B8A5]"></div>
+            <p class="text-xs font-medium text-charcoal" data-i18n="swTaupe">Warm Taupe</p>
+          </div>
+          <div class="space-y-2">
+            <div class="h-24 rounded-2xl bg-[#B08D57]"></div>
+            <p class="text-xs font-medium text-charcoal" data-i18n="swGold">Desert Gold</p>
+          </div>
+          <div class="space-y-2">
+            <div class="h-24 rounded-2xl bg-[#8A6D5E]"></div>
+            <p class="text-xs font-medium text-charcoal" data-i18n="swRose">Dusty Mocha</p>
+          </div>
+          <div class="space-y-2">
+            <div class="h-24 rounded-2xl bg-[#4F5D4E]"></div>
+            <p class="text-xs font-medium text-charcoal" data-i18n="swSage">Olive Sage</p>
+          </div>
+          <div class="space-y-2">
+            <div class="h-24 rounded-2xl bg-[#24211E]"></div>
+            <p class="text-xs font-medium text-charcoal" data-i18n="swObsidian">Noir Charcoal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Footer -->
+  <footer id="contact" class="bg-charcoal text-cream pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+        <div class="space-y-4">
+          <div class="font-display text-2xl font-semibold tracking-wider brand-name-display-light">ZAYF <span class="text-gold">|</span> <span class="font-arabic">زيف</span></div>
+          <p class="text-sm text-cream/70 leading-relaxed max-w-xs" data-i18n="footerDesc">
+            Luxury headscarves and modest essentials delivered across Morocco with care and elegance.
+          </p>
+        </div>
+        <div class="space-y-3 text-sm">
+          <p class="font-semibold text-gold uppercase tracking-wider text-xs" data-i18n="footerLinks">Quick Links</p>
+          <ul class="space-y-2 text-cream/75">
+            <li><a href="#home" class="hover:text-gold transition-colors" data-i18n="navHome">Home</a></li>
+            <li><a href="#collections" class="hover:text-gold transition-colors" data-i18n="navCollections">Collections</a></li>
+            <li><a href="#about" class="hover:text-gold transition-colors" data-i18n="navAbout">About</a></li>
+          </ul>
+        </div>
+        <div class="space-y-3 text-sm">
+          <p class="font-semibold text-gold uppercase tracking-wider text-xs" data-i18n="footerContact">Contact Us</p>
+          <p class="text-cream/75">Casablanca, Morocco</p>
+          <p class="text-cream/75">contact@zayf-boutique.ma</p>
+          <p class="text-cream/75" dir="ltr">+212 6 00 00 00 00</p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/50">
+        <span id="footer-copyright">© 2026 ZAYF | زيف. All rights reserved.</span>
+        <button id="footer-owner-btn" class="inline-flex items-center gap-1.5 text-cream/40 hover:text-gold transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          <span data-i18n="ownerAccess">Owner Panel</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-charcoal/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="cart-drawer cart-drawer-closed fixed top-0 bottom-0 right-0 rtl:right-auto rtl:left-0 w-full max-w-md bg-cream z-50 shadow-2xl flex flex-col">
+    <div class="p-6 border-b border-sand flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-xl font-semibold text-charcoal" data-i18n="cartTitle">Your Bag</h3>
+        <p class="text-xs text-muted" id="cart-subtitle">0 items</p>
+      </div>
+      <button id="cart-close-btn" class="p-2 rounded-full hover:bg-sand transition-colors" aria-label="Close cart">
+        <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <div class="p-6 border-t border-sand bg-white/60 space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-muted" data-i18n="subtotal">Subtotal</span>
+        <span id="cart-subtotal" class="font-display text-lg font-semibold text-charcoal">0 MAD</span>
+      </div>
+      <p class="text-[11px] text-muted" data-i18n="shippingNote">Shipping calculated at checkout (Free over 500 MAD).</p>
+      <button id="proceed-checkout-btn" class="w-full py-3.5 rounded-full bg-charcoal text-cream text-sm font-semibold hover:bg-gold transition-colors disabled:opacity-40 disabled:cursor-not-allowed" data-i18n="proceedCheckout">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm overflow-y-auto">
+    <div class="relative bg-cream w-full max-w-2xl rounded-3xl shadow-2xl border border-sand overflow-hidden my-8">
+      <div class="px-6 py-5 bg-white border-b border-sand flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-xl sm:text-2xl font-semibold text-charcoal" data-i18n="checkoutTitle">Complete Your Order</h3>
+          <p class="text-xs text-muted" data-i18n="checkoutSubtitle">Please enter your delivery details below.</p>
+        </div>
+        <button id="checkout-close-btn" class="p-2 rounded-full hover:bg-sand transition-colors" aria-label="Close checkout">
+          <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="checkout-form" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <div id="form-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblName">Full Name *</label>
+            <input type="text" id="cust-name" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblPhone">Phone Number *</label>
+            <input type="tel" id="cust-phone" required placeholder="+212 6..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblCity">City *</label>
+            <select id="cust-city" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblPayment">Payment Method *</label>
+            <select id="cust-payment" class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15">
+              <option value="Cash on Delivery" data-i18n="payCod">Cash on Delivery</option>
+              <option value="Credit Card" data-i18n="payCard">Credit Card</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblAddress">Delivery Address *</label>
+          <input type="text" id="cust-address" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblNotes">Order Notes</label>
+          <textarea id="cust-notes" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15"></textarea>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-sand/60 border border-taupe/30 flex items-center justify-between">
+          <span class="text-sm font-medium text-charcoal" data-i18n="totalToPay">Total (incl. Shipping)</span>
+          <span id="checkout-total" class="font-display text-lg font-bold text-charcoal">0 MAD</span>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-charcoal text-cream text-sm font-semibold hover:bg-gold transition-colors shadow-lg" data-i18n="confirmOrderBtn">
+          Confirm Order
+        </button>
+      </form>
+
+      <!-- Order Confirmation Screen -->
+      <div id="order-confirmation" class="hidden p-8 text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-700 flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        </div>
+        <h4 class="font-display text-2xl font-semibold text-charcoal" data-i18n="orderSuccessTitle">Thank You for Your Order!</h4>
+        <p class="text-sm text-muted max-w-md mx-auto" data-i18n="orderSuccessMsg">
+          We have received your order and will contact you shortly to confirm delivery.
+        </p>
+        <div class="p-4 rounded-2xl bg-white border border-sand max-w-sm mx-auto text-sm space-y-2">
+          <div class="flex justify-between">
+            <span class="text-muted" data-i18n="orderNumberLbl">Order Number</span>
+            <span id="conf-order-id" class="font-bold text-gold">#ZAYF-0000</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-muted" data-i18n="lblName">Full Name</span>
+            <span id="conf-name" class="font-medium text-charcoal"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-muted" data-i18n="lblCity">City</span>
+            <span id="conf-city" class="font-medium text-charcoal"></span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-sand">
+            <span class="text-muted" data-i18n="totalToPay">Total</span>
+            <span id="conf-total" class="font-bold text-charcoal"></span>
+          </div>
+        </div>
+        <button id="conf-done-btn" class="px-8 py-3 rounded-full bg-charcoal text-cream text-sm font-semibold hover:bg-gold transition-colors" data-i18n="continueShopping">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner PIN Login Modal -->
+  <div id="owner-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/70 backdrop-blur-sm">
+    <div class="bg-cream w-full max-w-sm rounded-3xl shadow-2xl border border-sand p-7 text-center space-y-5 relative">
+      <button id="owner-login-close" class="absolute top-4 right-4 rtl:right-auto rtl:left-4 p-2 rounded-full hover:bg-sand text-muted" aria-label="Close">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="w-12 h-12 mx-auto rounded-full bg-gold/15 text-gold flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+      </div>
+
+      <div>
+        <h3 class="font-display text-xl font-semibold text-charcoal" data-i18n="ownerLoginTitle">Owner Panel</h3>
+        <p class="text-xs text-muted mt-1" data-i18n="ownerLoginSub">Enter your secret PIN to manage orders & products.</p>
+      </div>
+
+      <form id="owner-login-form" class="space-y-4">
+        <input type="password" id="owner-pin-input" maxlength="8" inputmode="numeric" placeholder="••••" class="w-full text-center tracking-[0.5em] text-lg font-bold px-4 py-3 rounded-xl bg-white border border-taupe/60 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20" />
+        <p id="owner-pin-error" class="hidden text-xs text-red-600 font-medium"></p>
+        <p class="text-[11px] text-muted bg-sand/70 py-1.5 px-3 rounded-full inline-block" data-i18n="defaultPinNote">Default PIN: 1234 (editable in Settings)</p>
+        <button type="submit" class="w-full py-3 rounded-full bg-charcoal text-cream text-sm font-semibold hover:bg-gold transition-colors" data-i18n="unlockBtn">
+          Unlock Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner-Only Admin Dashboard Modal -->
+  <div id="owner-dashboard-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-charcoal/75 backdrop-blur-sm">
+    <div class="bg-cream w-full max-w-6xl h-[92vh] rounded-3xl shadow-2xl border border-sand flex flex-col overflow-hidden">
+      <!-- Dashboard Header -->
+      <div class="px-5 sm:px-8 py-4 bg-white border-b border-sand flex flex-wrap items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-charcoal text-gold flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2" />
+              <circle cx="12" cy="12" r="9" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-lg sm:text-xl font-semibold text-charcoal" data-i18n="dashTitle">Owner Dashboard</h3>
+            <p class="text-[11px] text-muted" data-i18n="dashSub">Orders, Products & Store Settings</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Tabs -->
+          <div class="flex bg-sand/70 p-1 rounded-full">
+            <button data-tab="orders" class="owner-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-cream transition-all" data-i18n="tabOrders">Orders</button>
+            <button data-tab="products" class="owner-tab px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal hover:text-gold transition-all" data-i18n="tabProducts">Products</button>
+            <button data-tab="settings" class="owner-tab px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal hover:text-gold transition-all" data-i18n="tabSettings">Settings</button>
+          </div>
+          <button id="owner-dash-close" class="p-2 rounded-full hover:bg-sand text-charcoal transition-colors" aria-label="Close dashboard">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Content Area -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-8">
+
+        <!-- TAB 1: ORDERS -->
+        <div id="tab-panel-orders" class="space-y-6">
+          <!-- Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-white border border-sand shadow-sm">
+              <p class="text-xs uppercase tracking-wider text-muted font-semibold" data-i18n="sumTotalOrders">Total Orders</p>
+              <p id="stat-total-orders" class="font-display text-3xl font-bold text-charcoal mt-1">0</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-sand shadow-sm">
+              <p class="text-xs uppercase tracking-wider text-muted font-semibold" data-i18n="sumPendingOrders">Pending Orders</p>
+              <p id="stat-pending-orders" class="font-display text-3xl font-bold text-gold mt-1">0</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-sand shadow-sm">
+              <p class="text-xs uppercase tracking-wider text-muted font-semibold" data-i18n="sumRevenue">Total Revenue</p>
+              <p id="stat-revenue" class="font-display text-3xl font-bold text-charcoal mt-1">0 MAD</p>
+            </div>
+          </div>
+
+          <!-- Orders List -->
+          <div id="orders-container" class="space-y-4">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- TAB 2: PRODUCTS -->
+        <div id="tab-panel-products" class="hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h4 class="font-display text-xl font-semibold text-charcoal" data-i18n="manageProducts">Manage Products</h4>
+              <p class="text-xs text-muted" data-i18n="manageProductsSub">Upload real photos, edit names/prices, or add new headscarves.</p>
+            </div>
+            <button id="add-product-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoal text-cream text-xs font-semibold hover:bg-gold transition-colors shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              <span data-i18n="addNewProductBtn">Add New Product</span>
+            </button>
+          </div>
+
+          <!-- Product Editor Form (Add / Edit) -->
+          <div id="product-editor-card" class="hidden bg-white p-6 rounded-3xl border border-gold/40 shadow-md space-y-5">
+            <div class="flex items-center justify-between border-b border-sand pb-3">
+              <h5 id="editor-heading" class="font-display text-lg font-semibold text-charcoal">Add New Product</h5>
+              <button type="button" id="editor-cancel-btn" class="text-xs font-medium text-muted hover:text-charcoal" data-i18n="cancelBtn">Cancel</button>
+            </div>
+
+            <form id="product-editor-form" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <input type="hidden" id="edit-prod-id" />
+
+              <!-- Left: Photo Upload / Preview -->
+              <div class="lg:col-span-4 space-y-3">
+                <label class="block text-xs font-semibold text-charcoal" data-i18n="lblProductPhoto">Product Photo</label>
+                <div id="editor-photo-preview" class="aspect-[4/4.5] rounded-2xl overflow-hidden bg-sand/50 border border-dashed border-taupe flex items-center justify-center">
+                  <!-- Live preview -->
+                </div>
+                <div class="space-y-2">
+                  <label class="block w-full text-center cursor-pointer py-2 px-4 rounded-full bg-cream border border-charcoal/20 text-xs font-semibold text-charcoal hover:border-gold hover:text-gold transition-colors">
+                    <span data-i18n="uploadPhotoBtn">Upload Photo from Device</span>
+                    <input type="file" id="edit-prod-file" accept="image/*" class="hidden" />
+                  </label>
+                  <input type="url" id="edit-prod-url" placeholder="Or paste image URL (https://...)" class="w-full px-3 py-2 rounded-xl bg-cream/60 border border-taupe/50 text-xs focus:outline-none focus:border-gold" />
+                  <button type="button" id="remove-photo-btn" class="w-full py-1.5 rounded-full text-[11px] font-medium text-red-600 hover:bg-red-50 transition-colors" data-i18n="removePhotoBtn">Remove Photo</button>
+                </div>
+              </div>
+
+              <!-- Right: Fields & Color Swatches -->
+              <div class="lg:col-span-8 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblNameEn">Name (English) *</label>
+                    <input type="text" id="edit-name-en" required class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblNameAr">Name (Arabic) *</label>
+                    <input type="text" id="edit-name-ar" required dir="rtl" class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblFabricEn">Fabric Tag (EN) *</label>
+                    <input type="text" id="edit-fabric-en" required placeholder="e.g. 100% Medina Silk" class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblFabricAr">Fabric Tag (AR) *</label>
+                    <input type="text" id="edit-fabric-ar" required dir="rtl" placeholder="مثال: حرير المدينة 100%" class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblCategory">Category</label>
+                    <select id="edit-category" class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold">
+                      <option value="silk">Medina Silk</option>
+                      <option value="chiffon">Chiffon</option>
+                      <option value="cotton">Cotton</option>
+                      <option value="jersey">Jersey</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblPriceMad">Price (MAD) *</label>
+                    <input type="number" id="edit-price-mad" required min="1" class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblPriceUsd">Price (USD) *</label>
+                    <input type="number" step="0.5" id="edit-price-usd" required min="1" class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
+                  </div>
+                </div>
+
+                <!-- Color Swatches Manager -->
+                <div class="pt-2 border-t border-sand space-y-3">
+                  <label class="block text-xs font-semibold text-charcoal" data-i18n="lblSwatches">Color Swatches</label>
+                  <div id="editor-swatches-list" class="flex flex-wrap gap-2"></div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <input type="color" id="new-swatch-hex" value="#B08D57" class="w-9 h-9 rounded-lg border border-taupe/50 cursor-pointer bg-white p-0.5" />
+                    <input type="text" id="new-swatch-en" placeholder="Color EN (e.g. Gold)" class="px-3 py-1.5 rounded-xl bg-cream/40 border border-taupe/50 text-xs w-32 focus:outline-none focus:border-gold" />
+                    <input type="text" id="new-swatch-ar" dir="rtl" placeholder="اللون بالعربية" class="px-3 py-1.5 rounded-xl bg-cream/40 border border-taupe/50 text-xs w-32 focus:outline-none focus:border-gold" />
+                    <button type="button" id="add-swatch-btn" class="px-3.5 py-1.5 rounded-full bg-sand text-charcoal text-xs font-semibold hover:bg-gold hover:text-white transition-colors" data-i18n="addSwatchBtn">+ Add Color</button>
+                  </div>
+                </div>
+
+                <div class="pt-4 flex justify-end gap-3">
+                  <button type="submit" class="px-7 py-2.5 rounded-full bg-charcoal text-cream text-xs font-semibold hover:bg-gold transition-colors shadow-md" data-i18n="saveProductBtn">Save Product</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Products List Grid -->
+          <div id="owner-products-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- TAB 3: SETTINGS -->
+        <div id="tab-panel-settings" class="hidden max-w-2xl space-y-6">
+          <div class="bg-white p-6 rounded-3xl border border-sand space-y-5">
+            <h4 class="font-display text-xl font-semibold text-charcoal" data-i18n="brandSettingsTitle">Brand Identity</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblBrandEn">Brand Name (English)</label>
+                <input type="text" id="set-brand-en" class="w-full px-4 py-2.5 rounded-xl bg-cream/50 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblBrandAr">Brand Name (Arabic)</label>
+                <input type="text" id="set-brand-ar" dir="rtl" class="w-full px-4 py-2.5 rounded-xl bg-cream/50 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblTagline">Tagline</label>
+              <input type="text" id="set-tagline" class="w-full px-4 py-2.5 rounded-xl bg-cream/50 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl border border-sand space-y-4">
+            <h4 class="font-display text-xl font-semibold text-charcoal" data-i18n="securityTitle">Owner Security</h4>
+            <div class="max-w-xs">
+              <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblNewPin">Change Owner PIN</label>
+              <input type="password" id="set-pin" maxlength="8" inputmode="numeric" class="w-full px-4 py-2.5 rounded-xl bg-cream/50 border border-taupe/50 text-sm tracking-widest focus:outline-none focus:border-gold" />
+            </div>
+            <button id="save-settings-btn" class="px-7 py-2.5 rounded-full bg-charcoal text-cream text-xs font-semibold hover:bg-gold transition-colors" data-i18n="saveSettingsBtn">Save Settings</button>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl border border-sand flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h4 class="font-display text-base font-semibold text-charcoal" data-i18n="resetTitle">Reset Demo Catalog</h4>
+              <p class="text-xs text-muted" data-i18n="resetSub">Restore the 4 default classic headscarves (keeps your orders safe).</p>
+            </div>
+            <button id="reset-demo-btn" class="px-5 py-2 rounded-full border border-red-200 text-red-600 text-xs font-semibold hover:bg-red-50 transition-colors" data-i18n="resetBtn">Reset Products</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-charcoal text-cream px-5 py-3 rounded-full text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    Notification
+  </div>
+
+  <script>
+    // --- Storage Keys ---
+    const LS_PRODUCTS = 'zayf_products';
+    const LS_ORDERS = 'zayf_orders';
+    const LS_SETTINGS = 'zayf_settings';
+
+    // --- Default Data ---
+    const DEFAULT_SETTINGS = {
+      brandEn: 'ZAYF',
+      brandAr: 'زيف',
+      tagline: 'ATELIER OF MODESTY',
+      pin: '2345'
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        category: 'silk',
+        nameEn: 'Medina Silk Hijab',
+        nameAr: 'حجاب حرير المدينة',
+        fabricEn: '100% Medina Silk',
+        fabricAr: 'حرير المدينة 100%',
+        priceMad: 190,
+        priceUsd: 19,
+        image: '',
+        colors: [
+          { nameEn: 'Champagne', nameAr: 'شامبين', hex: '#D6C2A3' },
+          { nameEn: 'Noir', nameAr: 'أسود', hex: '#24211E' },
+          { nameEn: 'Dusty Mocha', nameAr: 'موكا', hex: '#8A6D5E' }
+        ]
+      },
+      {
+        id: 2,
+        category: 'chiffon',
+        nameEn: 'Sahara Breeze Chiffon',
+        nameAr: 'شيفون نسيم الصحراء',
+        fabricEn: 'Luxury Pearl Chiffon',
+        fabricAr: 'شيفون لؤلؤي فاخر',
+        priceMad: 140,
+        priceUsd: 14,
+        image: '',
+        colors: [
+          { nameEn: 'Alabaster', nameAr: 'كريمي', hex: '#EFE9DF' },
+          { nameEn: 'Warm Taupe', nameAr: 'رملي', hex: '#B8A590' },
+          { nameEn: 'Olive Sage', nameAr: 'زيتوني', hex: '#5A6758' }
+        ]
+      },
+      {
+        id: 3,
+        category: 'cotton',
+        nameEn: 'Atlas Soft Cotton',
+        nameAr: 'قطن الأطلس الناعم',
+        fabricEn: 'Organic Modal Cotton',
+        fabricAr: 'قطن مودال عضوي',
+        priceMad: 120,
+        priceUsd: 12,
+        image: '',
+        colors: [
+          { nameEn: 'Sandstone', nameAr: 'حجر الرمل', hex: '#C7B8A5' },
+          { nameEn: 'Blush Clay', nameAr: 'وردي ترابي', hex: '#C49A8E' },
+          { nameEn: 'Espresso', nameAr: 'إسبريسو', hex: '#43342C' }
+        ]
+      },
+      {
+        id: 4,
+        category: 'jersey',
+        nameEn: 'Everyday Luxe Jersey',
+        nameAr: 'جيرسي الفخامة اليومية',
+        fabricEn: 'Premium Stretch Jersey',
+        fabricAr: 'جيرسي مرن فاخر',
+        priceMad: 150,
+        priceUsd: 15,
+        image: '',
+        colors: [
+          { nameEn: 'Desert Gold', nameAr: 'ذهبي', hex: '#B08D57' },
+          { nameEn: 'Charcoal', nameAr: 'فحمي', hex: '#35312E' },
+          { nameEn: 'Dove Grey', nameAr: 'رمادي ناعم', hex: '#A8A39D' }
+        ]
+      }
+    ];
+
+    const i18n = {
+      en: {
+        announcement: "Complimentary shipping in Morocco on orders over 500 MAD • Cash on Delivery Available",
+        navHome: "Home",
+        navCollections: "Collections",
+        navAbout: "About",
+        navContact: "Contact",
+        heroBadge: "New Autumn / Winter Collection",
+        heroTitle: "Timeless Elegance, Draped in Silk & Grace.",
+        heroSubtitle: "Discover handcrafted headscarves thoughtfully woven for effortless comfort, radiant drape, and understated luxury. Designed for the modern woman.",
+        heroCta: "Shop Now",
+        heroSecondary: "Our Craft",
+        stat1: "Premium Fabrics",
+        stat2: "Morocco Delivery",
+        stat3: "Customer Rating",
+        heroCardLabel: "Signature Piece",
+        colEyebrow: "Curated Wardrobe",
+        colTitle: "Our Collections",
+        catAll: "All",
+        catSilk: "Medina Silk",
+        catChiffon: "Chiffon",
+        catCotton: "Cotton",
+        catJersey: "Jersey",
+        addToCart: "Add to Cart",
+        addedToast: "Added to your bag",
+        noPhotoLabel: "Add Photo in Owner Panel",
+        aboutEyebrow: "The Brand Story",
+        aboutTitle: "Crafted with Intention, Inspired by Moroccan Heritage",
+        aboutText1: "Born from a passion for modest luxury, our brand blends timeless elegance with breathable, everyday comfort. Every scarf is hand-finished with delicate rolled hems and carefully curated earthy tones that effortlessly complement your wardrobe.",
+        aboutText2: "Whether it is a celebratory silk drape or your go-to cotton weave for sunny mornings, our mission is to make every woman feel poised, confident, and uniquely herself.",
+        feat1Title: "Hand-Rolled Edges",
+        feat1Desc: "Refined couture finishing for lasting wear.",
+        feat2Title: "Breathable Weaves",
+        feat2Desc: "Lightweight fabrics made for all seasons.",
+        paletteTitle: "Signature Color Palette",
+        swCream: "Alabaster Cream",
+        swTaupe: "Warm Taupe",
+        swGold: "Desert Gold",
+        swRose: "Dusty Mocha",
+        swSage: "Olive Sage",
+        swObsidian: "Noir Charcoal",
+        footerDesc: "Luxury headscarves and modest essentials delivered across Morocco with care and elegance.",
+        footerLinks: "Quick Links",
+        footerContact: "Contact Us",
+        ownerAccess: "Owner Panel",
+        cartTitle: "Your Bag",
+        cartEmpty: "Your bag is currently empty.",
+        subtotal: "Subtotal",
+        shippingNote: "Shipping calculated at checkout (Free over 500 MAD).",
+        proceedCheckout: "Proceed to Checkout",
+        checkoutTitle: "Complete Your Order",
+        checkoutSubtitle: "Please enter your delivery details below.",
+        lblName: "Full Name *",
+        lblPhone: "Phone Number *",
+        lblCity: "City *",
+        lblAddress: "Delivery Address *",
+        lblPayment: "Payment Method *",
+        payCod: "Cash on Delivery",
+        payCard: "Credit Card",
+        lblNotes: "Order Notes",
+        totalToPay: "Total (incl. Shipping)",
+        confirmOrderBtn: "Confirm Order",
+        orderSuccessTitle: "Thank You for Your Order!",
+        orderSuccessMsg: "We have received your order and will contact you shortly to confirm delivery.",
+        orderNumberLbl: "Order Number",
+        continueShopping: "Continue Shopping",
+        itemsWord: "items",
+        itemWord: "item",
+        remove: "Remove",
+        langSwitchTo: "العربية",
+        ownerLoginTitle: "Owner Panel",
+        ownerLoginSub: "Enter your secret PIN to manage orders & products.",
+        defaultPinNote: "Default PIN: 1234 (editable in Settings)",
+        unlockBtn: "Unlock Dashboard",
+        dashTitle: "Owner Dashboard",
+        dashSub: "Orders, Products & Store Settings",
+        tabOrders: "Orders",
+        tabProducts: "Products",
+        tabSettings: "Settings",
+        sumTotalOrders: "Total Orders",
+        sumPendingOrders: "Pending Orders",
+        sumRevenue: "Total Revenue",
+        noOrdersYet: "No customer orders yet. When a customer checks out, orders will appear right here.",
+        manageProducts: "Manage Products",
+        manageProductsSub: "Upload real photos, edit names/prices, or add new headscarves.",
+        addNewProductBtn: "Add New Product",
+        cancelBtn: "Cancel",
+        lblProductPhoto: "Product Photo",
+        uploadPhotoBtn: "Upload Photo from Device",
+        removePhotoBtn: "Remove Photo",
+        lblNameEn: "Name (English) *",
+        lblNameAr: "Name (Arabic) *",
+        lblFabricEn: "Fabric Tag (EN) *",
+        lblFabricAr: "Fabric Tag (AR) *",
+        lblCategory: "Category",
+        lblPriceMad: "Price (MAD) *",
+        lblPriceUsd: "Price (USD) *",
+        lblSwatches: "Color Swatches",
+        addSwatchBtn: "+ Add Color",
+        saveProductBtn: "Save Product",
+        brandSettingsTitle: "Brand Identity",
+        lblBrandEn: "Brand Name (English)",
+        lblBrandAr: "Brand Name (Arabic)",
+        lblTagline: "Tagline",
+        securityTitle: "Owner Security",
+        lblNewPin: "Change Owner PIN",
+        saveSettingsBtn: "Save Settings",
+        resetTitle: "Reset Demo Catalog",
+        resetSub: "Restore the 4 default classic headscarves (keeps your orders safe).",
+        resetBtn: "Reset Products",
+        editBtn: "Edit",
+        deleteBtn: "Delete"
+      },
+      ar: {
+        announcement: "توصيل مجاني داخل المغرب للطلبات التي تتجاوز 500 درهم • الدفع عند الاستلام متوفر",
+        navHome: "الرئيسية",
+        navCollections: "التشكيلات",
+        navAbout: "قصتنا",
+        navContact: "تواصلي معنا",
+        heroBadge: "تشكيلة الخريف والشتاء الجديدة",
+        heroTitle: "أناقة خالدة، تنسدل بالحرير والرقي.",
+        heroSubtitle: "اكتشفي تشكيلة أوشحتنا المصنوعة بعناية لتمنحكِ راحة فائقة، انسيابية ساحرة، وفخامة هادئة تناسب المرأة العصرية.",
+        heroCta: "تسوقي الآن",
+        heroSecondary: "اكتشفي حرفتنا",
+        stat1: "أقمشة فاخرة",
+        stat2: "توصيل داخل المغرب",
+        stat3: "تقييم العميلات",
+        heroCardLabel: "قطعة مميزة",
+        colEyebrow: "خزانة مختارة بعناية",
+        colTitle: "تشكيلاتنا",
+        catAll: "الكل",
+        catSilk: "حرير المدينة",
+        catChiffon: "شيفون",
+        catCotton: "قطن",
+        catJersey: "جيرسي",
+        addToCart: "أضيفي للسلة",
+        addedToast: "تمت الإضافة إلى السلة",
+        noPhotoLabel: "أضيفي صورة من لوحة التحكم",
+        aboutEyebrow: "قصة العلامة",
+        aboutTitle: "صُنعت بشغف، ومستوحاة من الأصالة المغربية",
+        aboutText1: "ولدت علامتنا من شغف بالأناقة المحتشمة الفاخرة، لتمزج بين الرقي الكلاسيكي والراحة اليومية. كل وشاح يُشطّب يدوياً بألوان ترابية دافئة تمنح إطلالتكِ لمسة فريدة.",
+        aboutText2: "سواء كنتِ تبحثين عن حرير فاخر للمناسبات أو قطن خفيف لصباحاتكِ اليومية، رسالتنا هي أن تشعر كل امرأة بالثقة والأناقة.",
+        feat1Title: "حواف مخيطة يدوياً",
+        feat1Desc: "تشطيب راقٍ يضمن المتانة والفخامة.",
+        feat2Title: "أقمشة مسامية",
+        feat2Desc: "خامات خفيفة مناسبة لجميع الفصول.",
+        paletteTitle: "لوحة الألوان المميزة",
+        swCream: "كريمي ناعم",
+        swTaupe: "رمادي رملي",
+        swGold: "ذهبي صحراوي",
+        swRose: "موكا دافئ",
+        swSage: "أخضر زيتوني",
+        swObsidian: "أسود فحمي",
+        footerDesc: "أوشحة وحجابات فاخرة تُشحن إلى جميع مدن المغرب بعناية وأناقة.",
+        footerLinks: "روابط سريعة",
+        footerContact: "تواصلي معنا",
+        ownerAccess: "لوحة المالك",
+        cartTitle: "سلة التسوق",
+        cartEmpty: "سلة التسوق فارغة حالياً.",
+        subtotal: "المجموع الفرعي",
+        shippingNote: "تُحسب مصاريف الشحن عند إتمام الطلب (مجاني فوق 500 درهم).",
+        proceedCheckout: "إتمام الطلب",
+        checkoutTitle: "إتمام معلومات الطلب",
+        checkoutSubtitle: "المرجو إدخال معلومات التوصيل الخاصة بكِ.",
+        lblName: "الاسم الكامل *",
+        lblPhone: "رقم الهاتف *",
+        lblCity: "المدينة *",
+        lblAddress: "العنوان الكامل *",
+        lblPayment: "طريقة الدفع *",
+        payCod: "الدفع عند الاستلام",
+        payCard: "البطاقة البنكية",
+        lblNotes: "ملاحظات إضافية",
+        totalToPay: "المجموع (شامل التوصيل)",
+        confirmOrderBtn: "تأكيد الطلب",
+        orderSuccessTitle: "شكراً لطلبكِ!",
+        orderSuccessMsg: "لقد توصلنا بطلبكِ بنجاح وسنتواصل معكِ قريباً لتأكيد التوصيل.",
+        orderNumberLbl: "رقم الطلب",
+        continueShopping: "مواصلة التسوق",
+        itemsWord: "منتجات",
+        itemWord: "منتج",
+        remove: "حذف",
+        langSwitchTo: "English",
+        ownerLoginTitle: "لوحة المالك",
+        ownerLoginSub: "أدخلي الرمز السري لإدارة الطلبات والمنتجات.",
+        defaultPinNote: "الرمز الافتراضي: 1234 (قابل للتغيير في الإعدادات)",
+        unlockBtn: "فتح لوحة التحكم",
+        dashTitle: "لوحة تحكم المالك",
+        dashSub: "الطلبات، المنتجات وإعدادات المتجر",
+        tabOrders: "الطلبات",
+        tabProducts: "المنتجات",
+        tabSettings: "الإعدادات",
+        sumTotalOrders: "إجمالي الطلبات",
+        sumPendingOrders: "طلبات قيد الانتظار",
+        sumRevenue: "إجمالي المداخيل",
+        noOrdersYet: "لا توجد طلبات حالياً. عند إتمام أي عميلة للطلب، سيظهر هنا فوراً.",
+        manageProducts: "إدارة المنتجات",
+        manageProductsSub: "ارفعِ صوركِ الحقيقية، عدلي الأسماء والأثمنة، أو أضيفي منتجات جديدة.",
+        addNewProductBtn: "إضافة منتج جديد",
+        cancelBtn: "إلغاء",
+        lblProductPhoto: "صورة المنتج",
+        uploadPhotoBtn: "رفع صورة من الجهاز",
+        removePhotoBtn: "حذف الصورة",
+        lblNameEn: "الاسم (بالإنجليزية) *",
+        lblNameAr: "الاسم (بالعربية) *",
+        lblFabricEn: "نوع القماش (EN) *",
+        lblFabricAr: "نوع القماش (AR) *",
+        lblCategory: "التصنيف",
+        lblPriceMad: "الثمن (درهم) *",
+        lblPriceUsd: "الثمن (دولار) *",
+        lblSwatches: "الألوان المتوفرة",
+        addSwatchBtn: "+ إضافة لون",
+        saveProductBtn: "حفظ المنتج",
+        brandSettingsTitle: "هوية المتجر",
+        lblBrandEn: "اسم الماركة (بالإنجليزية)",
+        lblBrandAr: "اسم الماركة (بالعربية)",
+        lblTagline: "الشعار الفرعي (Tagline)",
+        securityTitle: "الأمان",
+        lblNewPin: "تغيير الرمز السري (PIN)",
+        saveSettingsBtn: "حفظ الإعدادات",
+        resetTitle: "إعادة تعيين المنتجات",
+        resetSub: "استعادة المنتجات الافتراضية الأربعة (الطلبات تبقى محفوظة).",
+        resetBtn: "إعادة التعيين",
+        editBtn: "تعديل",
+        deleteBtn: "حذف"
+      }
+    };
+
+    const moroccanCities = [
+      { value: "Casablanca", en: "Casablanca", ar: "الدار البيضاء" },
+      { value: "Rabat", en: "Rabat", ar: "الرباط" },
+      { value: "Marrakech", en: "Marrakech", ar: "مراكش" },
+      { value: "Tangier", en: "Tangier", ar: "طنجة" },
+      { value: "Fes", en: "Fes", ar: "فاس" },
+      { value: "Agadir", en: "Agadir", ar: "أكادير" },
+      { value: "Meknes", en: "Meknes", ar: "مكناس" },
+      { value: "Oujda", en: "Oujda", ar: "وجدة" },
+      { value: "Kenitra", en: "Kenitra", ar: "القنيطرة" },
+      { value: "Tetouan", en: "Tetouan", ar: "تطوان" },
+      { value: "Other", en: "Other", ar: "مدينة أخرى" }
+    ];
+
+    const orderStatuses = [
+      { value: 'Pending', en: 'Pending', ar: 'قيد الانتظار', cls: 'bg-amber-100 text-amber-800 border-amber-200' },
+      { value: 'Confirmed', en: 'Confirmed', ar: 'مؤكد', cls: 'bg-blue-100 text-blue-800 border-blue-200' },
+      { value: 'Shipped', en: 'Shipped', ar: 'تم الشحن', cls: 'bg-purple-100 text-purple-800 border-purple-200' },
+      { value: 'Delivered', en: 'Delivered', ar: 'تم التوصيل', cls: 'bg-green-100 text-green-800 border-green-200' }
+    ];
+
+    // --- State Management with LocalStorage ---
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let settings = loadJSON(LS_SETTINGS, { ...DEFAULT_SETTINGS });
+    let products = loadJSON(LS_PRODUCTS, JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
+    let orders = loadJSON(LS_ORDERS, []);
+    let currentLang = 'en';
+    let activeCategory = 'all';
+    let selectedColors = {};
+    let cart = [];
+
+    // Editor temp state
+    let editorPhotoData = '';
+    let editorSwatches = [];
+
+    function saveSettings() {
+      localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
+    }
+    function saveProducts() {
+      try {
+        localStorage.setItem(LS_PRODUCTS, JSON.stringify(products));
+      } catch (err) {
+        showToast(currentLang === 'ar' ? 'الصورة كبيرة جداً للتخزين المحلي، جربي صورة أصغر أو رابطاً' : 'Image too large for browser storage. Try a smaller photo or URL.');
+      }
+    }
+    function saveOrders() {
+      localStorage.setItem(LS_ORDERS, JSON.stringify(orders));
+    }
+
+    function t(key) {
+      return i18n[currentLang][key] || key;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // --- Placeholder Studio Frame when no real photo is uploaded yet ---
+    function buildStudioPlaceholder(accentHex = '#C7B8A5', compact = false) {
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#F4EFE7] via-[#EAE2D6] to-[#DFD4C3] p-4 text-center relative overflow-hidden">
+          <div class="w-16 h-16 rounded-full border border-white/80 bg-white/40 backdrop-blur flex items-center justify-center shadow-sm mb-2" style="box-shadow: inset 0 0 0 2px ${accentHex}33;">
+            <svg class="w-7 h-7 text-muted/80" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+            </svg>
+          </div>
+          ${compact ? '' : `<span class="text-[11px] font-medium text-muted/90 tracking-wide">${t('noPhotoLabel')}</span>`}
+          <div class="absolute bottom-3 left-3 w-3 h-3 rounded-full border border-white/80" style="background-color:${accentHex}"></div>
+        </div>
+      `;
+    }
+
+    function renderProductVisual(product, accentHex, compact = false) {
+      if (product.image && product.image.trim() !== '') {
+        return `<img src="${product.image}" alt="${product.nameEn}" class="w-full h-full object-cover product-img-zoom" onerror="this.parentElement.innerHTML = buildStudioPlaceholder('${accentHex}', ${compact})" />`;
+      }
+      return buildStudioPlaceholder(accentHex, compact);
+    }
+
+    // --- Brand Identity Sync ---
+    function applyBrandIdentity() {
+      const htmlBrand = `${settings.brandEn} <span class="text-gold font-normal">|</span> <span class="font-arabic">${settings.brandAr}</span>`;
+      document.querySelectorAll('.brand-name-display, .brand-name-display-light').forEach(el => {
+        el.innerHTML = htmlBrand;
+      });
+      document.querySelectorAll('.brand-tagline-display').forEach(el => {
+        el.textContent = settings.tagline;
+      });
+      document.title = `${settings.brandEn} | ${settings.brandAr} — Luxury Headscarves & Hijabs`;
+      document.getElementById('footer-copyright').textContent = `© 2026 ${settings.brandEn} | ${settings.brandAr}. ${currentLang === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}`;
+    }
+
+    // --- Hero Showcase Sync ---
+    function renderHeroFeatured() {
+      const container = document.getElementById('hero-featured-visual');
+      const nameEl = document.getElementById('hero-featured-name');
+      const priceEl = document.getElementById('hero-featured-price');
+      if (products.length === 0) return;
+      const feat = products[0];
+      const hex = (feat.colors && feat.colors[0]) ? feat.colors[0].hex : '#B08D57';
+      container.innerHTML = renderProductVisual(feat, hex, false);
+      nameEl.textContent = currentLang === 'ar' ? feat.nameAr : feat.nameEn;
+      priceEl.textContent = `${feat.priceMad} MAD`;
+    }
+
+    // --- Language Switching ---
+    function applyLanguage() {
+      const html = document.documentElement;
+      html.lang = currentLang;
+      html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) {
+          el.textContent = i18n[currentLang][key];
+        }
+      });
+
+      document.getElementById('lang-label').textContent = t('langSwitchTo');
+      applyBrandIdentity();
+      populateCities();
+      renderHeroFeatured();
+      renderProducts();
+      renderCart();
+      renderOwnerOrders();
+      renderOwnerProducts();
+    }
+
+    function populateCities() {
+      const select = document.getElementById('cust-city');
+      const currentVal = select.value;
+      select.innerHTML = moroccanCities.map(c =>
+        `<option value="${c.value}">${currentLang === 'ar' ? c.ar : c.en}</option>`
+      ).join('');
+      if (currentVal) select.value = currentVal;
+    }
+
+    // --- Render Storefront Products ---
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = activeCategory === 'all'
+        ? products
+        : products.filter(p => p.category === activeCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-muted text-sm">${currentLang === 'ar' ? 'لا توجد منتجات في هذا التصنيف حالياً.' : 'No products in this category yet.'}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const colors = product.colors && product.colors.length > 0 ? product.colors : [{ nameEn: 'Default', nameAr: 'افتراضي', hex: '#C7B8A5' }];
+        const cIdx = selectedColors[product.id] < colors.length ? (selectedColors[product.id] || 0) : 0;
+        const activeColor = colors[cIdx];
+        const name = currentLang === 'ar' ? product.nameAr : product.nameEn;
+        const fabric = currentLang === 'ar' ? product.fabricAr : product.fabricEn;
+        const colorName = currentLang === 'ar' ? activeColor.nameAr : activeColor.nameEn;
+
+        const dots = colors.map((c, idx) => `
+          <button
+            type="button"
+            onclick="selectColor(${product.id}, ${idx})"
+            title="${currentLang === 'ar' ? c.nameAr : c.nameEn}"
+            class="w-5 h-5 rounded-full border transition-transform ${idx === cIdx ? 'scale-110 ring-2 ring-offset-2 ring-gold border-white' : 'border-taupe/60 hover:scale-105'}"
+            style="background-color: ${c.hex};"
+            aria-label="${c.nameEn}"
+          ></button>
+        `).join('');
+
+        return `
+          <article class="product-card group bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:shadow-charcoal/5 transition-all duration-300 flex flex-col">
+            <div class="relative aspect-[4/4.5] overflow-hidden bg-sand/40">
+              ${renderProductVisual(product, activeColor.hex, false)}
+              <span class="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 rounded-full bg-cream/92 backdrop-blur text-[10px] uppercase tracking-wider font-semibold text-charcoal border border-white shadow-sm">
+                ${fabric}
+              </span>
+            </div>
+            <div class="p-5 flex flex-col flex-1 gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-display text-base font-semibold text-charcoal leading-snug">${name}</h3>
+                  <p class="text-xs text-muted mt-0.5">${colorName}</p>
+                </div>
+                <div class="text-end shrink-0">
+                  <p class="font-semibold text-sm text-charcoal">${product.priceMad} MAD</p>
+                  <p class="text-[11px] text-muted">$${product.priceUsd}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1 flex-wrap">
+                ${dots}
+              </div>
+
+              <button
+                onclick="addToCart(${product.id})"
+                class="mt-auto w-full py-2.5 rounded-full bg-cream border border-charcoal/15 text-charcoal text-xs font-semibold hover:bg-charcoal hover:text-cream transition-all"
+              >
+                ${t('addToCart')}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectColor(productId, colorIndex) {
+      selectedColors[productId] = colorIndex;
+      renderProducts();
+    }
+
+    // --- Cart Logic ---
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const colors = product.colors && product.colors.length > 0 ? product.colors : [{ nameEn: 'Default', nameAr: 'افتراضي', hex: '#C7B8A5' }];
+      const cIdx = selectedColors[productId] < colors.length ? (selectedColors[productId] || 0) : 0;
+      const color = colors[cIdx];
+      const key = `${productId}-${cIdx}`;
+
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ key, productId, colorIndex: cIdx, qty: 1, product, color });
+      }
+      renderCart();
+      showToast(t('addedToast'));
+    }
+
+    function updateQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+      renderCart();
+    }
+
+    function removeFromCart(key) {
+      cart = cart.filter(i => i.key !== key);
+      renderCart();
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.product.priceMad * item.qty, 0);
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const shipping = subtotal === 0 || subtotal >= 500 ? 0 : 35;
+      return { subtotal, totalItems, shipping, grandTotal: subtotal + shipping };
+    }
+
+    function renderCart() {
+      const { subtotal, totalItems } = getCartTotals();
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-subtitle').textContent = `${totalItems} ${totalItems === 1 ? t('itemWord') : t('itemsWord')}`;
+      document.getElementById('cart-subtotal').textContent = `${subtotal} MAD`;
+
+      const container = document.getElementById('cart-items');
+      const checkoutBtn = document.getElementById('proceed-checkout-btn');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-muted space-y-3">
+            <svg class="w-12 h-12 text-taupe" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+            </svg>
+            <p class="text-sm">${t('cartEmpty')}</p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      container.innerHTML = cart.map(item => {
+        const name = currentLang === 'ar' ? item.product.nameAr : item.product.nameEn;
+        const colorName = currentLang === 'ar' ? item.color.nameAr : item.color.nameEn;
+        return `
+          <div class="flex gap-4 p-3 rounded-2xl bg-white border border-sand">
+            <div class="w-16 h-20 rounded-xl overflow-hidden shrink-0 border border-sand">
+              ${renderProductVisual(item.product, item.color.hex, true)}
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <h4 class="text-sm font-semibold text-charcoal truncate">${name}</h4>
+                <p class="text-xs text-muted">${colorName}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2">
+                <div class="inline-flex items-center rounded-full border border-taupe/50 bg-cream">
+                  <button onclick="updateQty('${item.key}', -1)" class="w-6 h-6 text-xs font-bold hover:text-gold">−</button>
+                  <span class="px-2 text-xs font-semibold">${item.qty}</span>
+                  <button onclick="updateQty('${item.key}', 1)" class="w-6 h-6 text-xs font-bold hover:text-gold">+</button>
+                </div>
+                <span class="text-sm font-semibold text-charcoal">${item.product.priceMad * item.qty} MAD</span>
+              </div>
+            </div>
+            <button onclick="removeFromCart('${item.key}')" class="self-start text-muted hover:text-red-600 p-1" aria-label="${t('remove')}">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- Owner Dashboard: Orders Tab ---
+    function renderOwnerOrders() {
+      const totalOrders = orders.length;
+      const pendingOrders = orders.filter(o => o.status === 'Pending').length;
+      const revenue = orders.reduce((sum, o) => sum + (o.totalMad || 0), 0);
+
+      document.getElementById('stat-total-orders').textContent = totalOrders;
+      document.getElementById('stat-pending-orders').textContent = pendingOrders;
+      document.getElementById('stat-revenue').textContent = `${revenue} MAD`;
+
+      const container = document.getElementById('orders-container');
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="p-10 rounded-3xl bg-white border border-dashed border-taupe text-center text-muted text-sm">
+            ${t('noOrdersYet')}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = orders.map(order => {
+        const statusMeta = orderStatuses.find(s => s.value === order.status) || orderStatuses[0];
+        const statusOptions = orderStatuses.map(s =>
+          `<option value="${s.value}" ${order.status === s.value ? 'selected' : ''}>${currentLang === 'ar' ? s.ar : s.en}</option>`
+        ).join('');
+
+        const itemsHtml = order.items.map(it => `
+          <div class="flex items-center justify-between text-xs py-1 border-b border-sand/60 last:border-0">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full border border-taupe/50" style="background:${it.colorHex}"></span>
+              <span class="font-medium text-charcoal">${currentLang === 'ar' ? it.nameAr : it.nameEn}</span>
+              <span class="text-muted">(${currentLang === 'ar' ? it.colorAr : it.colorEn})</span>
+              <span class="font-bold text-gold">×${it.qty}</span>
+            </div>
+            <span class="font-semibold text-charcoal">${it.priceMad * it.qty} MAD</span>
+          </div>
+        `).join('');
+
+        return `
+          <div class="p-5 rounded-2xl bg-white border border-sand shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-sand">
+              <div>
+                <span class="font-bold text-gold text-sm">${order.id}</span>
+                <span class="text-xs text-muted mx-2">•</span>
+                <span class="text-xs text-muted">${order.date}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <select onchange="updateOrderStatus('${order.id}', this.value)" class="text-xs font-semibold px-3 py-1.5 rounded-full border cursor-pointer focus:outline-none ${statusMeta.cls}">
+                  ${statusOptions}
+                </select>
+                <button onclick="deleteOrder('${order.id}')" class="p-1.5 rounded-full text-muted hover:text-red-600 hover:bg-red-50 transition-colors" title="${t('deleteBtn')}">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="space-y-1">
+                <p><span class="text-muted">${t('lblName').replace(' *','')}:</span> <strong class="text-charcoal">${order.customerName}</strong></p>
+                <p><span class="text-muted">${t('lblPhone').replace(' *','')}:</span> <span dir="ltr" class="font-medium text-charcoal">${order.phone}</span></p>
+                <p><span class="text-muted">${t('lblCity').replace(' *','')}:</span> <span class="text-charcoal">${order.city}</span></p>
+                <p><span class="text-muted">${t('lblAddress').replace(' *','')}:</span> <span class="text-charcoal">${order.address}</span></p>
+                ${order.notes ? `<p><span class="text-muted">${t('lblNotes')}:</span> <span class="italic text-charcoal">${order.notes}</span></p>` : ''}
+              </div>
+              <div class="bg-cream/60 p-3 rounded-xl border border-sand space-y-1">
+                ${itemsHtml}
+                <div class="flex justify-between pt-2 text-sm font-bold text-charcoal">
+                  <span>Total</span>
+                  <span>${order.totalMad} MAD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = newStatus;
+      saveOrders();
+      renderOwnerOrders();
+      showToast(currentLang === 'ar' ? 'تم تحديث حالة الطلب' : 'Order status updated');
+    }
+
+    function deleteOrder(orderId) {
+      orders = orders.filter(o => o.id !== orderId);
+      saveOrders();
+      renderOwnerOrders();
+      showToast(currentLang === 'ar' ? 'تم حذف الطلب' : 'Order deleted');
+    }
+
+    // --- Owner Dashboard: Products Tab ---
+    function renderOwnerProducts() {
+      const container = document.getElementById('owner-products-list');
+      container.innerHTML = products.map(p => {
+        const hex = (p.colors && p.colors[0]) ? p.colors[0].hex : '#C7B8A5';
+        return `
+          <div class="flex gap-4 p-4 rounded-2xl bg-white border border-sand shadow-sm items-center">
+            <div class="w-20 h-24 rounded-xl overflow-hidden shrink-0 border border-sand bg-sand/40">
+              ${renderProductVisual(p, hex, true)}
+            </div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <span class="text-[10px] uppercase tracking-wider font-semibold text-gold">${p.category}</span>
+              <h5 class="font-display font-semibold text-sm text-charcoal truncate">${p.nameEn}</h5>
+              <p class="text-xs text-muted truncate font-arabic">${p.nameAr}</p>
+              <p class="text-sm font-bold text-charcoal">${p.priceMad} MAD <span class="text-xs font-normal text-muted">($${p.priceUsd})</span></p>
+            </div>
+            <div class="flex flex-col gap-2 shrink-0">
+              <button onclick="openProductEditor(${p.id})" class="px-3.5 py-1.5 rounded-full bg-cream border border-charcoal/20 text-xs font-semibold text-charcoal hover:border-gold hover:text-gold transition-colors">${t('editBtn')}</button>
+              <button onclick="deleteProduct(${p.id})" class="px-3.5 py-1.5 rounded-full border border-red-200 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors">${t('deleteBtn')}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateEditorPhotoPreview() {
+      const box = document.getElementById('editor-photo-preview');
+      if (editorPhotoData) {
+        box.innerHTML = `<img src="${editorPhotoData}" alt="Preview" class="w-full h-full object-cover" />`;
+      } else {
+        const hex = editorSwatches[0] ? editorSwatches[0].hex : '#C7B8A5';
+        box.innerHTML = buildStudioPlaceholder(hex, false);
+      }
+    }
+
+    function renderEditorSwatches() {
+      const list = document.getElementById('editor-swatches-list');
+      list.innerHTML = editorSwatches.map((s, idx) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream border border-taupe/50 text-xs">
+          <span class="w-3.5 h-3.5 rounded-full border border-white shadow-sm" style="background:${s.hex}"></span>
+          <span class="text-charcoal font-medium">${currentLang === 'ar' ? s.nameAr : s.nameEn}</span>
+          <button type="button" onclick="removeEditorSwatch(${idx})" class="text-muted hover:text-red-600 font-bold ml-1">×</button>
+        </span>
+      `).join('');
+    }
+
+    function removeEditorSwatch(idx) {
+      editorSwatches.splice(idx, 1);
+      renderEditorSwatches();
+    }
+
+    function openProductEditor(productId = null) {
+      const card = document.getElementById('product-editor-card');
+      const heading = document.getElementById('editor-heading');
+      document.getElementById('edit-prod-file').value = '';
+
+      if (productId) {
+        const p = products.find(x => x.id === productId);
+        if (!p) return;
+        heading.textContent = currentLang === 'ar' ? 'تعديل المنتج' : 'Edit Product';
+        document.getElementById('edit-prod-id').value = p.id;
+        document.getElementById('edit-name-en').value = p.nameEn;
+        document.getElementById('edit-name-ar').value = p.nameAr;
+        document.getElementById('edit-fabric-en').value = p.fabricEn;
+        document.getElementById('edit-fabric-ar').value = p.fabricAr;
+        document.getElementById('edit-category').value = p.category;
+        document.getElementById('edit-price-mad').value = p.priceMad;
+        document.getElementById('edit-price-usd').value = p.priceUsd;
+        document.getElementById('edit-prod-url').value = (p.image && !p.image.startsWith('data:')) ? p.image : '';
+        editorPhotoData = p.image || '';
+        editorSwatches = p.colors ? JSON.parse(JSON.stringify(p.colors)) : [];
+      } else {
+        heading.textContent = t('addNewProductBtn');
+        document.getElementById('product-editor-form').reset();
+        document.getElementById('edit-prod-id').value = '';
+        editorPhotoData = '';
+        editorSwatches = [
+          { nameEn: 'Champagne', nameAr: 'شامبين', hex: '#D6C2A3' },
+          { nameEn: 'Noir', nameAr: 'أسود', hex: '#24211E' }
+        ];
+      }
+
+      updateEditorPhotoPreview();
+      renderEditorSwatches();
+      card.classList.remove('hidden');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function deleteProduct(productId) {
+      products = products.filter(p => p.id !== productId);
+      saveProducts();
+      renderProducts();
+      renderHeroFeatured();
+      renderOwnerProducts();
+      showToast(currentLang === 'ar' ? 'تم حذف المنتج' : 'Product removed');
+    }
+
+    // --- Settings Tab Sync ---
+    function loadSettingsIntoInputs() {
+      document.getElementById('set-brand-en').value = settings.brandEn;
+      document.getElementById('set-brand-ar').value = settings.brandAr;
+      document.getElementById('set-tagline').value = settings.tagline;
+      document.getElementById('set-pin').value = settings.pin;
+    }
+
+    // --- Event Listeners ---
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      applyLanguage();
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Category filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.category;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-charcoal', 'text-cream', 'active');
+          b.classList.add('bg-white', 'border', 'border-taupe/50', 'text-charcoal');
+        });
+        btn.classList.add('bg-charcoal', 'text-cream', 'active');
+        btn.classList.remove('bg-white', 'border', 'border-taupe/50', 'text-charcoal');
+        renderProducts();
+      });
+    });
+
+    // Cart Drawer
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartBackdrop = document.getElementById('cart-backdrop');
+    function openCart() {
+      cartBackdrop.classList.remove('hidden');
+      cartDrawer.classList.remove('cart-drawer-closed');
+      cartDrawer.classList.add('cart-drawer-open');
+    }
+    function closeCart() {
+      cartBackdrop.classList.add('hidden');
+      cartDrawer.classList.add('cart-drawer-closed');
+      cartDrawer.classList.remove('cart-drawer-open');
+    }
+    document.getElementById('cart-open-btn').addEventListener('click', openCart);
+    document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+
+    // Checkout Modal
+    const checkoutModal = document.getElementById('checkout-modal');
+    const checkoutForm = document.getElementById('checkout-form');
+    const orderConf = document.getElementById('order-confirmation');
+
+    document.getElementById('proceed-checkout-btn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      closeCart();
+      const { grandTotal } = getCartTotals();
+      document.getElementById('checkout-total').textContent = `${grandTotal} MAD`;
+      checkoutForm.classList.remove('hidden');
+      orderConf.classList.add('hidden');
+      document.getElementById('form-error').classList.add('hidden');
+      checkoutModal.classList.remove('hidden');
+      checkoutModal.classList.add('flex');
+    });
+
+    function closeCheckout() {
+      checkoutModal.classList.add('hidden');
+      checkoutModal.classList.remove('flex');
+    }
+    document.getElementById('checkout-close-btn').addEventListener('click', closeCheckout);
+    document.getElementById('conf-done-btn').addEventListener('click', closeCheckout);
+
+    checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const city = document.getElementById('cust-city').value;
+      const address = document.getElementById('cust-address').value.trim();
+      const payment = document.getElementById('cust-payment').value;
+      const notes = document.getElementById('cust-notes').value.trim();
+      const errorBox = document.getElementById('form-error');
+
+      if (!name || !phone || !address) {
+        errorBox.textContent = currentLang === 'ar' ? 'المرجو ملء جميع الخانات الإلزامية.' : 'Please fill in all required fields.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      const { grandTotal } = getCartTotals();
+      const orderNum = `#${settings.brandEn.toUpperCase().replace(/\s+/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const now = new Date();
+      const dateStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const newOrder = {
+        id: orderNum,
+        date: dateStr,
+        customerName: name,
+        phone,
+        city,
+        address,
+        payment,
+        notes,
+        status: 'Pending',
+        totalMad: grandTotal,
+        items: cart.map(item => ({
+          nameEn: item.product.nameEn,
+          nameAr: item.product.nameAr,
+          colorEn: item.color.nameEn,
+          colorAr: item.color.nameAr,
+          colorHex: item.color.hex,
+          qty: item.qty,
+          priceMad: item.product.priceMad
+        }))
+      };
+
+      orders.unshift(newOrder);
+      saveOrders();
+
+      document.getElementById('conf-order-id').textContent = orderNum;
+      document.getElementById('conf-name').textContent = name;
+      document.getElementById('conf-city').textContent = city;
+      document.getElementById('conf-total').textContent = `${grandTotal} MAD`;
+
+      checkoutForm.classList.add('hidden');
+      orderConf.classList.remove('hidden');
+
+      cart = [];
+      renderCart();
+      renderOwnerOrders();
+      checkoutForm.reset();
+    });
+
+    // Owner Login & Dashboard Modals
+    const ownerLoginModal = document.getElementById('owner-login-modal');
+    const ownerDashModal = document.getElementById('owner-dashboard-modal');
+
+    function openOwnerLogin() {
+      document.getElementById('owner-pin-input').value = '';
+      document.getElementById('owner-pin-error').classList.add('hidden');
+      ownerLoginModal.classList.remove('hidden');
+      ownerLoginModal.classList.add('flex');
+      setTimeout(() => document.getElementById('owner-pin-input').focus(), 100);
+    }
+
+    document.getElementById('owner-open-btn').addEventListener('click', openOwnerLogin);
+    document.getElementById('footer-owner-btn').addEventListener('click', openOwnerLogin);
+    document.getElementById('owner-login-close').addEventListener('click', () => {
+      ownerLoginModal.classList.add('hidden');
+      ownerLoginModal.classList.remove('flex');
+    });
+
+    document.getElementById('owner-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = document.getElementById('owner-pin-input').value.trim();
+      if (entered === String(settings.pin)) {
+        ownerLoginModal.classList.add('hidden');
+        ownerLoginModal.classList.remove('flex');
+        renderOwnerOrders();
+        renderOwnerProducts();
+        loadSettingsIntoInputs();
+        ownerDashModal.classList.remove('hidden');
+        ownerDashModal.classList.add('flex');
+      } else {
+        const err = document.getElementById('owner-pin-error');
+        err.textContent = currentLang === 'ar' ? 'الرمز السري غير صحيح' : 'Incorrect PIN. Please try again.';
+        err.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('owner-dash-close').addEventListener('click', () => {
+      ownerDashModal.classList.add('hidden');
+      ownerDashModal.classList.remove('flex');
+    });
+
+    // Dashboard Tabs
+    document.querySelectorAll('.owner-tab').forEach(tabBtn => {
+      tabBtn.addEventListener('click', () => {
+        const target = tabBtn.dataset.tab;
+        document.querySelectorAll('.owner-tab').forEach(b => {
+          b.classList.remove('bg-charcoal', 'text-cream');
+          b.classList.add('text-charcoal');
+        });
+        tabBtn.classList.add('bg-charcoal', 'text-cream');
+        tabBtn.classList.remove('text-charcoal');
+
+        ['orders', 'products', 'settings'].forEach(panel => {
+          document.getElementById(`tab-panel-${panel}`).classList.toggle('hidden', panel !== target);
+        });
+      });
+    });
+
+    // Product Editor Actions
+    document.getElementById('add-product-btn').addEventListener('click', () => openProductEditor(null));
+    document.getElementById('editor-cancel-btn').addEventListener('click', () => {
+      document.getElementById('product-editor-card').classList.add('hidden');
+    });
+
+    // Image file upload -> Base64
+    document.getElementById('edit-prod-file').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        editorPhotoData = ev.target.result;
+        document.getElementById('edit-prod-url').value = '';
+        updateEditorPhotoPreview();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Paste Image URL
+    document.getElementById('edit-prod-url').addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      if (val) {
+        editorPhotoData = val;
+        updateEditorPhotoPreview();
+      }
+    });
+
+    document.getElementById('remove-photo-btn').addEventListener('click', () => {
+      editorPhotoData = '';
+      document.getElementById('edit-prod-file').value = '';
+      document.getElementById('edit-prod-url').value = '';
+      updateEditorPhotoPreview();
+    });
+
+    document.getElementById('add-swatch-btn').addEventListener('click', () => {
+      const hex = document.getElementById('new-swatch-hex').value;
+      const nameEn = document.getElementById('new-swatch-en').value.trim() || 'Color';
+      const nameAr = document.getElementById('new-swatch-ar').value.trim() || nameEn;
+      editorSwatches.push({ nameEn, nameAr, hex });
+      document.getElementById('new-swatch-en').value = '';
+      document.getElementById('new-swatch-ar').value = '';
+      renderEditorSwatches();
+      updateEditorPhotoPreview();
+    });
+
+    document.getElementById('product-editor-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idVal = document.getElementById('edit-prod-id').value;
+      const payload = {
+        id: idVal ? Number(idVal) : Date.now(),
+        nameEn: document.getElementById('edit-name-en').value.trim(),
+        nameAr: document.getElementById('edit-name-ar').value.trim(),
+        fabricEn: document.getElementById('edit-fabric-en').value.trim(),
+        fabricAr: document.getElementById('edit-fabric-ar').value.trim(),
+        category: document.getElementById('edit-category').value,
+        priceMad: Number(document.getElementById('edit-price-mad').value),
+        priceUsd: Number(document.getElementById('edit-price-usd').value),
+        image: editorPhotoData,
+        colors: editorSwatches.length > 0 ? editorSwatches : [{ nameEn: 'Classic', nameAr: 'كلاسيكي', hex: '#C7B8A5' }]
+      };
+
+      if (idVal) {
+        const idx = products.findIndex(p => p.id === Number(idVal));
+        if (idx !== -1) products[idx] = payload;
+      } else {
+        products.push(payload);
+      }
+
+      saveProducts();
+      document.getElementById('product-editor-card').classList.add('hidden');
+      renderOwnerProducts();
+      renderProducts();
+      renderHeroFeatured();
+      showToast(currentLang === 'ar' ? 'تم حفظ المنتج بنجاح' : 'Product saved successfully');
+    });
+
+    // Save Settings
+    document.getElementById('save-settings-btn').addEventListener('click', () => {
+      const brandEn = document.getElementById('set-brand-en').value.trim() || DEFAULT_SETTINGS.brandEn;
+      const brandAr = document.getElementById('set-brand-ar').value.trim() || DEFAULT_SETTINGS.brandAr;
+      const tagline = document.getElementById('set-tagline').value.trim() || DEFAULT_SETTINGS.tagline;
+      const pin = document.getElementById('set-pin').value.trim() || DEFAULT_SETTINGS.pin;
+
+      settings = { brandEn, brandAr, tagline, pin };
+      saveSettings();
+      applyBrandIdentity();
+      showToast(currentLang === 'ar' ? 'تم حفظ الإعدادات' : 'Settings saved');
+    });
+
+    // Reset Demo Products
+    document.getElementById('reset-demo-btn').addEventListener('click', () => {
+      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      saveProducts();
+      renderOwnerProducts();
+      renderProducts();
+      renderHeroFeatured();
+      showToast(currentLang === 'ar' ? 'تمت استعادة المنتجات الافتراضية' : 'Demo products restored');
+    });
+
+    // Initial Render
+    applyLanguage();
+  </script>
+</body>
+</html>

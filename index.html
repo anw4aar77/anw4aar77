@@ -465,7 +465,6 @@
   </div>
 
   <!-- Main Module Script -->
-  <script src="products.js"></script>
   <script type="module">
     // >>> Put YOUR WhatsApp number here (country code, no + or spaces) <<<
     const WHATSAPP_NUMBER = "212600000000";
@@ -905,7 +904,15 @@
       applyBrandSettings();
       renderProducts();
     }
-    init();
+    function loadData() {
+      return new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = 'products.js?t=' + Date.now();   // always fetch the newest file, never the cached one
+        s.onload = resolve; s.onerror = resolve;
+        document.head.appendChild(s);
+      });
+    }
+    loadData().then(() => { console.log('products.js version:', window.ZAYF_DATA && window.ZAYF_DATA.updatedAt); init(); });
   </script>
 </body>
 </html>

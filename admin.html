@@ -520,7 +520,7 @@
     });
     document.getElementById('export-btn').addEventListener('click', () => {
       if (!ownerOk()) return;
-      const txt = 'window.ZAYF_DATA = ' + JSON.stringify({ products, settings }) + ';';
+      const txt = 'window.ZAYF_DATA = ' + JSON.stringify({ products, settings, updatedAt: new Date().toISOString() }) + ';';
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([txt], { type: 'text/javascript' }));
       link.download = 'products.js'; link.click();

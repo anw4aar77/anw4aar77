@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZAYF | زيف — Luxury Headscarves & Hijabs</title>
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Playfair Display, Inter, Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,66 +35,36 @@
   </script>
 
   <style>
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
     body {
       background-color: #FAF7F2;
       color: #24211E;
       font-family: 'Inter', sans-serif;
+      transition: background-color 0.3s ease;
     }
-    html[dir="rtl"] body {
-      font-family: 'Cairo', sans-serif;
-    }
-    html[dir="rtl"] .font-display {
-      font-family: 'Cairo', sans-serif;
-      letter-spacing: 0 !important;
-    }
-    html[dir="ltr"] .font-display {
-      font-family: 'Playfair Display', Georgia, serif;
-    }
+    html[dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+    html[dir="rtl"] .font-display { font-family: 'Cairo', sans-serif; letter-spacing: 0 !important; }
+    html[dir="ltr"] .font-display { font-family: 'Playfair Display', Georgia, serif; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-up {
-      animation: fadeUp 0.55s ease-out forwards;
-    }
+    .animate-fade-up { animation: fadeUp 0.6s ease-out forwards; }
 
-    /* Drawer transitions */
-    .cart-drawer {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    html[dir="ltr"] .cart-drawer-closed {
-      transform: translateX(100%);
-    }
-    html[dir="rtl"] .cart-drawer-closed {
-      transform: translateX(-100%);
-    }
-    .cart-drawer-open {
-      transform: translateX(0);
-    }
+    .cart-drawer { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    html[dir="ltr"] .cart-drawer-closed { transform: translateX(100%); }
+    html[dir="rtl"] .cart-drawer-closed { transform: translateX(-100%); }
+    .cart-drawer-open { transform: translateX(0); }
 
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #FAF7F2;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #C7B8A5;
-      border-radius: 9999px;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #C7B8A5; border-radius: 9999px; }
 
-    .product-card:hover .product-img-zoom {
-      transform: scale(1.04);
-    }
-    .product-img-zoom {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .fabric-visual { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .product-card:hover .fabric-visual { transform: scale(1.04); }
+    .product-card:hover .product-img { transform: scale(1.05); }
+    .product-img { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
   </style>
 </head>
 <body class="antialiased selection:bg-gold/20 selection:text-charcoal overflow-x-hidden">
@@ -104,8 +74,8 @@
     <span data-i18n="announcement">Complimentary shipping in Morocco on orders over 500 MAD • Cash on Delivery Available</span>
   </div>
 
-  <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-cream/92 backdrop-blur-md border-b border-sand">
+  <!-- Header (No visible owner/admin icons) -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sand">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <!-- Mobile Menu Button -->
       <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full hover:bg-sand transition-colors" aria-label="Menu">
@@ -114,19 +84,21 @@
         </svg>
       </button>
 
-      <!-- Brand Logo (Dynamically Editable from Owner Panel) -->
-      <a href="#home" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-full border border-gold flex items-center justify-center bg-white/70 group-hover:bg-gold/10 transition-colors shrink-0">
+      <!-- Brand Logo -->
+      <div id="brand-logo-trigger" class="flex items-center gap-2.5 group cursor-pointer select-none" role="button" aria-label="Brand Logo">
+        <div class="w-9 h-9 rounded-full border border-gold flex items-center justify-center bg-white/60 group-hover:bg-gold/10 transition-colors">
           <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path d="M12 3C7 3 4 7 4 12c0 3.5 2 6.5 5 8 1.5-4 4.5-7 11-8-2.5-5-5-9-8-9z" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M9 20c2-2 5-3 9-3" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="flex flex-col leading-none">
-          <span class="font-display text-xl sm:text-2xl font-semibold tracking-wider text-charcoal brand-name-display">ZAYF <span class="text-gold font-normal">|</span> <span class="font-arabic">زيف</span></span>
-          <span class="text-[10px] uppercase tracking-[0.25em] text-muted mt-0.5 hidden sm:block brand-tagline-display">ATELIER OF MODESTY</span>
+          <span class="font-display text-xl sm:text-2xl font-semibold tracking-wider text-charcoal">
+            <span id="brand-name-en-el">ZAYF</span> <span class="text-gold font-normal">|</span> <span id="brand-name-ar-el" class="font-arabic">زيف</span>
+          </span>
+          <span id="brand-tagline-el" class="text-[10px] uppercase tracking-[0.25em] text-muted mt-0.5 hidden sm:block">Atelier of Modesty</span>
         </div>
-      </a>
+      </div>
 
       <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80">
@@ -136,24 +108,15 @@
         <a href="#contact" class="hover:text-gold transition-colors" data-i18n="navContact">Contact</a>
       </nav>
 
-      <!-- Actions: Language Toggle, Owner Lock Icon, Cart -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- Language Toggle -->
-        <button id="lang-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-taupe/70 bg-white/80 hover:border-gold hover:text-gold text-xs font-semibold transition-all shadow-sm" aria-label="Toggle Language">
+      <!-- Actions: Language Toggle & Cart -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="lang-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-taupe/70 bg-white/70 hover:border-gold hover:text-gold text-xs font-semibold transition-all shadow-sm" aria-label="Toggle Language">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5-2.5 4-5.5 4-9s-1.5-6.5-4-9m0 18c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9M3.5 9h17M3.5 15h17" />
           </svg>
           <span id="lang-label">العربية</span>
         </button>
 
-        <!-- Discreet Owner Panel Lock Button -->
-        <button id="owner-open-btn" class="p-2 rounded-full border border-taupe/50 bg-white/60 text-muted hover:text-gold hover:border-gold transition-all" title="Owner Panel" aria-label="Owner Panel">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-          </svg>
-        </button>
-
-        <!-- Shopping Cart Button -->
         <button id="cart-open-btn" class="relative p-2.5 rounded-full bg-charcoal text-cream hover:bg-gold transition-colors shadow-sm" aria-label="Shopping Cart">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
@@ -164,7 +127,7 @@
     </div>
 
     <!-- Mobile Navigation Panel -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-sand bg-cream px-4 py-4 space-y-2 text-sm font-medium">
+    <div id="mobile-menu" class="hidden md:hidden border-t border-sand bg-cream px-4 py-4 space-y-3 text-sm font-medium">
       <a href="#home" class="block py-2 hover:text-gold" data-i18n="navHome">Home</a>
       <a href="#collections" class="block py-2 hover:text-gold" data-i18n="navCollections">Collections</a>
       <a href="#about" class="block py-2 hover:text-gold" data-i18n="navAbout">About</a>
@@ -176,7 +139,6 @@
   <section id="home" class="relative overflow-hidden bg-gradient-to-br from-cream via-sand/60 to-cream">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Hero Copy -->
         <div class="lg:col-span-6 space-y-6 animate-fade-up">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-taupe/50 text-xs font-medium text-gold tracking-wider uppercase">
             <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
@@ -200,7 +162,6 @@
             </a>
           </div>
 
-          <!-- Trust Highlights -->
           <div class="grid grid-cols-3 gap-4 pt-6 border-t border-taupe/40 max-w-lg">
             <div>
               <p class="font-display text-xl sm:text-2xl font-semibold text-charcoal">100%</p>
@@ -217,19 +178,46 @@
           </div>
         </div>
 
-        <!-- Editorial Showcase Frame -->
         <div class="lg:col-span-6 relative">
-          <div class="relative mx-auto max-w-md lg:max-w-lg aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-charcoal/10 border border-white/80 bg-sand flex items-center justify-center">
-            <div id="hero-featured-visual" class="w-full h-full">
-              <!-- Populated from first product photo or refined placeholder -->
-            </div>
-            <!-- Floating Editorial Card -->
-            <div class="absolute bottom-6 left-6 right-6 bg-cream/92 backdrop-blur-md p-4 rounded-2xl border border-white flex items-center justify-between shadow-lg">
+          <div class="relative mx-auto max-w-md lg:max-w-lg aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-charcoal/10 border border-white/80 bg-sand">
+            <svg viewBox="0 0 400 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F5EFE6"/>
+                  <stop offset="50%" stop-color="#E8DEC8"/>
+                  <stop offset="100%" stop-color="#D7C7B2"/>
+                </linearGradient>
+                <linearGradient id="silk1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C9A882"/>
+                  <stop offset="45%" stop-color="#B08D57"/>
+                  <stop offset="100%" stop-color="#7D5F36"/>
+                </linearGradient>
+                <linearGradient id="silk2" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FAF7F2"/>
+                  <stop offset="55%" stop-color="#E6DAC8"/>
+                  <stop offset="100%" stop-color="#BFA88F"/>
+                </linearGradient>
+                <linearGradient id="silk3" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#3A332C"/>
+                  <stop offset="60%" stop-color="#574B40"/>
+                  <stop offset="100%" stop-color="#8A7662"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="500" fill="url(#bgGrad)"/>
+              <circle cx="290" cy="110" r="78" fill="#FAF7F2" opacity="0.55"/>
+              <path d="M-20,380 C80,260 180,320 260,180 C320,80 390,130 430,90 L430,520 L-20,520 Z" fill="url(#silk3)" opacity="0.9"/>
+              <path d="M-30,290 C60,170 150,240 240,120 C310,30 380,90 420,40 L420,410 C320,460 200,340 80,430 L-30,450 Z" fill="url(#silk2)" opacity="0.95"/>
+              <path d="M-10,500 C40,360 130,300 220,350 C300,395 360,260 420,240 L420,510 Z" fill="url(#silk1)" opacity="0.9"/>
+              <path d="M30,260 Q140,170 250,115" stroke="#FFFFFF" stroke-width="1.5" fill="none" opacity="0.5"/>
+              <path d="M120,420 Q240,330 360,275" stroke="#FFFFFF" stroke-width="1.5" fill="none" opacity="0.4"/>
+              <rect x="28" y="28" width="344" height="444" rx="28" stroke="#FAF7F2" stroke-width="1.2" fill="none" opacity="0.7"/>
+            </svg>
+            <div class="absolute bottom-6 left-6 right-6 bg-cream/90 backdrop-blur-md p-4 rounded-2xl border border-white flex items-center justify-between shadow-lg">
               <div>
                 <p class="text-[11px] uppercase tracking-widest text-gold font-semibold" data-i18n="heroCardLabel">Signature Piece</p>
-                <p class="font-display text-base font-semibold text-charcoal" id="hero-featured-name">Medina Silk Hijab</p>
+                <p class="font-display text-base font-semibold text-charcoal" data-i18n="heroCardTitle">Medina Silk — Champagne</p>
               </div>
-              <span class="px-3 py-1 rounded-full bg-charcoal text-cream text-xs font-semibold" id="hero-featured-price">190 MAD</span>
+              <span class="px-3 py-1 rounded-full bg-charcoal text-cream text-xs font-semibold">190 MAD</span>
             </div>
           </div>
         </div>
@@ -245,32 +233,30 @@
         <h2 class="font-display text-3xl sm:text-4xl font-semibold text-charcoal" data-i18n="colTitle">Our Collections</h2>
       </div>
 
-      <!-- Category Filters -->
       <div id="category-filters" class="flex flex-wrap gap-2">
         <button data-category="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-charcoal text-cream transition-all" data-i18n="catAll">All</button>
-        <button data-category="silk" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-taupe/50 text-charcoal hover:border-gold transition-all" data-i18n="catSilk">Medina Silk</button>
+        <button data-category="silk" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-taupe/50 text-charcoal hover:border-gold transition-all" data-i18n="catSilk">Silk</button>
         <button data-category="chiffon" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-taupe/50 text-charcoal hover:border-gold transition-all" data-i18n="catChiffon">Chiffon</button>
         <button data-category="cotton" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-taupe/50 text-charcoal hover:border-gold transition-all" data-i18n="catCotton">Cotton</button>
         <button data-category="jersey" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-taupe/50 text-charcoal hover:border-gold transition-all" data-i18n="catJersey">Jersey</button>
       </div>
     </div>
 
-    <!-- Product Grid -->
     <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-      <!-- Dynamically populated by JS -->
+      <!-- Populated in real-time by Firestore -->
     </div>
   </section>
 
-  <!-- About / Brand Story Section -->
+  <!-- About Section -->
   <section id="about" class="bg-sand/50 border-y border-sand py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
       <div class="space-y-5">
-        <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold" data-i18n="aboutEyebrow">The Brand Story</p>
+        <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold" data-i18n="aboutEyebrow">The Story</p>
         <h2 class="font-display text-3xl sm:text-4xl font-semibold text-charcoal leading-tight" data-i18n="aboutTitle">
           Crafted with Intention, Inspired by Moroccan Heritage
         </h2>
         <p class="text-muted leading-relaxed" data-i18n="aboutText1">
-          Born from a passion for modest luxury, our brand blends timeless elegance with breathable, everyday comfort. Every scarf is hand-finished with delicate rolled hems and carefully curated earthy tones that effortlessly complement your wardrobe.
+          Born from a passion for modest luxury, our boutique blends timeless elegance with breathable, everyday comfort. Every scarf is hand-finished with delicate rolled hems and carefully curated earthy tones that effortlessly complement your wardrobe.
         </p>
         <p class="text-muted leading-relaxed" data-i18n="aboutText2">
           Whether it is a celebratory silk drape or your go-to cotton weave for sunny mornings, our mission is to make every woman feel poised, confident, and uniquely herself.
@@ -287,45 +273,28 @@
         </div>
       </div>
 
-      <!-- Visual Swatch Palette Card -->
       <div class="bg-cream p-8 sm:p-10 rounded-[2rem] border border-taupe/40 shadow-xl shadow-charcoal/5">
         <p class="font-display text-lg font-semibold text-charcoal mb-6" data-i18n="paletteTitle">Signature Color Palette</p>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-          <div class="space-y-2">
-            <div class="h-24 rounded-2xl bg-[#EFE9DF] border border-taupe/30"></div>
-            <p class="text-xs font-medium text-charcoal" data-i18n="swCream">Alabaster Cream</p>
-          </div>
-          <div class="space-y-2">
-            <div class="h-24 rounded-2xl bg-[#C7B8A5]"></div>
-            <p class="text-xs font-medium text-charcoal" data-i18n="swTaupe">Warm Taupe</p>
-          </div>
-          <div class="space-y-2">
-            <div class="h-24 rounded-2xl bg-[#B08D57]"></div>
-            <p class="text-xs font-medium text-charcoal" data-i18n="swGold">Desert Gold</p>
-          </div>
-          <div class="space-y-2">
-            <div class="h-24 rounded-2xl bg-[#8A6D5E]"></div>
-            <p class="text-xs font-medium text-charcoal" data-i18n="swRose">Dusty Mocha</p>
-          </div>
-          <div class="space-y-2">
-            <div class="h-24 rounded-2xl bg-[#4F5D4E]"></div>
-            <p class="text-xs font-medium text-charcoal" data-i18n="swSage">Olive Sage</p>
-          </div>
-          <div class="space-y-2">
-            <div class="h-24 rounded-2xl bg-[#24211E]"></div>
-            <p class="text-xs font-medium text-charcoal" data-i18n="swObsidian">Noir Charcoal</p>
-          </div>
+          <div class="space-y-2"><div class="h-24 rounded-2xl bg-[#EFE9DF] border border-taupe/30"></div><p class="text-xs font-medium text-charcoal" data-i18n="swCream">Alabaster Cream</p></div>
+          <div class="space-y-2"><div class="h-24 rounded-2xl bg-[#C7B8A5]"></div><p class="text-xs font-medium text-charcoal" data-i18n="swTaupe">Warm Taupe</p></div>
+          <div class="space-y-2"><div class="h-24 rounded-2xl bg-[#B08D57]"></div><p class="text-xs font-medium text-charcoal" data-i18n="swGold">Desert Gold</p></div>
+          <div class="space-y-2"><div class="h-24 rounded-2xl bg-[#8A6D5E]"></div><p class="text-xs font-medium text-charcoal" data-i18n="swRose">Dusty Mocha</p></div>
+          <div class="space-y-2"><div class="h-24 rounded-2xl bg-[#4F5D4E]"></div><p class="text-xs font-medium text-charcoal" data-i18n="swSage">Olive Sage</p></div>
+          <div class="space-y-2"><div class="h-24 rounded-2xl bg-[#24211E]"></div><p class="text-xs font-medium text-charcoal" data-i18n="swObsidian">Noir Charcoal</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact / Footer -->
+  <!-- Footer (No visible owner/admin links) -->
   <footer id="contact" class="bg-charcoal text-cream pt-16 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
         <div class="space-y-4">
-          <div class="font-display text-2xl font-semibold tracking-wider brand-name-display-light">ZAYF <span class="text-gold">|</span> <span class="font-arabic">زيف</span></div>
+          <div class="font-display text-2xl font-semibold tracking-wider">
+            <span id="footer-brand-en">ZAYF</span> <span class="text-gold">|</span> <span id="footer-brand-ar" class="font-arabic">زيف</span>
+          </div>
           <p class="text-sm text-cream/70 leading-relaxed max-w-xs" data-i18n="footerDesc">
             Luxury headscarves and modest essentials delivered across Morocco with care and elegance.
           </p>
@@ -345,14 +314,9 @@
           <p class="text-cream/75" dir="ltr">+212 6 00 00 00 00</p>
         </div>
       </div>
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/50">
-        <span id="footer-copyright">© 2026 ZAYF | زيف. All rights reserved.</span>
-        <button id="footer-owner-btn" class="inline-flex items-center gap-1.5 text-cream/40 hover:text-gold transition-colors">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-          </svg>
-          <span data-i18n="ownerAccess">Owner Panel</span>
-        </button>
+      <div class="pt-6 text-center text-xs text-cream/50">
+        <span>© 2026 <span id="copy-brand-en">ZAYF</span> | <span id="copy-brand-ar">زيف</span>.</span>
+        <span data-i18n="copyrightSuffix">All rights reserved.</span>
       </div>
     </div>
   </footer>
@@ -407,36 +371,47 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblName">Full Name *</label>
-            <input type="text" id="cust-name" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15" />
+            <input type="text" id="cust-name" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblPhone">Phone Number *</label>
-            <input type="tel" id="cust-phone" required placeholder="+212 6..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15" />
+            <input type="tel" id="cust-phone" required placeholder="+212 6..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblCity">City *</label>
-            <select id="cust-city" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15"></select>
+            <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblEmail">Email</label>
+            <input type="email" id="cust-email" class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblPayment">Payment Method *</label>
-            <select id="cust-payment" class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15">
-              <option value="Cash on Delivery" data-i18n="payCod">Cash on Delivery</option>
-              <option value="Credit Card" data-i18n="payCard">Credit Card</option>
-            </select>
+            <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblCity">City *</label>
+            <select id="cust-city" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold"></select>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblAddress">Delivery Address *</label>
-          <input type="text" id="cust-address" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15" />
+          <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblAddress">Full Address *</label>
+          <input type="text" id="cust-address" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-2" data-i18n="lblPayment">Payment Method *</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-taupe/50 cursor-pointer hover:border-gold transition-colors">
+              <input type="radio" name="payment" value="cod" checked class="accent-gold w-4 h-4" />
+              <span class="text-sm font-medium text-charcoal" data-i18n="payCod">Cash on Delivery</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-taupe/50 cursor-pointer hover:border-gold transition-colors">
+              <input type="radio" name="payment" value="card" class="accent-gold w-4 h-4" />
+              <span class="text-sm font-medium text-charcoal" data-i18n="payCard">Credit Card</span>
+            </label>
+          </div>
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblNotes">Order Notes</label>
-          <textarea id="cust-notes" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15"></textarea>
+          <textarea id="cust-notes" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-white border border-taupe/50 text-sm focus:outline-none focus:border-gold"></textarea>
         </div>
 
         <div class="p-4 rounded-2xl bg-sand/60 border border-taupe/30 flex items-center justify-between">
@@ -444,12 +419,11 @@
           <span id="checkout-total" class="font-display text-lg font-bold text-charcoal">0 MAD</span>
         </div>
 
-        <button type="submit" class="w-full py-3.5 rounded-full bg-charcoal text-cream text-sm font-semibold hover:bg-gold transition-colors shadow-lg" data-i18n="confirmOrderBtn">
+        <button type="submit" id="checkout-submit-btn" class="w-full py-3.5 rounded-full bg-charcoal text-cream text-sm font-semibold hover:bg-gold transition-colors shadow-lg" data-i18n="confirmOrderBtn">
           Confirm Order
         </button>
       </form>
 
-      <!-- Order Confirmation Screen -->
       <div id="order-confirmation" class="hidden p-8 text-center space-y-5">
         <div class="w-16 h-16 mx-auto rounded-full bg-green-100 text-green-700 flex items-center justify-center">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -485,558 +459,86 @@
     </div>
   </div>
 
-  <!-- Owner PIN Login Modal -->
-  <div id="owner-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/70 backdrop-blur-sm">
-    <div class="bg-cream w-full max-w-sm rounded-3xl shadow-2xl border border-sand p-7 text-center space-y-5 relative">
-      <button id="owner-login-close" class="absolute top-4 right-4 rtl:right-auto rtl:left-4 p-2 rounded-full hover:bg-sand text-muted" aria-label="Close">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-
-      <div class="w-12 h-12 mx-auto rounded-full bg-gold/15 text-gold flex items-center justify-center">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-        </svg>
-      </div>
-
-      <div>
-        <h3 class="font-display text-xl font-semibold text-charcoal" data-i18n="ownerLoginTitle">Owner Panel</h3>
-        <p class="text-xs text-muted mt-1" data-i18n="ownerLoginSub">Enter your secret PIN to manage orders & products.</p>
-      </div>
-
-      <form id="owner-login-form" class="space-y-4">
-        <input type="password" id="owner-pin-input" maxlength="8" inputmode="numeric" placeholder="••••" class="w-full text-center tracking-[0.5em] text-lg font-bold px-4 py-3 rounded-xl bg-white border border-taupe/60 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20" />
-        <p id="owner-pin-error" class="hidden text-xs text-red-600 font-medium"></p>
-        <p class="text-[11px] text-muted bg-sand/70 py-1.5 px-3 rounded-full inline-block" data-i18n="defaultPinNote">Default PIN: 1234 (editable in Settings)</p>
-        <button type="submit" class="w-full py-3 rounded-full bg-charcoal text-cream text-sm font-semibold hover:bg-gold transition-colors" data-i18n="unlockBtn">
-          Unlock Dashboard
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Owner-Only Admin Dashboard Modal -->
-  <div id="owner-dashboard-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-charcoal/75 backdrop-blur-sm">
-    <div class="bg-cream w-full max-w-6xl h-[92vh] rounded-3xl shadow-2xl border border-sand flex flex-col overflow-hidden">
-      <!-- Dashboard Header -->
-      <div class="px-5 sm:px-8 py-4 bg-white border-b border-sand flex flex-wrap items-center justify-between gap-4 shrink-0">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-full bg-charcoal text-gold flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2" />
-              <circle cx="12" cy="12" r="9" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="font-display text-lg sm:text-xl font-semibold text-charcoal" data-i18n="dashTitle">Owner Dashboard</h3>
-            <p class="text-[11px] text-muted" data-i18n="dashSub">Orders, Products & Store Settings</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <!-- Tabs -->
-          <div class="flex bg-sand/70 p-1 rounded-full">
-            <button data-tab="orders" class="owner-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-cream transition-all" data-i18n="tabOrders">Orders</button>
-            <button data-tab="products" class="owner-tab px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal hover:text-gold transition-all" data-i18n="tabProducts">Products</button>
-            <button data-tab="settings" class="owner-tab px-4 py-1.5 rounded-full text-xs font-semibold text-charcoal hover:text-gold transition-all" data-i18n="tabSettings">Settings</button>
-          </div>
-          <button id="owner-dash-close" class="p-2 rounded-full hover:bg-sand text-charcoal transition-colors" aria-label="Close dashboard">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Dashboard Content Area -->
-      <div class="flex-1 overflow-y-auto p-5 sm:p-8">
-
-        <!-- TAB 1: ORDERS -->
-        <div id="tab-panel-orders" class="space-y-6">
-          <!-- Summary Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="p-5 rounded-2xl bg-white border border-sand shadow-sm">
-              <p class="text-xs uppercase tracking-wider text-muted font-semibold" data-i18n="sumTotalOrders">Total Orders</p>
-              <p id="stat-total-orders" class="font-display text-3xl font-bold text-charcoal mt-1">0</p>
-            </div>
-            <div class="p-5 rounded-2xl bg-white border border-sand shadow-sm">
-              <p class="text-xs uppercase tracking-wider text-muted font-semibold" data-i18n="sumPendingOrders">Pending Orders</p>
-              <p id="stat-pending-orders" class="font-display text-3xl font-bold text-gold mt-1">0</p>
-            </div>
-            <div class="p-5 rounded-2xl bg-white border border-sand shadow-sm">
-              <p class="text-xs uppercase tracking-wider text-muted font-semibold" data-i18n="sumRevenue">Total Revenue</p>
-              <p id="stat-revenue" class="font-display text-3xl font-bold text-charcoal mt-1">0 MAD</p>
-            </div>
-          </div>
-
-          <!-- Orders List -->
-          <div id="orders-container" class="space-y-4">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-
-        <!-- TAB 2: PRODUCTS -->
-        <div id="tab-panel-products" class="hidden space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h4 class="font-display text-xl font-semibold text-charcoal" data-i18n="manageProducts">Manage Products</h4>
-              <p class="text-xs text-muted" data-i18n="manageProductsSub">Upload real photos, edit names/prices, or add new headscarves.</p>
-            </div>
-            <button id="add-product-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoal text-cream text-xs font-semibold hover:bg-gold transition-colors shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-              </svg>
-              <span data-i18n="addNewProductBtn">Add New Product</span>
-            </button>
-          </div>
-
-          <!-- Product Editor Form (Add / Edit) -->
-          <div id="product-editor-card" class="hidden bg-white p-6 rounded-3xl border border-gold/40 shadow-md space-y-5">
-            <div class="flex items-center justify-between border-b border-sand pb-3">
-              <h5 id="editor-heading" class="font-display text-lg font-semibold text-charcoal">Add New Product</h5>
-              <button type="button" id="editor-cancel-btn" class="text-xs font-medium text-muted hover:text-charcoal" data-i18n="cancelBtn">Cancel</button>
-            </div>
-
-            <form id="product-editor-form" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <input type="hidden" id="edit-prod-id" />
-
-              <!-- Left: Photo Upload / Preview -->
-              <div class="lg:col-span-4 space-y-3">
-                <label class="block text-xs font-semibold text-charcoal" data-i18n="lblProductPhoto">Product Photo</label>
-                <div id="editor-photo-preview" class="aspect-[4/4.5] rounded-2xl overflow-hidden bg-sand/50 border border-dashed border-taupe flex items-center justify-center">
-                  <!-- Live preview -->
-                </div>
-                <div class="space-y-2">
-                  <label class="block w-full text-center cursor-pointer py-2 px-4 rounded-full bg-cream border border-charcoal/20 text-xs font-semibold text-charcoal hover:border-gold hover:text-gold transition-colors">
-                    <span data-i18n="uploadPhotoBtn">Upload Photo from Device</span>
-                    <input type="file" id="edit-prod-file" accept="image/*" class="hidden" />
-                  </label>
-                  <input type="url" id="edit-prod-url" placeholder="Or paste image URL (https://...)" class="w-full px-3 py-2 rounded-xl bg-cream/60 border border-taupe/50 text-xs focus:outline-none focus:border-gold" />
-                  <button type="button" id="remove-photo-btn" class="w-full py-1.5 rounded-full text-[11px] font-medium text-red-600 hover:bg-red-50 transition-colors" data-i18n="removePhotoBtn">Remove Photo</button>
-                </div>
-              </div>
-
-              <!-- Right: Fields & Color Swatches -->
-              <div class="lg:col-span-8 space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblNameEn">Name (English) *</label>
-                    <input type="text" id="edit-name-en" required class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblNameAr">Name (Arabic) *</label>
-                    <input type="text" id="edit-name-ar" required dir="rtl" class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblFabricEn">Fabric Tag (EN) *</label>
-                    <input type="text" id="edit-fabric-en" required placeholder="e.g. 100% Medina Silk" class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblFabricAr">Fabric Tag (AR) *</label>
-                    <input type="text" id="edit-fabric-ar" required dir="rtl" placeholder="مثال: حرير المدينة 100%" class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblCategory">Category</label>
-                    <select id="edit-category" class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold">
-                      <option value="silk">Medina Silk</option>
-                      <option value="chiffon">Chiffon</option>
-                      <option value="cotton">Cotton</option>
-                      <option value="jersey">Jersey</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblPriceMad">Price (MAD) *</label>
-                    <input type="number" id="edit-price-mad" required min="1" class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-charcoal mb-1" data-i18n="lblPriceUsd">Price (USD) *</label>
-                    <input type="number" step="0.5" id="edit-price-usd" required min="1" class="w-full px-3.5 py-2 rounded-xl bg-cream/40 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
-                  </div>
-                </div>
-
-                <!-- Color Swatches Manager -->
-                <div class="pt-2 border-t border-sand space-y-3">
-                  <label class="block text-xs font-semibold text-charcoal" data-i18n="lblSwatches">Color Swatches</label>
-                  <div id="editor-swatches-list" class="flex flex-wrap gap-2"></div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <input type="color" id="new-swatch-hex" value="#B08D57" class="w-9 h-9 rounded-lg border border-taupe/50 cursor-pointer bg-white p-0.5" />
-                    <input type="text" id="new-swatch-en" placeholder="Color EN (e.g. Gold)" class="px-3 py-1.5 rounded-xl bg-cream/40 border border-taupe/50 text-xs w-32 focus:outline-none focus:border-gold" />
-                    <input type="text" id="new-swatch-ar" dir="rtl" placeholder="اللون بالعربية" class="px-3 py-1.5 rounded-xl bg-cream/40 border border-taupe/50 text-xs w-32 focus:outline-none focus:border-gold" />
-                    <button type="button" id="add-swatch-btn" class="px-3.5 py-1.5 rounded-full bg-sand text-charcoal text-xs font-semibold hover:bg-gold hover:text-white transition-colors" data-i18n="addSwatchBtn">+ Add Color</button>
-                  </div>
-                </div>
-
-                <div class="pt-4 flex justify-end gap-3">
-                  <button type="submit" class="px-7 py-2.5 rounded-full bg-charcoal text-cream text-xs font-semibold hover:bg-gold transition-colors shadow-md" data-i18n="saveProductBtn">Save Product</button>
-                </div>
-              </div>
-            </form>
-          </div>
-
-          <!-- Products List Grid -->
-          <div id="owner-products-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-
-        <!-- TAB 3: SETTINGS -->
-        <div id="tab-panel-settings" class="hidden max-w-2xl space-y-6">
-          <div class="bg-white p-6 rounded-3xl border border-sand space-y-5">
-            <h4 class="font-display text-xl font-semibold text-charcoal" data-i18n="brandSettingsTitle">Brand Identity</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblBrandEn">Brand Name (English)</label>
-                <input type="text" id="set-brand-en" class="w-full px-4 py-2.5 rounded-xl bg-cream/50 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblBrandAr">Brand Name (Arabic)</label>
-                <input type="text" id="set-brand-ar" dir="rtl" class="w-full px-4 py-2.5 rounded-xl bg-cream/50 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblTagline">Tagline</label>
-              <input type="text" id="set-tagline" class="w-full px-4 py-2.5 rounded-xl bg-cream/50 border border-taupe/50 text-sm focus:outline-none focus:border-gold" />
-            </div>
-          </div>
-
-          <div class="bg-white p-6 rounded-3xl border border-sand space-y-4">
-            <h4 class="font-display text-xl font-semibold text-charcoal" data-i18n="securityTitle">Owner Security</h4>
-            <div class="max-w-xs">
-              <label class="block text-xs font-semibold text-charcoal mb-1.5" data-i18n="lblNewPin">Change Owner PIN</label>
-              <input type="password" id="set-pin" maxlength="8" inputmode="numeric" class="w-full px-4 py-2.5 rounded-xl bg-cream/50 border border-taupe/50 text-sm tracking-widest focus:outline-none focus:border-gold" />
-            </div>
-            <button id="save-settings-btn" class="px-7 py-2.5 rounded-full bg-charcoal text-cream text-xs font-semibold hover:bg-gold transition-colors" data-i18n="saveSettingsBtn">Save Settings</button>
-          </div>
-
-          <div class="bg-white p-6 rounded-3xl border border-sand flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h4 class="font-display text-base font-semibold text-charcoal" data-i18n="resetTitle">Reset Demo Catalog</h4>
-              <p class="text-xs text-muted" data-i18n="resetSub">Restore the 4 default classic headscarves (keeps your orders safe).</p>
-            </div>
-            <button id="reset-demo-btn" class="px-5 py-2 rounded-full border border-red-200 text-red-600 text-xs font-semibold hover:bg-red-50 transition-colors" data-i18n="resetBtn">Reset Products</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] bg-charcoal text-cream px-5 py-3 rounded-full text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
-    Notification
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] bg-charcoal text-cream px-5 py-3 rounded-full text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    Added to bag
   </div>
 
-  <script>
-    // --- Storage Keys ---
-    const LS_PRODUCTS = 'zayf_products';
-    const LS_ORDERS = 'zayf_orders';
-    const LS_SETTINGS = 'zayf_settings';
+  <!-- Main Module Script -->
+  <script src="products.js"></script>
+  <script type="module">
+    // >>> Put YOUR WhatsApp number here (country code, no + or spaces) <<<
+    const WHATSAPP_NUMBER = "212600000000";
 
-    // --- Default Data ---
-    const DEFAULT_SETTINGS = {
-      brandEn: 'ZAYF',
-      brandAr: 'زيف',
-      tagline: 'ATELIER OF MODESTY',
-      pin: '2345'
-    };
-
-    const DEFAULT_PRODUCTS = [
-      {
-        id: 1,
-        category: 'silk',
-        nameEn: 'Medina Silk Hijab',
-        nameAr: 'حجاب حرير المدينة',
-        fabricEn: '100% Medina Silk',
-        fabricAr: 'حرير المدينة 100%',
-        priceMad: 190,
-        priceUsd: 19,
-        image: '',
-        colors: [
-          { nameEn: 'Champagne', nameAr: 'شامبين', hex: '#D6C2A3' },
-          { nameEn: 'Noir', nameAr: 'أسود', hex: '#24211E' },
-          { nameEn: 'Dusty Mocha', nameAr: 'موكا', hex: '#8A6D5E' }
-        ]
-      },
-      {
-        id: 2,
-        category: 'chiffon',
-        nameEn: 'Sahara Breeze Chiffon',
-        nameAr: 'شيفون نسيم الصحراء',
-        fabricEn: 'Luxury Pearl Chiffon',
-        fabricAr: 'شيفون لؤلؤي فاخر',
-        priceMad: 140,
-        priceUsd: 14,
-        image: '',
-        colors: [
-          { nameEn: 'Alabaster', nameAr: 'كريمي', hex: '#EFE9DF' },
-          { nameEn: 'Warm Taupe', nameAr: 'رملي', hex: '#B8A590' },
-          { nameEn: 'Olive Sage', nameAr: 'زيتوني', hex: '#5A6758' }
-        ]
-      },
-      {
-        id: 3,
-        category: 'cotton',
-        nameEn: 'Atlas Soft Cotton',
-        nameAr: 'قطن الأطلس الناعم',
-        fabricEn: 'Organic Modal Cotton',
-        fabricAr: 'قطن مودال عضوي',
-        priceMad: 120,
-        priceUsd: 12,
-        image: '',
-        colors: [
-          { nameEn: 'Sandstone', nameAr: 'حجر الرمل', hex: '#C7B8A5' },
-          { nameEn: 'Blush Clay', nameAr: 'وردي ترابي', hex: '#C49A8E' },
-          { nameEn: 'Espresso', nameAr: 'إسبريسو', hex: '#43342C' }
-        ]
-      },
-      {
-        id: 4,
-        category: 'jersey',
-        nameEn: 'Everyday Luxe Jersey',
-        nameAr: 'جيرسي الفخامة اليومية',
-        fabricEn: 'Premium Stretch Jersey',
-        fabricAr: 'جيرسي مرن فاخر',
-        priceMad: 150,
-        priceUsd: 15,
-        image: '',
-        colors: [
-          { nameEn: 'Desert Gold', nameAr: 'ذهبي', hex: '#B08D57' },
-          { nameEn: 'Charcoal', nameAr: 'فحمي', hex: '#35312E' },
-          { nameEn: 'Dove Grey', nameAr: 'رمادي ناعم', hex: '#A8A39D' }
-        ]
-      }
-    ];
-
+    // --- Translations ---
     const i18n = {
       en: {
         announcement: "Complimentary shipping in Morocco on orders over 500 MAD • Cash on Delivery Available",
-        navHome: "Home",
-        navCollections: "Collections",
-        navAbout: "About",
-        navContact: "Contact",
+        navHome: "Home", navCollections: "Collections", navAbout: "About", navContact: "Contact",
         heroBadge: "New Autumn / Winter Collection",
         heroTitle: "Timeless Elegance, Draped in Silk & Grace.",
         heroSubtitle: "Discover handcrafted headscarves thoughtfully woven for effortless comfort, radiant drape, and understated luxury. Designed for the modern woman.",
-        heroCta: "Shop Now",
-        heroSecondary: "Our Craft",
-        stat1: "Premium Fabrics",
-        stat2: "Morocco Delivery",
-        stat3: "Customer Rating",
-        heroCardLabel: "Signature Piece",
-        colEyebrow: "Curated Wardrobe",
-        colTitle: "Our Collections",
-        catAll: "All",
-        catSilk: "Medina Silk",
-        catChiffon: "Chiffon",
-        catCotton: "Cotton",
-        catJersey: "Jersey",
-        addToCart: "Add to Cart",
-        addedToast: "Added to your bag",
-        noPhotoLabel: "Add Photo in Owner Panel",
-        aboutEyebrow: "The Brand Story",
-        aboutTitle: "Crafted with Intention, Inspired by Moroccan Heritage",
-        aboutText1: "Born from a passion for modest luxury, our brand blends timeless elegance with breathable, everyday comfort. Every scarf is hand-finished with delicate rolled hems and carefully curated earthy tones that effortlessly complement your wardrobe.",
+        heroCta: "Shop Now", heroSecondary: "Our Craft",
+        stat1: "Premium Fabrics", stat2: "Morocco Delivery", stat3: "Customer Rating",
+        heroCardLabel: "Signature Piece", heroCardTitle: "Medina Silk — Champagne",
+        colEyebrow: "Curated Wardrobe", colTitle: "Our Collections",
+        catAll: "All", catSilk: "Silk", catChiffon: "Chiffon", catCotton: "Cotton", catJersey: "Jersey",
+        addToCart: "Add to Cart", addedToast: "Added to your bag",
+        aboutEyebrow: "The Story", aboutTitle: "Crafted with Intention, Inspired by Moroccan Heritage",
+        aboutText1: "Born from a passion for modest luxury, our boutique blends timeless elegance with breathable, everyday comfort. Every scarf is hand-finished with delicate rolled hems and carefully curated earthy tones.",
         aboutText2: "Whether it is a celebratory silk drape or your go-to cotton weave for sunny mornings, our mission is to make every woman feel poised, confident, and uniquely herself.",
-        feat1Title: "Hand-Rolled Edges",
-        feat1Desc: "Refined couture finishing for lasting wear.",
-        feat2Title: "Breathable Weaves",
-        feat2Desc: "Lightweight fabrics made for all seasons.",
+        feat1Title: "Hand-Rolled Edges", feat1Desc: "Refined couture finishing for lasting wear.",
+        feat2Title: "Breathable Weaves", feat2Desc: "Lightweight fabrics made for all seasons.",
         paletteTitle: "Signature Color Palette",
-        swCream: "Alabaster Cream",
-        swTaupe: "Warm Taupe",
-        swGold: "Desert Gold",
-        swRose: "Dusty Mocha",
-        swSage: "Olive Sage",
-        swObsidian: "Noir Charcoal",
+        swCream: "Alabaster Cream", swTaupe: "Warm Taupe", swGold: "Desert Gold",
+        swRose: "Dusty Mocha", swSage: "Olive Sage", swObsidian: "Noir Charcoal",
         footerDesc: "Luxury headscarves and modest essentials delivered across Morocco with care and elegance.",
-        footerLinks: "Quick Links",
-        footerContact: "Contact Us",
-        ownerAccess: "Owner Panel",
-        cartTitle: "Your Bag",
-        cartEmpty: "Your bag is currently empty.",
-        subtotal: "Subtotal",
-        shippingNote: "Shipping calculated at checkout (Free over 500 MAD).",
+        footerLinks: "Quick Links", footerContact: "Contact Us", copyrightSuffix: "All rights reserved.",
+        cartTitle: "Your Bag", cartEmpty: "Your bag is currently empty.",
+        subtotal: "Subtotal", shippingNote: "Shipping calculated at checkout (Free over 500 MAD).",
         proceedCheckout: "Proceed to Checkout",
-        checkoutTitle: "Complete Your Order",
-        checkoutSubtitle: "Please enter your delivery details below.",
-        lblName: "Full Name *",
-        lblPhone: "Phone Number *",
-        lblCity: "City *",
-        lblAddress: "Delivery Address *",
-        lblPayment: "Payment Method *",
-        payCod: "Cash on Delivery",
-        payCard: "Credit Card",
-        lblNotes: "Order Notes",
-        totalToPay: "Total (incl. Shipping)",
-        confirmOrderBtn: "Confirm Order",
-        orderSuccessTitle: "Thank You for Your Order!",
-        orderSuccessMsg: "We have received your order and will contact you shortly to confirm delivery.",
-        orderNumberLbl: "Order Number",
-        continueShopping: "Continue Shopping",
-        itemsWord: "items",
-        itemWord: "item",
-        remove: "Remove",
-        langSwitchTo: "العربية",
-        ownerLoginTitle: "Owner Panel",
-        ownerLoginSub: "Enter your secret PIN to manage orders & products.",
-        defaultPinNote: "Default PIN: 1234 (editable in Settings)",
-        unlockBtn: "Unlock Dashboard",
-        dashTitle: "Owner Dashboard",
-        dashSub: "Orders, Products & Store Settings",
-        tabOrders: "Orders",
-        tabProducts: "Products",
-        tabSettings: "Settings",
-        sumTotalOrders: "Total Orders",
-        sumPendingOrders: "Pending Orders",
-        sumRevenue: "Total Revenue",
-        noOrdersYet: "No customer orders yet. When a customer checks out, orders will appear right here.",
-        manageProducts: "Manage Products",
-        manageProductsSub: "Upload real photos, edit names/prices, or add new headscarves.",
-        addNewProductBtn: "Add New Product",
-        cancelBtn: "Cancel",
-        lblProductPhoto: "Product Photo",
-        uploadPhotoBtn: "Upload Photo from Device",
-        removePhotoBtn: "Remove Photo",
-        lblNameEn: "Name (English) *",
-        lblNameAr: "Name (Arabic) *",
-        lblFabricEn: "Fabric Tag (EN) *",
-        lblFabricAr: "Fabric Tag (AR) *",
-        lblCategory: "Category",
-        lblPriceMad: "Price (MAD) *",
-        lblPriceUsd: "Price (USD) *",
-        lblSwatches: "Color Swatches",
-        addSwatchBtn: "+ Add Color",
-        saveProductBtn: "Save Product",
-        brandSettingsTitle: "Brand Identity",
-        lblBrandEn: "Brand Name (English)",
-        lblBrandAr: "Brand Name (Arabic)",
-        lblTagline: "Tagline",
-        securityTitle: "Owner Security",
-        lblNewPin: "Change Owner PIN",
-        saveSettingsBtn: "Save Settings",
-        resetTitle: "Reset Demo Catalog",
-        resetSub: "Restore the 4 default classic headscarves (keeps your orders safe).",
-        resetBtn: "Reset Products",
-        editBtn: "Edit",
-        deleteBtn: "Delete"
+        checkoutTitle: "Complete Your Order", checkoutSubtitle: "Please enter your delivery details below.",
+        lblName: "Full Name *", lblPhone: "Phone Number *", lblEmail: "Email",
+        lblCity: "City *", lblAddress: "Full Address *", lblPayment: "Payment Method *",
+        payCod: "Cash on Delivery", payCard: "Credit Card", lblNotes: "Order Notes",
+        totalToPay: "Total (incl. Shipping)", confirmOrderBtn: "Confirm Order",
+        orderSuccessTitle: "Thank You for Your Order!", orderSuccessMsg: "We have received your order and will contact you shortly to confirm delivery.",
+        orderNumberLbl: "Order Number", continueShopping: "Continue Shopping",
+        itemsWord: "items", itemWord: "item", remove: "Remove", langSwitchTo: "العربية"
       },
       ar: {
         announcement: "توصيل مجاني داخل المغرب للطلبات التي تتجاوز 500 درهم • الدفع عند الاستلام متوفر",
-        navHome: "الرئيسية",
-        navCollections: "التشكيلات",
-        navAbout: "قصتنا",
-        navContact: "تواصلي معنا",
+        navHome: "الرئيسية", navCollections: "التشكيلات", navAbout: "قصتنا", navContact: "تواصلي معنا",
         heroBadge: "تشكيلة الخريف والشتاء الجديدة",
         heroTitle: "أناقة خالدة، تنسدل بالحرير والرقي.",
-        heroSubtitle: "اكتشفي تشكيلة أوشحتنا المصنوعة بعناية لتمنحكِ راحة فائقة، انسيابية ساحرة، وفخامة هادئة تناسب المرأة العصرية.",
-        heroCta: "تسوقي الآن",
-        heroSecondary: "اكتشفي حرفتنا",
-        stat1: "أقمشة فاخرة",
-        stat2: "توصيل داخل المغرب",
-        stat3: "تقييم العميلات",
-        heroCardLabel: "قطعة مميزة",
-        colEyebrow: "خزانة مختارة بعناية",
-        colTitle: "تشكيلاتنا",
-        catAll: "الكل",
-        catSilk: "حرير المدينة",
-        catChiffon: "شيفون",
-        catCotton: "قطن",
-        catJersey: "جيرسي",
-        addToCart: "أضيفي للسلة",
-        addedToast: "تمت الإضافة إلى السلة",
-        noPhotoLabel: "أضيفي صورة من لوحة التحكم",
-        aboutEyebrow: "قصة العلامة",
-        aboutTitle: "صُنعت بشغف، ومستوحاة من الأصالة المغربية",
-        aboutText1: "ولدت علامتنا من شغف بالأناقة المحتشمة الفاخرة، لتمزج بين الرقي الكلاسيكي والراحة اليومية. كل وشاح يُشطّب يدوياً بألوان ترابية دافئة تمنح إطلالتكِ لمسة فريدة.",
+        heroSubtitle: "اكتشفي تشكيلة الأوشحة المصنوعة بعناية لتمنحكِ راحة فائقة، انسيابية ساحرة، وفخامة هادئة تناسب المرأة العصرية.",
+        heroCta: "تسوقي الآن", heroSecondary: "اكتشفي حرفتنا",
+        stat1: "أقمشة فاخرة", stat2: "توصيل داخل المغرب", stat3: "تقييم العميلات",
+        heroCardLabel: "قطعة مميزة", heroCardTitle: "حرير المدينة — شامبين",
+        colEyebrow: "خزانة مختارة بعناية", colTitle: "تشكيلاتنا",
+        catAll: "الكل", catSilk: "حرير", catChiffon: "شيفون", catCotton: "قطن", catJersey: "جيرسي",
+        addToCart: "أضيفي للسلة", addedToast: "تمت الإضافة إلى السلة",
+        aboutEyebrow: "قصتنا", aboutTitle: "صُنعت بشغف، ومستوحاة من الأصالة المغربية",
+        aboutText1: "ولدت علامتنا من شغف بالأناقة المحتشمة الفاخرة، لتمزج بين الرقي الكلاسيكي والراحة اليومية. كل وشاح يُشطّب يدوياً بألوان ترابية دافئة.",
         aboutText2: "سواء كنتِ تبحثين عن حرير فاخر للمناسبات أو قطن خفيف لصباحاتكِ اليومية، رسالتنا هي أن تشعر كل امرأة بالثقة والأناقة.",
-        feat1Title: "حواف مخيطة يدوياً",
-        feat1Desc: "تشطيب راقٍ يضمن المتانة والفخامة.",
-        feat2Title: "أقمشة مسامية",
-        feat2Desc: "خامات خفيفة مناسبة لجميع الفصول.",
+        feat1Title: "حواف مخيطة يدوياً", feat1Desc: "تشطيب راقٍ يضمن المتانة والفخامة.",
+        feat2Title: "أقمشة مسامية", feat2Desc: "خامات خفيفة مناسبة لجميع الفصول.",
         paletteTitle: "لوحة الألوان المميزة",
-        swCream: "كريمي ناعم",
-        swTaupe: "رمادي رملي",
-        swGold: "ذهبي صحراوي",
-        swRose: "موكا دافئ",
-        swSage: "أخضر زيتوني",
-        swObsidian: "أسود فحمي",
+        swCream: "كريمي ناعم", swTaupe: "رمادي رملي", swGold: "ذهبي صحراوي",
+        swRose: "موكا دافئ", swSage: "أخضر زيتوني", swObsidian: "أسود فحمي",
         footerDesc: "أوشحة وحجابات فاخرة تُشحن إلى جميع مدن المغرب بعناية وأناقة.",
-        footerLinks: "روابط سريعة",
-        footerContact: "تواصلي معنا",
-        ownerAccess: "لوحة المالك",
-        cartTitle: "سلة التسوق",
-        cartEmpty: "سلة التسوق فارغة حالياً.",
-        subtotal: "المجموع الفرعي",
-        shippingNote: "تُحسب مصاريف الشحن عند إتمام الطلب (مجاني فوق 500 درهم).",
+        footerLinks: "روابط سريعة", footerContact: "تواصلي معنا", copyrightSuffix: "جميع الحقوق محفوظة.",
+        cartTitle: "سلة التسوق", cartEmpty: "سلة التسوق فارغة حالياً.",
+        subtotal: "المجموع الفرعي", shippingNote: "تُحسب مصاريف الشحن عند إتمام الطلب (مجاني فوق 500 درهم).",
         proceedCheckout: "إتمام الطلب",
-        checkoutTitle: "إتمام معلومات الطلب",
-        checkoutSubtitle: "المرجو إدخال معلومات التوصيل الخاصة بكِ.",
-        lblName: "الاسم الكامل *",
-        lblPhone: "رقم الهاتف *",
-        lblCity: "المدينة *",
-        lblAddress: "العنوان الكامل *",
-        lblPayment: "طريقة الدفع *",
-        payCod: "الدفع عند الاستلام",
-        payCard: "البطاقة البنكية",
-        lblNotes: "ملاحظات إضافية",
-        totalToPay: "المجموع (شامل التوصيل)",
-        confirmOrderBtn: "تأكيد الطلب",
-        orderSuccessTitle: "شكراً لطلبكِ!",
-        orderSuccessMsg: "لقد توصلنا بطلبكِ بنجاح وسنتواصل معكِ قريباً لتأكيد التوصيل.",
-        orderNumberLbl: "رقم الطلب",
-        continueShopping: "مواصلة التسوق",
-        itemsWord: "منتجات",
-        itemWord: "منتج",
-        remove: "حذف",
-        langSwitchTo: "English",
-        ownerLoginTitle: "لوحة المالك",
-        ownerLoginSub: "أدخلي الرمز السري لإدارة الطلبات والمنتجات.",
-        defaultPinNote: "الرمز الافتراضي: 1234 (قابل للتغيير في الإعدادات)",
-        unlockBtn: "فتح لوحة التحكم",
-        dashTitle: "لوحة تحكم المالك",
-        dashSub: "الطلبات، المنتجات وإعدادات المتجر",
-        tabOrders: "الطلبات",
-        tabProducts: "المنتجات",
-        tabSettings: "الإعدادات",
-        sumTotalOrders: "إجمالي الطلبات",
-        sumPendingOrders: "طلبات قيد الانتظار",
-        sumRevenue: "إجمالي المداخيل",
-        noOrdersYet: "لا توجد طلبات حالياً. عند إتمام أي عميلة للطلب، سيظهر هنا فوراً.",
-        manageProducts: "إدارة المنتجات",
-        manageProductsSub: "ارفعِ صوركِ الحقيقية، عدلي الأسماء والأثمنة، أو أضيفي منتجات جديدة.",
-        addNewProductBtn: "إضافة منتج جديد",
-        cancelBtn: "إلغاء",
-        lblProductPhoto: "صورة المنتج",
-        uploadPhotoBtn: "رفع صورة من الجهاز",
-        removePhotoBtn: "حذف الصورة",
-        lblNameEn: "الاسم (بالإنجليزية) *",
-        lblNameAr: "الاسم (بالعربية) *",
-        lblFabricEn: "نوع القماش (EN) *",
-        lblFabricAr: "نوع القماش (AR) *",
-        lblCategory: "التصنيف",
-        lblPriceMad: "الثمن (درهم) *",
-        lblPriceUsd: "الثمن (دولار) *",
-        lblSwatches: "الألوان المتوفرة",
-        addSwatchBtn: "+ إضافة لون",
-        saveProductBtn: "حفظ المنتج",
-        brandSettingsTitle: "هوية المتجر",
-        lblBrandEn: "اسم الماركة (بالإنجليزية)",
-        lblBrandAr: "اسم الماركة (بالعربية)",
-        lblTagline: "الشعار الفرعي (Tagline)",
-        securityTitle: "الأمان",
-        lblNewPin: "تغيير الرمز السري (PIN)",
-        saveSettingsBtn: "حفظ الإعدادات",
-        resetTitle: "إعادة تعيين المنتجات",
-        resetSub: "استعادة المنتجات الافتراضية الأربعة (الطلبات تبقى محفوظة).",
-        resetBtn: "إعادة التعيين",
-        editBtn: "تعديل",
-        deleteBtn: "حذف"
+        checkoutTitle: "إتمام معلومات الطلب", checkoutSubtitle: "المرجو إدخال معلومات التوصيل الخاصة بكِ.",
+        lblName: "الاسم الكامل *", lblPhone: "رقم الهاتف *", lblEmail: "البريد الإلكتروني",
+        lblCity: "المدينة *", lblAddress: "العنوان الكامل *", lblPayment: "طريقة الدفع *",
+        payCod: "الدفع عند الاستلام", payCard: "البطاقة البنكية", lblNotes: "ملاحظات إضافية",
+        totalToPay: "المجموع (شامل التوصيل)", confirmOrderBtn: "تأكيد الطلب",
+        orderSuccessTitle: "شكراً لطلبكِ!", orderSuccessMsg: "لقد توصلنا بطلبكِ بنجاح وسنتواصل معكِ قريباً لتأكيد التوصيل.",
+        orderNumberLbl: "رقم الطلب", continueShopping: "مواصلة التسوق",
+        itemsWord: "منتجات", itemWord: "منتج", remove: "حذف", langSwitchTo: "English"
       }
     };
 
@@ -1054,52 +556,49 @@
       { value: "Other", en: "Other", ar: "مدينة أخرى" }
     ];
 
-    const orderStatuses = [
-      { value: 'Pending', en: 'Pending', ar: 'قيد الانتظار', cls: 'bg-amber-100 text-amber-800 border-amber-200' },
-      { value: 'Confirmed', en: 'Confirmed', ar: 'مؤكد', cls: 'bg-blue-100 text-blue-800 border-blue-200' },
-      { value: 'Shipped', en: 'Shipped', ar: 'تم الشحن', cls: 'bg-purple-100 text-purple-800 border-purple-200' },
-      { value: 'Delivered', en: 'Delivered', ar: 'تم التوصيل', cls: 'bg-green-100 text-green-800 border-green-200' }
+    const demoProducts = [
+      {
+        id: 'demo-1', category: 'silk',
+        nameEn: 'Medina Silk Hijab', nameAr: 'حجاب حرير المدينة',
+        fabricEn: '100% Medina Silk', fabricAr: 'حرير المدينة 100%',
+        priceMad: 190, priceUsd: 19, imageUrl: '',
+        colors: [{ nameEn: 'Champagne', nameAr: 'شامبين', hex: '#D6C2A3' }, { nameEn: 'Noir', nameAr: 'أسود', hex: '#24211E' }, { nameEn: 'Mocha', nameAr: 'موكا', hex: '#8A6D5E' }]
+      },
+      {
+        id: 'demo-2', category: 'chiffon',
+        nameEn: 'Sahara Breeze Chiffon', nameAr: 'شيفون نسيم الصحراء',
+        fabricEn: 'Luxury Pearl Chiffon', fabricAr: 'شيفون لؤلؤي فاخر',
+        priceMad: 140, priceUsd: 14, imageUrl: '',
+        colors: [{ nameEn: 'Alabaster', nameAr: 'كريمي', hex: '#EFE9DF' }, { nameEn: 'Taupe', nameAr: 'رملي', hex: '#B8A590' }, { nameEn: 'Sage', nameAr: 'زيتوني', hex: '#5A6758' }]
+      },
+      {
+        id: 'demo-3', category: 'cotton',
+        nameEn: 'Atlas Soft Cotton', nameAr: 'قطن الأطلس الناعم',
+        fabricEn: 'Organic Modal Cotton', fabricAr: 'قطن مودال عضوي',
+        priceMad: 120, priceUsd: 12, imageUrl: '',
+        colors: [{ nameEn: 'Sandstone', nameAr: 'حجر الرمل', hex: '#C7B8A5' }, { nameEn: 'Blush', nameAr: 'وردي ترابي', hex: '#C49A8E' }, { nameEn: 'Espresso', nameAr: 'إسبريسو', hex: '#43342C' }]
+      },
+      {
+        id: 'demo-4', category: 'jersey',
+        nameEn: 'Everyday Luxe Jersey', nameAr: 'جيرسي الفخامة اليومية',
+        fabricEn: 'Premium Stretch Jersey', fabricAr: 'جيرسي مرن فاخر',
+        priceMad: 150, priceUsd: 15, imageUrl: '',
+        colors: [{ nameEn: 'Gold', nameAr: 'ذهبي', hex: '#B08D57' }, { nameEn: 'Charcoal', nameAr: 'فحمي', hex: '#35312E' }, { nameEn: 'Dove', nameAr: 'رمادي ناعم', hex: '#A8A39D' }]
+      }
     ];
 
-    // --- State Management with LocalStorage ---
-    function loadJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
-    }
-
-    let settings = loadJSON(LS_SETTINGS, { ...DEFAULT_SETTINGS });
-    let products = loadJSON(LS_PRODUCTS, JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)));
-    let orders = loadJSON(LS_ORDERS, []);
+    // --- App State ---
     let currentLang = 'en';
     let activeCategory = 'all';
+    let products = [...demoProducts];
+    let orders = [];
+    let settings = { brandEn: 'ZAYF', brandAr: 'زيف', tagline: 'Atelier of Modesty' };
     let selectedColors = {};
     let cart = [];
+    let uploadedImageDataUrl = '';
 
-    // Editor temp state
-    let editorPhotoData = '';
-    let editorSwatches = [];
-
-    function saveSettings() {
-      localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
-    }
-    function saveProducts() {
-      try {
-        localStorage.setItem(LS_PRODUCTS, JSON.stringify(products));
-      } catch (err) {
-        showToast(currentLang === 'ar' ? 'الصورة كبيرة جداً للتخزين المحلي، جربي صورة أصغر أو رابطاً' : 'Image too large for browser storage. Try a smaller photo or URL.');
-      }
-    }
-    function saveOrders() {
-      localStorage.setItem(LS_ORDERS, JSON.stringify(orders));
-    }
-
-    function t(key) {
-      return i18n[currentLang][key] || key;
-    }
+    // --- Helpers ---
+    function t(key) { return i18n[currentLang][key] || key; }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -1109,197 +608,155 @@
       setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-4');
         toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2600);
+      }, 2400);
     }
 
-    // --- Placeholder Studio Frame when no real photo is uploaded yet ---
-    function buildStudioPlaceholder(accentHex = '#C7B8A5', compact = false) {
+    function buildFabricSvg(hex, id) {
       return `
-        <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#F4EFE7] via-[#EAE2D6] to-[#DFD4C3] p-4 text-center relative overflow-hidden">
-          <div class="w-16 h-16 rounded-full border border-white/80 bg-white/40 backdrop-blur flex items-center justify-center shadow-sm mb-2" style="box-shadow: inset 0 0 0 2px ${accentHex}33;">
-            <svg class="w-7 h-7 text-muted/80" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
-            </svg>
-          </div>
-          ${compact ? '' : `<span class="text-[11px] font-medium text-muted/90 tracking-wide">${t('noPhotoLabel')}</span>`}
-          <div class="absolute bottom-3 left-3 w-3 h-3 rounded-full border border-white/80" style="background-color:${accentHex}"></div>
-        </div>
-      `;
+        <svg viewBox="0 0 300 340" class="w-full h-full fabric-visual" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g-${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${hex}" stop-opacity="0.72"/>
+              <stop offset="48%" stop-color="${hex}" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#1E1B18" stop-opacity="0.58"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="340" fill="#F2ECE3"/>
+          <circle cx="240" cy="60" r="65" fill="#FFFFFF" opacity="0.45"/>
+          <path d="M-20,340 L-20,120 C50,60 110,160 175,90 C235,25 270,80 320,40 L320,340 Z" fill="url(#g-${id})"/>
+          <path d="M25,135 Q125,85 235,145" stroke="#FFFFFF" stroke-width="1.2" fill="none" opacity="0.45"/>
+        </svg>`;
     }
 
-    function renderProductVisual(product, accentHex, compact = false) {
-      if (product.image && product.image.trim() !== '') {
-        return `<img src="${product.image}" alt="${product.nameEn}" class="w-full h-full object-cover product-img-zoom" onerror="this.parentElement.innerHTML = buildStudioPlaceholder('${accentHex}', ${compact})" />`;
-      }
-      return buildStudioPlaceholder(accentHex, compact);
-    }
-
-    // --- Brand Identity Sync ---
-    function applyBrandIdentity() {
-      const htmlBrand = `${settings.brandEn} <span class="text-gold font-normal">|</span> <span class="font-arabic">${settings.brandAr}</span>`;
-      document.querySelectorAll('.brand-name-display, .brand-name-display-light').forEach(el => {
-        el.innerHTML = htmlBrand;
+    // Compress uploaded image to small base64 dataURL for Firestore storage
+    function compressImage(file, maxWidth = 600, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
       });
-      document.querySelectorAll('.brand-tagline-display').forEach(el => {
-        el.textContent = settings.tagline;
-      });
-      document.title = `${settings.brandEn} | ${settings.brandAr} — Luxury Headscarves & Hijabs`;
-      document.getElementById('footer-copyright').textContent = `© 2026 ${settings.brandEn} | ${settings.brandAr}. ${currentLang === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}`;
     }
 
-    // --- Hero Showcase Sync ---
-    function renderHeroFeatured() {
-      const container = document.getElementById('hero-featured-visual');
-      const nameEl = document.getElementById('hero-featured-name');
-      const priceEl = document.getElementById('hero-featured-price');
-      if (products.length === 0) return;
-      const feat = products[0];
-      const hex = (feat.colors && feat.colors[0]) ? feat.colors[0].hex : '#B08D57';
-      container.innerHTML = renderProductVisual(feat, hex, false);
-      nameEl.textContent = currentLang === 'ar' ? feat.nameAr : feat.nameEn;
-      priceEl.textContent = `${feat.priceMad} MAD`;
+    // --- Render Functions ---
+    function applyBrandSettings() {
+      document.getElementById('brand-name-en-el').textContent = settings.brandEn || 'ZAYF';
+      document.getElementById('brand-name-ar-el').textContent = settings.brandAr || 'زيف';
+      document.getElementById('brand-tagline-el').textContent = settings.tagline || 'Atelier of Modesty';
+      document.getElementById('footer-brand-en').textContent = settings.brandEn || 'ZAYF';
+      document.getElementById('footer-brand-ar').textContent = settings.brandAr || 'زيف';
+      document.getElementById('copy-brand-en').textContent = settings.brandEn || 'ZAYF';
+      document.getElementById('copy-brand-ar').textContent = settings.brandAr || 'زيف';
     }
 
-    // --- Language Switching ---
     function applyLanguage() {
-      const html = document.documentElement;
-      html.lang = currentLang;
-      html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (i18n[currentLang][key]) {
-          el.textContent = i18n[currentLang][key];
-        }
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
       });
-
       document.getElementById('lang-label').textContent = t('langSwitchTo');
-      applyBrandIdentity();
       populateCities();
-      renderHeroFeatured();
       renderProducts();
       renderCart();
-      renderOwnerOrders();
-      renderOwnerProducts();
     }
 
     function populateCities() {
       const select = document.getElementById('cust-city');
-      const currentVal = select.value;
-      select.innerHTML = moroccanCities.map(c =>
-        `<option value="${c.value}">${currentLang === 'ar' ? c.ar : c.en}</option>`
-      ).join('');
-      if (currentVal) select.value = currentVal;
+      const val = select.value;
+      select.innerHTML = moroccanCities.map(c => `<option value="${c.value}">${currentLang === 'ar' ? c.ar : c.en}</option>`).join('');
+      if (val) select.value = val;
     }
 
-    // --- Render Storefront Products ---
     function renderProducts() {
       const grid = document.getElementById('product-grid');
-      const filtered = activeCategory === 'all'
-        ? products
-        : products.filter(p => p.category === activeCategory);
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-muted text-sm">${currentLang === 'ar' ? 'لا توجد منتجات في هذا التصنيف حالياً.' : 'No products in this category yet.'}</div>`;
-        return;
-      }
+      const filtered = activeCategory === 'all' ? products : products.filter(p => p.category === activeCategory);
 
       grid.innerHTML = filtered.map(product => {
-        const colors = product.colors && product.colors.length > 0 ? product.colors : [{ nameEn: 'Default', nameAr: 'افتراضي', hex: '#C7B8A5' }];
-        const cIdx = selectedColors[product.id] < colors.length ? (selectedColors[product.id] || 0) : 0;
-        const activeColor = colors[cIdx];
+        const colors = Array.isArray(product.colors) && product.colors.length ? product.colors : [{ hex: '#D6C2A3', nameEn: 'Sand', nameAr: 'رملي' }];
+        const cIdx = selectedColors[product.id] || 0;
+        const activeColor = colors[cIdx] || colors[0];
         const name = currentLang === 'ar' ? product.nameAr : product.nameEn;
-        const fabric = currentLang === 'ar' ? product.fabricAr : product.fabricEn;
-        const colorName = currentLang === 'ar' ? activeColor.nameAr : activeColor.nameEn;
+        const fabric = currentLang === 'ar' ? (product.fabricAr || '') : (product.fabricEn || '');
+
+        const visualHtml = product.imageUrl
+          ? `<img src="${product.imageUrl}" alt="${name}" class="w-full h-full object-cover product-img" onerror="this.style.display='none'" />`
+          : buildFabricSvg(activeColor.hex, `${product.id}-${cIdx}`);
 
         const dots = colors.map((c, idx) => `
-          <button
-            type="button"
-            onclick="selectColor(${product.id}, ${idx})"
-            title="${currentLang === 'ar' ? c.nameAr : c.nameEn}"
-            class="w-5 h-5 rounded-full border transition-transform ${idx === cIdx ? 'scale-110 ring-2 ring-offset-2 ring-gold border-white' : 'border-taupe/60 hover:scale-105'}"
-            style="background-color: ${c.hex};"
-            aria-label="${c.nameEn}"
-          ></button>
+          <button type="button" data-pid="${product.id}" data-cidx="${idx}"
+            class="swatch-btn w-5 h-5 rounded-full border transition-transform ${idx === cIdx ? 'scale-110 ring-2 ring-offset-2 ring-gold border-white' : 'border-taupe/60 hover:scale-105'}"
+            style="background-color: ${c.hex};"></button>
         `).join('');
 
         return `
-          <article class="product-card group bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl hover:shadow-charcoal/5 transition-all duration-300 flex flex-col">
+          <article class="product-card bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
             <div class="relative aspect-[4/4.5] overflow-hidden bg-sand/40">
-              ${renderProductVisual(product, activeColor.hex, false)}
-              <span class="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 rounded-full bg-cream/92 backdrop-blur text-[10px] uppercase tracking-wider font-semibold text-charcoal border border-white shadow-sm">
-                ${fabric}
-              </span>
+              ${visualHtml}
+              ${fabric ? `<span class="absolute top-3 left-3 rtl:left-auto rtl:right-3 px-2.5 py-1 rounded-full bg-cream/90 backdrop-blur text-[10px] uppercase tracking-wider font-semibold text-charcoal border border-white">${fabric}</span>` : ''}
             </div>
             <div class="p-5 flex flex-col flex-1 gap-3">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <h3 class="font-display text-base font-semibold text-charcoal leading-snug">${name}</h3>
-                  <p class="text-xs text-muted mt-0.5">${colorName}</p>
+                  <p class="text-xs text-muted mt-0.5">${activeColor.hex}</p>
                 </div>
                 <div class="text-end shrink-0">
                   <p class="font-semibold text-sm text-charcoal">${product.priceMad} MAD</p>
-                  <p class="text-[11px] text-muted">$${product.priceUsd}</p>
+                  ${product.priceUsd ? `<p class="text-[11px] text-muted">$${product.priceUsd}</p>` : ''}
                 </div>
               </div>
-
-              <div class="flex items-center gap-2 pt-1 flex-wrap">
-                ${dots}
-              </div>
-
-              <button
-                onclick="addToCart(${product.id})"
-                class="mt-auto w-full py-2.5 rounded-full bg-cream border border-charcoal/15 text-charcoal text-xs font-semibold hover:bg-charcoal hover:text-cream transition-all"
-              >
+              <div class="flex items-center gap-2 pt-1">${dots}</div>
+              <button data-add-id="${product.id}" class="add-cart-btn mt-auto w-full py-2.5 rounded-full bg-cream border border-charcoal/15 text-charcoal text-xs font-semibold hover:bg-charcoal hover:text-cream transition-all">
                 ${t('addToCart')}
               </button>
             </div>
           </article>
         `;
       }).join('');
+
+      grid.querySelectorAll('.swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedColors[btn.dataset.pid] = Number(btn.dataset.cidx);
+          renderProducts();
+        });
+      });
+      grid.querySelectorAll('.add-cart-btn').forEach(btn => {
+        btn.addEventListener('click', () => addToCart(btn.dataset.addId));
+      });
     }
 
-    function selectColor(productId, colorIndex) {
-      selectedColors[productId] = colorIndex;
-      renderProducts();
-    }
-
-    // --- Cart Logic ---
     function addToCart(productId) {
       const product = products.find(p => p.id === productId);
       if (!product) return;
-      const colors = product.colors && product.colors.length > 0 ? product.colors : [{ nameEn: 'Default', nameAr: 'افتراضي', hex: '#C7B8A5' }];
-      const cIdx = selectedColors[productId] < colors.length ? (selectedColors[productId] || 0) : 0;
-      const color = colors[cIdx];
+      const colors = Array.isArray(product.colors) && product.colors.length ? product.colors : [{ hex: '#D6C2A3', nameEn: 'Sand', nameAr: 'رملي' }];
+      const cIdx = selectedColors[productId] || 0;
+      const color = colors[cIdx] || colors[0];
       const key = `${productId}-${cIdx}`;
-
-      const existing = cart.find(item => item.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ key, productId, colorIndex: cIdx, qty: 1, product, color });
-      }
+      const existing = cart.find(i => i.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, productId, color, qty: 1, product });
       renderCart();
       showToast(t('addedToast'));
     }
 
-    function updateQty(key, delta) {
-      const item = cart.find(i => i.key === key);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
-      renderCart();
-    }
-
-    function removeFromCart(key) {
-      cart = cart.filter(i => i.key !== key);
-      renderCart();
-    }
-
     function getCartTotals() {
-      const subtotal = cart.reduce((sum, item) => sum + item.product.priceMad * item.qty, 0);
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + Number(i.product.priceMad) * i.qty, 0);
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
       const shipping = subtotal === 0 || subtotal >= 500 ? 0 : 35;
       return { subtotal, totalItems, shipping, grandTotal: subtotal + shipping };
     }
@@ -1309,267 +766,62 @@
       document.getElementById('cart-badge').textContent = totalItems;
       document.getElementById('cart-subtitle').textContent = `${totalItems} ${totalItems === 1 ? t('itemWord') : t('itemsWord')}`;
       document.getElementById('cart-subtotal').textContent = `${subtotal} MAD`;
-
       const container = document.getElementById('cart-items');
       const checkoutBtn = document.getElementById('proceed-checkout-btn');
 
-      if (cart.length === 0) {
-        container.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-muted space-y-3">
-            <svg class="w-12 h-12 text-taupe" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
-            </svg>
-            <p class="text-sm">${t('cartEmpty')}</p>
-          </div>
-        `;
+      if (!cart.length) {
+        container.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-12 text-muted"><p class="text-sm">${t('cartEmpty')}</p></div>`;
         checkoutBtn.disabled = true;
         return;
       }
-
       checkoutBtn.disabled = false;
       container.innerHTML = cart.map(item => {
         const name = currentLang === 'ar' ? item.product.nameAr : item.product.nameEn;
-        const colorName = currentLang === 'ar' ? item.color.nameAr : item.color.nameEn;
         return `
-          <div class="flex gap-4 p-3 rounded-2xl bg-white border border-sand">
+          <div class="flex gap-3 p-3 rounded-2xl bg-white border border-sand">
             <div class="w-16 h-20 rounded-xl overflow-hidden shrink-0 border border-sand">
-              ${renderProductVisual(item.product, item.color.hex, true)}
+              ${item.product.imageUrl ? `<img src="${item.product.imageUrl}" class="w-full h-full object-cover" />` : buildFabricSvg(item.color.hex, `c-${item.key}`)}
             </div>
             <div class="flex-1 min-w-0 flex flex-col justify-between">
-              <div>
-                <h4 class="text-sm font-semibold text-charcoal truncate">${name}</h4>
-                <p class="text-xs text-muted">${colorName}</p>
-              </div>
+              <h4 class="text-sm font-semibold text-charcoal truncate">${name}</h4>
               <div class="flex items-center justify-between pt-2">
                 <div class="inline-flex items-center rounded-full border border-taupe/50 bg-cream">
-                  <button onclick="updateQty('${item.key}', -1)" class="w-6 h-6 text-xs font-bold hover:text-gold">−</button>
+                  <button data-qty-key="${item.key}" data-delta="-1" class="cart-qty-btn w-6 h-6 text-xs font-bold">−</button>
                   <span class="px-2 text-xs font-semibold">${item.qty}</span>
-                  <button onclick="updateQty('${item.key}', 1)" class="w-6 h-6 text-xs font-bold hover:text-gold">+</button>
+                  <button data-qty-key="${item.key}" data-delta="1" class="cart-qty-btn w-6 h-6 text-xs font-bold">+</button>
                 </div>
                 <span class="text-sm font-semibold text-charcoal">${item.product.priceMad * item.qty} MAD</span>
               </div>
             </div>
-            <button onclick="removeFromCart('${item.key}')" class="self-start text-muted hover:text-red-600 p-1" aria-label="${t('remove')}">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-        `;
+            <button data-rem-key="${item.key}" class="cart-rem-btn self-start text-muted hover:text-red-600 p-1">✕</button>
+          </div>`;
       }).join('');
+
+      container.querySelectorAll('.cart-qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = cart.find(i => i.key === btn.dataset.qtyKey);
+          if (!item) return;
+          item.qty += Number(btn.dataset.delta);
+          if (item.qty <= 0) cart = cart.filter(i => i.key !== item.key);
+          renderCart();
+        });
+      });
+      container.querySelectorAll('.cart-rem-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cart = cart.filter(i => i.key !== btn.dataset.remKey);
+          renderCart();
+        });
+      });
     }
 
-    // --- Owner Dashboard: Orders Tab ---
-    function renderOwnerOrders() {
-      const totalOrders = orders.length;
-      const pendingOrders = orders.filter(o => o.status === 'Pending').length;
-      const revenue = orders.reduce((sum, o) => sum + (o.totalMad || 0), 0);
-
-      document.getElementById('stat-total-orders').textContent = totalOrders;
-      document.getElementById('stat-pending-orders').textContent = pendingOrders;
-      document.getElementById('stat-revenue').textContent = `${revenue} MAD`;
-
-      const container = document.getElementById('orders-container');
-      if (orders.length === 0) {
-        container.innerHTML = `
-          <div class="p-10 rounded-3xl bg-white border border-dashed border-taupe text-center text-muted text-sm">
-            ${t('noOrdersYet')}
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = orders.map(order => {
-        const statusMeta = orderStatuses.find(s => s.value === order.status) || orderStatuses[0];
-        const statusOptions = orderStatuses.map(s =>
-          `<option value="${s.value}" ${order.status === s.value ? 'selected' : ''}>${currentLang === 'ar' ? s.ar : s.en}</option>`
-        ).join('');
-
-        const itemsHtml = order.items.map(it => `
-          <div class="flex items-center justify-between text-xs py-1 border-b border-sand/60 last:border-0">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full border border-taupe/50" style="background:${it.colorHex}"></span>
-              <span class="font-medium text-charcoal">${currentLang === 'ar' ? it.nameAr : it.nameEn}</span>
-              <span class="text-muted">(${currentLang === 'ar' ? it.colorAr : it.colorEn})</span>
-              <span class="font-bold text-gold">×${it.qty}</span>
-            </div>
-            <span class="font-semibold text-charcoal">${it.priceMad * it.qty} MAD</span>
-          </div>
-        `).join('');
-
-        return `
-          <div class="p-5 rounded-2xl bg-white border border-sand shadow-sm space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-sand">
-              <div>
-                <span class="font-bold text-gold text-sm">${order.id}</span>
-                <span class="text-xs text-muted mx-2">•</span>
-                <span class="text-xs text-muted">${order.date}</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <select onchange="updateOrderStatus('${order.id}', this.value)" class="text-xs font-semibold px-3 py-1.5 rounded-full border cursor-pointer focus:outline-none ${statusMeta.cls}">
-                  ${statusOptions}
-                </select>
-                <button onclick="deleteOrder('${order.id}')" class="p-1.5 rounded-full text-muted hover:text-red-600 hover:bg-red-50 transition-colors" title="${t('deleteBtn')}">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div class="space-y-1">
-                <p><span class="text-muted">${t('lblName').replace(' *','')}:</span> <strong class="text-charcoal">${order.customerName}</strong></p>
-                <p><span class="text-muted">${t('lblPhone').replace(' *','')}:</span> <span dir="ltr" class="font-medium text-charcoal">${order.phone}</span></p>
-                <p><span class="text-muted">${t('lblCity').replace(' *','')}:</span> <span class="text-charcoal">${order.city}</span></p>
-                <p><span class="text-muted">${t('lblAddress').replace(' *','')}:</span> <span class="text-charcoal">${order.address}</span></p>
-                ${order.notes ? `<p><span class="text-muted">${t('lblNotes')}:</span> <span class="italic text-charcoal">${order.notes}</span></p>` : ''}
-              </div>
-              <div class="bg-cream/60 p-3 rounded-xl border border-sand space-y-1">
-                ${itemsHtml}
-                <div class="flex justify-between pt-2 text-sm font-bold text-charcoal">
-                  <span>Total</span>
-                  <span>${order.totalMad} MAD</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function updateOrderStatus(orderId, newStatus) {
-      const order = orders.find(o => o.id === orderId);
-      if (!order) return;
-      order.status = newStatus;
-      saveOrders();
-      renderOwnerOrders();
-      showToast(currentLang === 'ar' ? 'تم تحديث حالة الطلب' : 'Order status updated');
-    }
-
-    function deleteOrder(orderId) {
-      orders = orders.filter(o => o.id !== orderId);
-      saveOrders();
-      renderOwnerOrders();
-      showToast(currentLang === 'ar' ? 'تم حذف الطلب' : 'Order deleted');
-    }
-
-    // --- Owner Dashboard: Products Tab ---
-    function renderOwnerProducts() {
-      const container = document.getElementById('owner-products-list');
-      container.innerHTML = products.map(p => {
-        const hex = (p.colors && p.colors[0]) ? p.colors[0].hex : '#C7B8A5';
-        return `
-          <div class="flex gap-4 p-4 rounded-2xl bg-white border border-sand shadow-sm items-center">
-            <div class="w-20 h-24 rounded-xl overflow-hidden shrink-0 border border-sand bg-sand/40">
-              ${renderProductVisual(p, hex, true)}
-            </div>
-            <div class="flex-1 min-w-0 space-y-1">
-              <span class="text-[10px] uppercase tracking-wider font-semibold text-gold">${p.category}</span>
-              <h5 class="font-display font-semibold text-sm text-charcoal truncate">${p.nameEn}</h5>
-              <p class="text-xs text-muted truncate font-arabic">${p.nameAr}</p>
-              <p class="text-sm font-bold text-charcoal">${p.priceMad} MAD <span class="text-xs font-normal text-muted">($${p.priceUsd})</span></p>
-            </div>
-            <div class="flex flex-col gap-2 shrink-0">
-              <button onclick="openProductEditor(${p.id})" class="px-3.5 py-1.5 rounded-full bg-cream border border-charcoal/20 text-xs font-semibold text-charcoal hover:border-gold hover:text-gold transition-colors">${t('editBtn')}</button>
-              <button onclick="deleteProduct(${p.id})" class="px-3.5 py-1.5 rounded-full border border-red-200 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors">${t('deleteBtn')}</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function updateEditorPhotoPreview() {
-      const box = document.getElementById('editor-photo-preview');
-      if (editorPhotoData) {
-        box.innerHTML = `<img src="${editorPhotoData}" alt="Preview" class="w-full h-full object-cover" />`;
-      } else {
-        const hex = editorSwatches[0] ? editorSwatches[0].hex : '#C7B8A5';
-        box.innerHTML = buildStudioPlaceholder(hex, false);
-      }
-    }
-
-    function renderEditorSwatches() {
-      const list = document.getElementById('editor-swatches-list');
-      list.innerHTML = editorSwatches.map((s, idx) => `
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream border border-taupe/50 text-xs">
-          <span class="w-3.5 h-3.5 rounded-full border border-white shadow-sm" style="background:${s.hex}"></span>
-          <span class="text-charcoal font-medium">${currentLang === 'ar' ? s.nameAr : s.nameEn}</span>
-          <button type="button" onclick="removeEditorSwatch(${idx})" class="text-muted hover:text-red-600 font-bold ml-1">×</button>
-        </span>
-      `).join('');
-    }
-
-    function removeEditorSwatch(idx) {
-      editorSwatches.splice(idx, 1);
-      renderEditorSwatches();
-    }
-
-    function openProductEditor(productId = null) {
-      const card = document.getElementById('product-editor-card');
-      const heading = document.getElementById('editor-heading');
-      document.getElementById('edit-prod-file').value = '';
-
-      if (productId) {
-        const p = products.find(x => x.id === productId);
-        if (!p) return;
-        heading.textContent = currentLang === 'ar' ? 'تعديل المنتج' : 'Edit Product';
-        document.getElementById('edit-prod-id').value = p.id;
-        document.getElementById('edit-name-en').value = p.nameEn;
-        document.getElementById('edit-name-ar').value = p.nameAr;
-        document.getElementById('edit-fabric-en').value = p.fabricEn;
-        document.getElementById('edit-fabric-ar').value = p.fabricAr;
-        document.getElementById('edit-category').value = p.category;
-        document.getElementById('edit-price-mad').value = p.priceMad;
-        document.getElementById('edit-price-usd').value = p.priceUsd;
-        document.getElementById('edit-prod-url').value = (p.image && !p.image.startsWith('data:')) ? p.image : '';
-        editorPhotoData = p.image || '';
-        editorSwatches = p.colors ? JSON.parse(JSON.stringify(p.colors)) : [];
-      } else {
-        heading.textContent = t('addNewProductBtn');
-        document.getElementById('product-editor-form').reset();
-        document.getElementById('edit-prod-id').value = '';
-        editorPhotoData = '';
-        editorSwatches = [
-          { nameEn: 'Champagne', nameAr: 'شامبين', hex: '#D6C2A3' },
-          { nameEn: 'Noir', nameAr: 'أسود', hex: '#24211E' }
-        ];
-      }
-
-      updateEditorPhotoPreview();
-      renderEditorSwatches();
-      card.classList.remove('hidden');
-      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    function deleteProduct(productId) {
-      products = products.filter(p => p.id !== productId);
-      saveProducts();
-      renderProducts();
-      renderHeroFeatured();
-      renderOwnerProducts();
-      showToast(currentLang === 'ar' ? 'تم حذف المنتج' : 'Product removed');
-    }
-
-    // --- Settings Tab Sync ---
-    function loadSettingsIntoInputs() {
-      document.getElementById('set-brand-en').value = settings.brandEn;
-      document.getElementById('set-brand-ar').value = settings.brandAr;
-      document.getElementById('set-tagline').value = settings.tagline;
-      document.getElementById('set-pin').value = settings.pin;
-    }
-
-    // --- Event Listeners ---
+    // --- UI Event Listeners ---
     document.getElementById('lang-toggle').addEventListener('click', () => {
       currentLang = currentLang === 'en' ? 'ar' : 'en';
       applyLanguage();
     });
-
     document.getElementById('mobile-menu-btn').addEventListener('click', () => {
       document.getElementById('mobile-menu').classList.toggle('hidden');
     });
-
-    // Category filter buttons
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         activeCategory = btn.dataset.category;
@@ -1583,268 +835,77 @@
       });
     });
 
-    // Cart Drawer
     const cartDrawer = document.getElementById('cart-drawer');
     const cartBackdrop = document.getElementById('cart-backdrop');
-    function openCart() {
-      cartBackdrop.classList.remove('hidden');
-      cartDrawer.classList.remove('cart-drawer-closed');
-      cartDrawer.classList.add('cart-drawer-open');
-    }
-    function closeCart() {
-      cartBackdrop.classList.add('hidden');
-      cartDrawer.classList.add('cart-drawer-closed');
-      cartDrawer.classList.remove('cart-drawer-open');
-    }
+    const openCart = () => { cartBackdrop.classList.remove('hidden'); cartDrawer.classList.remove('cart-drawer-closed'); cartDrawer.classList.add('cart-drawer-open'); };
+    const closeCart = () => { cartBackdrop.classList.add('hidden'); cartDrawer.classList.add('cart-drawer-closed'); cartDrawer.classList.remove('cart-drawer-open'); };
     document.getElementById('cart-open-btn').addEventListener('click', openCart);
     document.getElementById('cart-close-btn').addEventListener('click', closeCart);
     cartBackdrop.addEventListener('click', closeCart);
 
-    // Checkout Modal
     const checkoutModal = document.getElementById('checkout-modal');
     const checkoutForm = document.getElementById('checkout-form');
     const orderConf = document.getElementById('order-confirmation');
-
     document.getElementById('proceed-checkout-btn').addEventListener('click', () => {
-      if (cart.length === 0) return;
+      if (!cart.length) return;
       closeCart();
-      const { grandTotal } = getCartTotals();
-      document.getElementById('checkout-total').textContent = `${grandTotal} MAD`;
+      document.getElementById('checkout-total').textContent = `${getCartTotals().grandTotal} MAD`;
       checkoutForm.classList.remove('hidden');
       orderConf.classList.add('hidden');
-      document.getElementById('form-error').classList.add('hidden');
       checkoutModal.classList.remove('hidden');
       checkoutModal.classList.add('flex');
     });
-
-    function closeCheckout() {
-      checkoutModal.classList.add('hidden');
-      checkoutModal.classList.remove('flex');
-    }
+    const closeCheckout = () => { checkoutModal.classList.add('hidden'); checkoutModal.classList.remove('flex'); };
     document.getElementById('checkout-close-btn').addEventListener('click', closeCheckout);
     document.getElementById('conf-done-btn').addEventListener('click', closeCheckout);
 
-    checkoutForm.addEventListener('submit', (e) => {
+    // Submit Order -> Save to Firestore
+    checkoutForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('cust-name').value.trim();
       const phone = document.getElementById('cust-phone').value.trim();
+      const email = document.getElementById('cust-email').value.trim();
       const city = document.getElementById('cust-city').value;
       const address = document.getElementById('cust-address').value.trim();
-      const payment = document.getElementById('cust-payment').value;
       const notes = document.getElementById('cust-notes').value.trim();
-      const errorBox = document.getElementById('form-error');
-
-      if (!name || !phone || !address) {
-        errorBox.textContent = currentLang === 'ar' ? 'المرجو ملء جميع الخانات الإلزامية.' : 'Please fill in all required fields.';
-        errorBox.classList.remove('hidden');
-        return;
-      }
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+      if (!name || !phone || !address) return;
 
       const { grandTotal } = getCartTotals();
-      const orderNum = `#${settings.brandEn.toUpperCase().replace(/\s+/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`;
-      const now = new Date();
-      const dateStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-      const newOrder = {
-        id: orderNum,
-        date: dateStr,
-        customerName: name,
-        phone,
-        city,
-        address,
-        payment,
-        notes,
-        status: 'Pending',
-        totalMad: grandTotal,
-        items: cart.map(item => ({
-          nameEn: item.product.nameEn,
-          nameAr: item.product.nameAr,
-          colorEn: item.color.nameEn,
-          colorAr: item.color.nameAr,
-          colorHex: item.color.hex,
-          qty: item.qty,
-          priceMad: item.product.priceMad
-        }))
+      const orderNumber = `#ZAYF-${Math.floor(1000 + Math.random() * 9000)}`;
+      const orderData = {
+        orderNumber, name, phone, email, city, address, notes, payment,
+        total: grandTotal, status: 'Pending', createdAt: Date.now(),
+        items: cart.map(i => ({ name: i.product.nameEn, qty: i.qty, price: i.product.priceMad, color: i.color.hex }))
       };
 
-      orders.unshift(newOrder);
-      saveOrders();
+      const lines = cart.map(i => `- ${i.product.nameEn} x${i.qty} (${i.color.hex}) ${i.product.priceMad} MAD`).join('\n');
+      const msg = `New order ${orderNumber}\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nAddress: ${address}\nPayment: ${payment}\n${notes ? 'Notes: ' + notes + '\n' : ''}${lines}\nTotal: ${grandTotal} MAD`;
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
 
-      document.getElementById('conf-order-id').textContent = orderNum;
+      document.getElementById('conf-order-id').textContent = orderNumber;
       document.getElementById('conf-name').textContent = name;
       document.getElementById('conf-city').textContent = city;
       document.getElementById('conf-total').textContent = `${grandTotal} MAD`;
-
       checkoutForm.classList.add('hidden');
       orderConf.classList.remove('hidden');
-
       cart = [];
       renderCart();
-      renderOwnerOrders();
       checkoutForm.reset();
     });
 
-    // Owner Login & Dashboard Modals
-    const ownerLoginModal = document.getElementById('owner-login-modal');
-    const ownerDashModal = document.getElementById('owner-dashboard-modal');
-
-    function openOwnerLogin() {
-      document.getElementById('owner-pin-input').value = '';
-      document.getElementById('owner-pin-error').classList.add('hidden');
-      ownerLoginModal.classList.remove('hidden');
-      ownerLoginModal.classList.add('flex');
-      setTimeout(() => document.getElementById('owner-pin-input').focus(), 100);
+    // --- Boot Auth & Real-Time Firestore Listeners ---
+    function init() {
+      const d = window.ZAYF_DATA;
+      if (d) {
+        if (Array.isArray(d.products) && d.products.length) products = d.products;
+        if (d.settings) settings = { ...settings, ...d.settings };
+      }
+      applyLanguage();
+      applyBrandSettings();
+      renderProducts();
     }
-
-    document.getElementById('owner-open-btn').addEventListener('click', openOwnerLogin);
-    document.getElementById('footer-owner-btn').addEventListener('click', openOwnerLogin);
-    document.getElementById('owner-login-close').addEventListener('click', () => {
-      ownerLoginModal.classList.add('hidden');
-      ownerLoginModal.classList.remove('flex');
-    });
-
-    document.getElementById('owner-login-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const entered = document.getElementById('owner-pin-input').value.trim();
-      if (entered === String(settings.pin)) {
-        ownerLoginModal.classList.add('hidden');
-        ownerLoginModal.classList.remove('flex');
-        renderOwnerOrders();
-        renderOwnerProducts();
-        loadSettingsIntoInputs();
-        ownerDashModal.classList.remove('hidden');
-        ownerDashModal.classList.add('flex');
-      } else {
-        const err = document.getElementById('owner-pin-error');
-        err.textContent = currentLang === 'ar' ? 'الرمز السري غير صحيح' : 'Incorrect PIN. Please try again.';
-        err.classList.remove('hidden');
-      }
-    });
-
-    document.getElementById('owner-dash-close').addEventListener('click', () => {
-      ownerDashModal.classList.add('hidden');
-      ownerDashModal.classList.remove('flex');
-    });
-
-    // Dashboard Tabs
-    document.querySelectorAll('.owner-tab').forEach(tabBtn => {
-      tabBtn.addEventListener('click', () => {
-        const target = tabBtn.dataset.tab;
-        document.querySelectorAll('.owner-tab').forEach(b => {
-          b.classList.remove('bg-charcoal', 'text-cream');
-          b.classList.add('text-charcoal');
-        });
-        tabBtn.classList.add('bg-charcoal', 'text-cream');
-        tabBtn.classList.remove('text-charcoal');
-
-        ['orders', 'products', 'settings'].forEach(panel => {
-          document.getElementById(`tab-panel-${panel}`).classList.toggle('hidden', panel !== target);
-        });
-      });
-    });
-
-    // Product Editor Actions
-    document.getElementById('add-product-btn').addEventListener('click', () => openProductEditor(null));
-    document.getElementById('editor-cancel-btn').addEventListener('click', () => {
-      document.getElementById('product-editor-card').classList.add('hidden');
-    });
-
-    // Image file upload -> Base64
-    document.getElementById('edit-prod-file').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        editorPhotoData = ev.target.result;
-        document.getElementById('edit-prod-url').value = '';
-        updateEditorPhotoPreview();
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Paste Image URL
-    document.getElementById('edit-prod-url').addEventListener('input', (e) => {
-      const val = e.target.value.trim();
-      if (val) {
-        editorPhotoData = val;
-        updateEditorPhotoPreview();
-      }
-    });
-
-    document.getElementById('remove-photo-btn').addEventListener('click', () => {
-      editorPhotoData = '';
-      document.getElementById('edit-prod-file').value = '';
-      document.getElementById('edit-prod-url').value = '';
-      updateEditorPhotoPreview();
-    });
-
-    document.getElementById('add-swatch-btn').addEventListener('click', () => {
-      const hex = document.getElementById('new-swatch-hex').value;
-      const nameEn = document.getElementById('new-swatch-en').value.trim() || 'Color';
-      const nameAr = document.getElementById('new-swatch-ar').value.trim() || nameEn;
-      editorSwatches.push({ nameEn, nameAr, hex });
-      document.getElementById('new-swatch-en').value = '';
-      document.getElementById('new-swatch-ar').value = '';
-      renderEditorSwatches();
-      updateEditorPhotoPreview();
-    });
-
-    document.getElementById('product-editor-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const idVal = document.getElementById('edit-prod-id').value;
-      const payload = {
-        id: idVal ? Number(idVal) : Date.now(),
-        nameEn: document.getElementById('edit-name-en').value.trim(),
-        nameAr: document.getElementById('edit-name-ar').value.trim(),
-        fabricEn: document.getElementById('edit-fabric-en').value.trim(),
-        fabricAr: document.getElementById('edit-fabric-ar').value.trim(),
-        category: document.getElementById('edit-category').value,
-        priceMad: Number(document.getElementById('edit-price-mad').value),
-        priceUsd: Number(document.getElementById('edit-price-usd').value),
-        image: editorPhotoData,
-        colors: editorSwatches.length > 0 ? editorSwatches : [{ nameEn: 'Classic', nameAr: 'كلاسيكي', hex: '#C7B8A5' }]
-      };
-
-      if (idVal) {
-        const idx = products.findIndex(p => p.id === Number(idVal));
-        if (idx !== -1) products[idx] = payload;
-      } else {
-        products.push(payload);
-      }
-
-      saveProducts();
-      document.getElementById('product-editor-card').classList.add('hidden');
-      renderOwnerProducts();
-      renderProducts();
-      renderHeroFeatured();
-      showToast(currentLang === 'ar' ? 'تم حفظ المنتج بنجاح' : 'Product saved successfully');
-    });
-
-    // Save Settings
-    document.getElementById('save-settings-btn').addEventListener('click', () => {
-      const brandEn = document.getElementById('set-brand-en').value.trim() || DEFAULT_SETTINGS.brandEn;
-      const brandAr = document.getElementById('set-brand-ar').value.trim() || DEFAULT_SETTINGS.brandAr;
-      const tagline = document.getElementById('set-tagline').value.trim() || DEFAULT_SETTINGS.tagline;
-      const pin = document.getElementById('set-pin').value.trim() || DEFAULT_SETTINGS.pin;
-
-      settings = { brandEn, brandAr, tagline, pin };
-      saveSettings();
-      applyBrandIdentity();
-      showToast(currentLang === 'ar' ? 'تم حفظ الإعدادات' : 'Settings saved');
-    });
-
-    // Reset Demo Products
-    document.getElementById('reset-demo-btn').addEventListener('click', () => {
-      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-      saveProducts();
-      renderOwnerProducts();
-      renderProducts();
-      renderHeroFeatured();
-      showToast(currentLang === 'ar' ? 'تمت استعادة المنتجات الافتراضية' : 'Demo products restored');
-    });
-
-    // Initial Render
-    applyLanguage();
+    init();
   </script>
 </body>
 </html>

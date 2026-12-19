@@ -180,7 +180,7 @@
 
         <div class="lg:col-span-6 relative">
           <div class="relative mx-auto max-w-md lg:max-w-lg aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-charcoal/10 border border-white/80 bg-sand">
-            <svg viewBox="0 0 400 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <svg id="hero-art" viewBox="0 0 400 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#F5EFE6"/>
@@ -212,12 +212,13 @@
               <path d="M120,420 Q240,330 360,275" stroke="#FFFFFF" stroke-width="1.5" fill="none" opacity="0.4"/>
               <rect x="28" y="28" width="344" height="444" rx="28" stroke="#FAF7F2" stroke-width="1.2" fill="none" opacity="0.7"/>
             </svg>
+            <img id="hero-img" alt="" class="hidden absolute inset-0 w-full h-full object-contain bg-white" />
             <div class="absolute bottom-6 left-6 right-6 bg-cream/90 backdrop-blur-md p-4 rounded-2xl border border-white flex items-center justify-between shadow-lg">
               <div>
                 <p class="text-[11px] uppercase tracking-widest text-gold font-semibold" data-i18n="heroCardLabel">Signature Piece</p>
-                <p class="font-display text-base font-semibold text-charcoal" data-i18n="heroCardTitle">Medina Silk — Champagne</p>
+                <p id="hero-title" class="font-display text-base font-semibold text-charcoal">Medina Silk — Champagne</p>
               </div>
-              <span class="px-3 py-1 rounded-full bg-charcoal text-cream text-xs font-semibold">190 MAD</span>
+              <span id="hero-price" class="px-3 py-1 rounded-full bg-charcoal text-cream text-xs font-semibold">190 MAD</span>
             </div>
           </div>
         </div>
@@ -354,7 +355,7 @@
   <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm overflow-y-auto">
     <div class="relative bg-cream w-full max-w-2xl rounded-3xl shadow-2xl border border-sand overflow-hidden my-8">
       <div class="px-6 py-5 bg-white border-b border-sand flex items-center justify-between">
-        <div>
+        <div id="checkout-head">
           <h3 class="font-display text-xl sm:text-2xl font-semibold text-charcoal" data-i18n="checkoutTitle">Complete Your Order</h3>
           <p class="text-xs text-muted" data-i18n="checkoutSubtitle">Please enter your delivery details below.</p>
         </div>
@@ -440,11 +441,11 @@
             <span id="conf-order-id" class="font-bold text-gold">#ZAYF-0000</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-muted" data-i18n="lblName">Full Name</span>
+            <span class="text-muted" data-i18n="confName">Full Name</span>
             <span id="conf-name" class="font-medium text-charcoal"></span>
           </div>
           <div class="flex justify-between">
-            <span class="text-muted" data-i18n="lblCity">City</span>
+            <span class="text-muted" data-i18n="confCity">City</span>
             <span id="conf-city" class="font-medium text-charcoal"></span>
           </div>
           <div class="flex justify-between pt-2 border-t border-sand">
@@ -452,6 +453,8 @@
             <span id="conf-total" class="font-bold text-charcoal"></span>
           </div>
         </div>
+        <a id="conf-wa-btn" href="#" target="_blank" rel="noopener" class="inline-block px-8 py-3 rounded-full bg-green-600 text-white text-sm font-semibold hover:bg-green-700 transition-colors" data-i18n="sendWhatsapp">Send order on WhatsApp</a>
+        <br />
         <button id="conf-done-btn" class="px-8 py-3 rounded-full bg-charcoal text-cream text-sm font-semibold hover:bg-gold transition-colors" data-i18n="continueShopping">
           Continue Shopping
         </button>
@@ -469,6 +472,9 @@
   <script type="module">
     // >>> Put YOUR WhatsApp number here (country code, no + or spaces) <<<
     const WHATSAPP_NUMBER = "212780072437";
+    // Global order counter (free service). Change COUNTER_KEY (e.g. "orders-live") after your tests to restart from 1.
+    const COUNTER_NAMESPACE = "zayf-boutique-k4m9x2";
+    const COUNTER_KEY = "orders";
 
     // --- Translations ---
     const i18n = {
@@ -502,7 +508,7 @@
         lblCity: "City *", lblAddress: "Full Address *", lblPayment: "Payment Method *",
         payCod: "Cash on Delivery", payCard: "Credit Card", lblNotes: "Order Notes",
         totalToPay: "Total (incl. Shipping)", confirmOrderBtn: "Confirm Order",
-        orderSuccessTitle: "Thank You for Your Order!", orderSuccessMsg: "We have received your order and will contact you shortly to confirm delivery.",
+        orderSuccessTitle: "Thank You for Your Order!", orderSuccessMsg: "Your order is ready. Tap the button below to send it to us on WhatsApp so we can confirm delivery.", confName: "Full Name", confCity: "City", sendWhatsapp: "Send order on WhatsApp",
         orderNumberLbl: "Order Number", continueShopping: "Continue Shopping",
         itemsWord: "items", itemWord: "item", remove: "Remove", langSwitchTo: "العربية"
       },
@@ -536,7 +542,7 @@
         lblCity: "المدينة *", lblAddress: "العنوان الكامل *", lblPayment: "طريقة الدفع *",
         payCod: "الدفع عند الاستلام", payCard: "البطاقة البنكية", lblNotes: "ملاحظات إضافية",
         totalToPay: "المجموع (شامل التوصيل)", confirmOrderBtn: "تأكيد الطلب",
-        orderSuccessTitle: "شكراً لطلبكِ!", orderSuccessMsg: "لقد توصلنا بطلبكِ بنجاح وسنتواصل معكِ قريباً لتأكيد التوصيل.",
+        orderSuccessTitle: "شكراً لطلبكِ!", orderSuccessMsg: "طلبكِ جاهز. اضغطي على الزر أدناه لإرساله إلينا عبر واتساب حتى نؤكد التوصيل.", confName: "الاسم الكامل", confCity: "المدينة", sendWhatsapp: "إرسال الطلب عبر واتساب",
         orderNumberLbl: "رقم الطلب", continueShopping: "مواصلة التسوق",
         itemsWord: "منتجات", itemWord: "منتج", remove: "حذف", langSwitchTo: "English"
       }
@@ -682,7 +688,18 @@
       if (val) select.value = val;
     }
 
+    function renderHero() {
+      const p = products[0];
+      if (!p) return;
+      const img = document.getElementById('hero-img'), art = document.getElementById('hero-art');
+      document.getElementById('hero-title').textContent = currentLang === 'ar' ? (p.nameAr || p.nameEn) : p.nameEn;
+      document.getElementById('hero-price').textContent = p.priceMad + ' MAD';
+      if (p.imageUrl) { img.src = p.imageUrl; img.alt = p.nameEn; img.classList.remove('hidden'); art.style.visibility = 'hidden'; }
+      else { img.classList.add('hidden'); art.style.visibility = 'visible'; }
+    }
+
     function renderProducts() {
+      renderHero();
       const grid = document.getElementById('product-grid');
       const filtered = activeCategory === 'all' ? products : products.filter(p => p.category === activeCategory);
 
@@ -851,6 +868,7 @@
       closeCart();
       document.getElementById('checkout-total').textContent = `${getCartTotals().grandTotal} MAD`;
       checkoutForm.classList.remove('hidden');
+      document.getElementById('checkout-head').classList.remove('invisible');
       orderConf.classList.add('hidden');
       checkoutModal.classList.remove('hidden');
       checkoutModal.classList.add('flex');
@@ -872,7 +890,22 @@
       if (!name || !phone || !address) return;
 
       const { grandTotal } = getCartTotals();
-      const orderNumber = `#ZAYF-${Math.floor(1000 + Math.random() * 9000)}`;
+      const submitBtn = checkoutForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      let orderNumber;
+      try {
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 4000);
+        const res = await fetch(`https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${COUNTER_KEY}`, { signal: ctrl.signal });
+        clearTimeout(tm);
+        const n = (await res.json()).value;
+        if (!Number.isInteger(n)) throw new Error('bad counter');
+        orderNumber = `#ZAYF-${String(n).padStart(3, '0')}`;
+      } catch (err) {
+        const now = new Date(), p2 = (x) => String(x).padStart(2, '0');
+        orderNumber = `#ZAYF-${p2(now.getMonth() + 1)}${p2(now.getDate())}-${p2(now.getHours())}${p2(now.getMinutes())}`;
+      }
+      if (submitBtn) submitBtn.disabled = false;
       const orderData = {
         orderNumber, name, phone, email, city, address, notes, payment,
         total: grandTotal, status: 'Pending', createdAt: Date.now(),
@@ -881,13 +914,16 @@
 
       const lines = cart.map(i => `- ${i.product.nameEn} x${i.qty} (${i.color.hex}) ${i.product.priceMad} MAD`).join('\n');
       const msg = `New order ${orderNumber}\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nAddress: ${address}\nPayment: ${payment}\n${notes ? 'Notes: ' + notes + '\n' : ''}${lines}\nTotal: ${grandTotal} MAD`;
-      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+      const waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+      document.getElementById('conf-wa-btn').href = waUrl;
+      window.open(waUrl, '_blank');
 
       document.getElementById('conf-order-id').textContent = orderNumber;
       document.getElementById('conf-name').textContent = name;
       document.getElementById('conf-city').textContent = city;
       document.getElementById('conf-total').textContent = `${grandTotal} MAD`;
       checkoutForm.classList.add('hidden');
+      document.getElementById('checkout-head').classList.add('invisible');
       orderConf.classList.remove('hidden');
       cart = [];
       renderCart();
